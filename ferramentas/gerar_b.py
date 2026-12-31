@@ -37,7 +37,7 @@ rep("ok=room2(x,z,L.pile||2)}","ok=room2(x,z,(L.pile||2)+2)}")
 rep("return spawnPhys(k,clamp(x,-3,3),","return spawnPhys(k,clamp(x,-3.2,3.2),")
 rep("clamp(z,-3,3),r,world);","clamp(z,-3.2,3.2),r,world);")
 rep("TS[k]=Math.min(.85,Math.max(.34,.26+1.15*REAL[k]))","TS[k]=Math.min(.95,Math.max(.44,.34+1.25*REAL[k]))")
-rep("const n=first?24:Math.min(96,3*Math.round((33+d*7)/3));","const n=first?30:Math.min(108,3*Math.round((42+d*8)/3));")
+rep("const n=first?30:Math.min(126,3*Math.round((45+d*9)/3));","const n=first?36:Math.min(135,3*Math.round((54+d*10)/3));")
 rep("Toque neles. Arraste para girar.':g===1","Toque neles.':g===1")
 rep("g===7?'Agora tem objeto escondido atrás dos móveis. Gire o cômodo para achar.':","")
 # a câmera da 2D nunca se mexe: nem na ajuda "Achar", nem no fim da fase

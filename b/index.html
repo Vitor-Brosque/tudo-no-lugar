@@ -1450,13 +1450,13 @@ const SAW=[0,.7,1.4,.5,1.9,.3];
 function journeyLevel(room,j){
   const g=room*PER_ROOM+j,d=Math.min(8.2,g*.2)+SAW[g%6],hard=g%6===4,first=g===0;
   const pile=g<2?1:d<4?2:3,hide=g<7?0:Math.min(.3,.08+(d-2)*.03),baus=g<13?0:d<7?1:2;
-  const n=first?30:Math.min(108,3*Math.round((42+d*8)/3));
+  const n=first?36:Math.min(135,3*Math.round((54+d*10)/3));
   const tip=g===0?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles.':g===1?'Se nenhuma caixa pede o objeto, ele vai para a prateleira. Se ela lotar, a fase acaba.':g===2?'Objeto embaixo de outro fica preso. Tire o de cima primeiro.':g===4?'Travou? Use as ajudas aqui embaixo: desfazer, ímã, achar e espaço.':g===13?'O móvel com o sinal amarelo guarda objetos. Toque nele para abrir.':g===16?'Caixa com cadeado só abre quando outra caixa encher.':g===20?'Objeto embrulhado: o primeiro toque desembrulha, o segundo guarda.':g===24?'Agora dá para ver as duas próximas caixas, ali à direita.':'';
-  const nc=ROOMCATS[room].length,cats=Math.min(nc,first?5:5+Math.floor(d)),nn=Math.min(n,3*Math.round(cats*8/3));
+  const nc=ROOMCATS[room].length,cats=Math.min(nc,first?5:5+Math.floor(d)),nn=Math.min(n,3*Math.round(cats*11/3));
   const LV={id:room+'-'+j,mode:'journey',room,j,n:nn,cats,sizes:d<1.5?[3]:d<5?[3,3,4]:[3,4,4],active:hard&&g>5?2:3,slots:5,pile,hide,baus,tip,
     cont:false,seed:1000+room*100+j,lock:g>=16,cover:g>=20?.14:0,fila:g>=24,name:(room===5?['Pederneiras','Três Marias','Águas de Sta. Bárbara'][j>>2]+' '+(j%4+1):ROOMS[room].name+' '+(j+1))+(hard?' · difícil':'')};
   LV.gato=g>=26;LV.chave=g>=32;LV.regar=room===5&&j>=1;LV.cor=g>=38;LV.dust=g>=44?.12:0;LV.par=g>=56?2:0;
-  if(j===PER_ROOM-1)Object.assign(LV,{bonus:true,limit:80,pile:1,hide:0,baus:0,lock:false,cover:0,gato:false,chave:false,regar:false,cor:false,dust:0,par:0,active:3,tip:'Fase bônus: feche o máximo de caixas antes de o tempo acabar. Não dá para perder.',name:ROOMS[room].name+' · bônus'});
+  if(j===PER_ROOM-1)Object.assign(LV,{bonus:true,limit:120,pile:1,hide:0,baus:0,lock:false,cover:0,gato:false,chave:false,regar:false,cor:false,dust:0,par:0,active:3,tip:'Fase bônus: cada caixa fechada antes de o tempo acabar vale prêmio. Depois é só terminar com calma.',name:ROOMS[room].name+' · bônus'});
   else if(!LV.tip)LV.tip=g===26?'O gato deitou em cima de alguns objetos. Toque nele para ele mudar de lugar.':g===32?'Móvel trancado: ache a chave dourada pelo cômodo e toque nela.':g===38?'Chegaram presentes. Cada caixa pede uma cor: olhe a cor do presente antes de tocar.':g===44?'Objeto empoeirado fica cinza. Um toque limpa, outro guarda.':g===56?'Objetos amarrados por uma fita vão juntos: pegar um leva o outro.':g===61?'Toque no regador com o sinal amarelo: os brotos viram laranjas e laranjeiras.':'';
   return LV;
 }
@@ -1638,7 +1638,7 @@ function starsNow(){return nota().patas}
 function tick(){
   if(!G||G.over||G.pauseAt||!G.ready)return;
   const m=$('meter'),L=G.L,fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-  if(L.bonus){const lf=Math.max(0,L.limit-elapsed());m.textContent='Bônus '+fmt(lf);m.classList.toggle('hot',lf<15);if(lf<=0)return win()}
+  if(L.bonus){const lf=Math.max(0,L.limit-elapsed());m.textContent=G.bfim!=null?'Bônus encerrado':'Bônus '+fmt(lf);m.classList.toggle('hot',lf<15&&G.bfim==null);if(lf<=0&&G.bfim==null){G.bfim=G.closed||0;snd(392,.2,'triangle');toast('O tempo do bônus acabou: '+G.bfim+' caixas valeram prêmio. Termine a fase sem pressa.')}}
   else if(L.mode==='secret'){
     const left=Math.max(0,L.limit-elapsed());m.textContent=fmt(left);m.classList.toggle('hot',left<20);
     if(left<=0)return lose('time');
@@ -1929,7 +1929,7 @@ function gatoFoto(){try{const c=G.R.cat.clone();c.position.set(-.04,-.02,0);c.ro
 function win(){
   G.over=true;clearInterval(timer);
   const L=G.L,NT=nota(),tempo=elapsed(),stars=L.mode==='secret'||L.mode==='zen'||L.bonus?3:NT.patas;
-  let coins=L.bonus?8+(G.closed||0)*4:10+stars*5;if(L.mode==='secret')coins*=3;if(L.mode==='daily')coins+=15;
+  const bcx=G.bfim!=null?G.bfim:(G.closed||0);let coins=L.bonus?8+bcx*4:10+stars*5;if(L.mode==='secret')coins*=3;if(L.mode==='daily')coins+=15;
   S.coins+=coins;
   if(L.mode==='zen')S.zen++;
   else if(L.mode==='daily')S.daily[today()]=Math.max(S.daily[today()]||0,stars);
@@ -1953,7 +1953,7 @@ function win(){
     modal('<h3>'+(L.mode==='secret'?'Segredo arrumado!':'Tudo no lugar!')+'</h3>'+
     '<div class="gatoimg m'+stars+'"><img alt="" src="'+gatoFoto()+'">'+(stars===3?'<i>♥</i><i>♥</i><i>♥</i>':stars===2?'<i>♪</i><i>♪</i>':'<i>!</i>')+'</div><p><b>'+['O gatinho levou um susto com a bagunça.','O gatinho gostou. Dá para caprichar mais!','O gatinho está ronronando de orgulho!'][stars-1]+'</b></p>'+
     '<div class="placar"><span>Tempo<b>'+Math.floor(tempo/60)+':'+String(Math.floor(tempo%60)).padStart(2,'0')+'</b></span><span>Erros<b>'+(G.err||0)+'</b></span><span>Ajudas<b>'+(G.help||0)+'</b></span><span>Nota<b class="nt">'+NT.g+'</b></span></div>'+
-    (L.bonus?'<p><b>Fase bônus: '+(G.closed||0)+' caixas fechadas.</b></p>':'')+'<p>Você ganhou '+coins+' moedas'+(L.mode==='secret'?', um ímã e duas lupas':'')+'.</p>',
+    (L.bonus?'<p><b>Fase bônus: '+bcx+' caixas fechadas dentro do tempo.</b></p>':'')+'<p>Você ganhou '+coins+' moedas'+(L.mode==='secret'?', um ímã e duas lupas':'')+'.</p>',
     [next&&[L.mode==='zen'?'Outro cômodo':'Próxima fase',()=>startLevel(next),1],['Ver a casa',goHome,!next]]);
   },2900);
 }
@@ -2074,7 +2074,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312046';
+const VERSAO='202612312058';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
