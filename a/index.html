@@ -199,7 +199,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
     <h2>A casa</h2>
     <div id="rooms"></div>
     <div id="cloud" class="cloudline"></div>
-    <div class="foot"><a href="../" style="text-decoration:underline;padding:8px 0;color:inherit">Versão antiga</a><a href="../b/" style="text-decoration:underline;padding:8px 0;color:inherit">Versão 2D</a><button id="linkBtn">Meu link</button><button id="sndBtn">Som: ligado</button><button id="bakBtn">Guardar progresso</button><button id="recBtn">Recuperar progresso</button><button id="resetBtn">Apagar progresso</button></div>
+    <div class="foot"><button id="linkBtn">Meu link</button><button id="sndBtn">Som: ligado</button><button id="bakBtn">Guardar progresso</button><button id="recBtn">Recuperar progresso</button><button id="resetBtn">Apagar progresso</button></div>
   </section>
 
   <section id="play" class="screen">
@@ -259,6 +259,8 @@ const PLURAL={faca:'Facas',escorredor:'Escorredores',refeicao:'Refeições',micr
  sorvete:'Sorvetes',pote:'Potes',cogumelo:'Cogumelos',planta:'Vasos',pato:'Patos',sabonete:'Sabonetes',papel:'Papéis',flor:'Flores',lapis:'Lápis',cacto:'Cactos',
  foguete:'Foguetes',toalha:'Toalhas',perfume:'Perfumes',tigela:'Tigelas',panela:'Panelas',tomate:'Tomates',alface:'Alfaces',cebola:'Cebolas',batata:'Batatas',carne:'Carnes',pao:'Pães',molho:'Molhos',tabua:'Tábuas',tampa:'Tampas',caixote:'Caixotes',livros:'Pilhas de livros',retrato:'Porta-retratos',banquinho:'Banquinhos',caixa:'Caixas',radio:'Rádios',meia:'Meias',chinelo:'Chinelos',frigideira:'Frigideiras',prato:'Pratos',cenoura:'Cenouras',queijo:'Queijos',
  escova:'Escovas',esponja:'Esponjas',controle:'Controles',quadro:'Quadros',novelo:'Novelos',caderno:'Cadernos',grampeador:'Grampeadores',calculadora:'Calculadoras',regador:'Regadores',bota:'Botas'};
+Object.assign(NAMES,{notebook:'notebook',monitor:'monitor',caixasom:'caixa de som',televisao:'televisão',luminaria:'luminária',lixeira:'lixeira',travesseiro:'travesseiro',cafeteira:'cafeteira',torradeira:'torradeira',liquidificador:'liquidificador',faca:'faca',escorredor:'escorredor',refeicao:'refeição',microondas:'micro-ondas',teclado:'teclado',mouse:'mouse'});
+Object.keys(PLURAL).forEach(k=>{if(!NAMES[k])NAMES[k]=PLURAL[k].toLowerCase()});
 const CATS={},CATOF={};Object.keys(PLURAL).forEach(k=>{CATS[k]={name:PLURAL[k],kinds:[k]};CATOF[k]=k});
 /* O que existe em cada cômodo: objetos que fazem sentido naquele lugar, com pouca repetição entre cômodos. */
 /* Cada tipo de objeto e os arquivos de modelo que ele pode usar (moldes diferentes de verdade).
@@ -1600,7 +1602,7 @@ function modal(html,btns){
 function closeModal(){$('modal').classList.remove('on')}
 $('pauseBtn').onclick=()=>{
   if(!G||G.over)return;G.pauseAt=Date.now();
-  modal('<h3>Pausa</h3><p>'+G.L.name+'. Arraste para girar, dois dedos para aproximar.</p>',[
+  modal('<h3>Pausa</h3><p>'+G.L.name+'. '+(camFree()?'Arraste para girar e inclinar, dois dedos para aproximar.':'Arraste para girar.')+'</p>',[
     ['Continuar',()=>{G.paused+=Date.now()-G.pauseAt;G.pauseAt=0;G.last=Date.now();closeModal()},1],
     ['Recomeçar a fase',()=>startLevel(G.L)],['Ver a casa',goHome]]);
 };
@@ -1693,7 +1695,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311818';
+const VERSAO='202612311820';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{

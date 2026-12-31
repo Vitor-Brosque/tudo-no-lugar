@@ -38,6 +38,15 @@ rep("clamp(z,-3,3),r,world);","clamp(z,-3.2,3.2),r,world);")
 rep("TS[k]=Math.min(.82,Math.max(.52,.45+.8*REAL[k]))","TS[k]=Math.min(.95,Math.max(.6,.52+.9*REAL[k]))")
 rep("let n=3*Math.round((30+room*6+j*5)/3)+(j===7?10:0);if(first)n=18;","let n=3*Math.round((42+room*6+j*6)/3)+(j===7?10:0);if(first)n=24;")
 rep("tip.textContent=L.id==='0-0'?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles. Arraste para girar.':","tip.textContent=L.id==='0-0'?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles.':")
+# a câmera da 2D nunca se mexe: nem na ajuda "Achar", nem no fim da fase
+rep("    tween(450,p=>{E.yaw=y0+d*p;camUpdate()});","")
+rep("let dr=(y0+d-Math.PI/2)-ry0;","let dr=(y0-Math.PI/2)-ry0;")
+rep("E.yaw=y0+d*e;cat.rotation.y","cat.rotation.y")
+rep("E.zoom=z0+(1.9-z0)*e;E.tx=tx0+(cat.position.x*.8-tx0)*e;E.tz=tz0+(cat.position.z*.8-tz0)*e;camUpdate();","E.dirty=true;")
+rep("}else tween(1500,p=>{E.yaw=y0+1.2*p;camUpdate()});","}")
+rep("'+(camFree()?'Arraste para girar e inclinar, dois dedos para aproximar.':'Arraste para girar.')+'</p>","Toque nos objetos que as caixas pedem.</p>")
+import time as _t
+a,_n=re.subn(r"const VERSAO='\d+'","const VERSAO='"+_t.strftime('%Y%m%d%H%M')+"'",a);assert _n==1
 # cena em tela cheia, com as caixas e os botões por cima
 rep(".screen.on{display:flex}",".screen.on{display:flex}\n#stage{position:absolute!important;inset:0;border-radius:0!important;z-index:0}#stage::before{display:none}\n#play>.top,#boxrow,#shelf,.boosts{position:relative;z-index:1}.boosts{margin-top:auto}#camBtn{display:none}\n#tip{bottom:calc(92px + env(safe-area-inset-bottom))!important}\n.top .name,.top .meter{text-shadow:0 1px 0 #fff8,0 0 6px #fff}")
 js=a[a.rindex("<script>")+8:a.rindex("</script>")];open('c.js','w',encoding='utf-8').write(js)

@@ -203,7 +203,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
     <h2>A casa</h2>
     <div id="rooms"></div>
     <div id="cloud" class="cloudline"></div>
-    <div class="foot"><a href="../" style="text-decoration:underline;padding:8px 0;color:inherit">Versão antiga</a><a href="../b/" style="text-decoration:underline;padding:8px 0;color:inherit">Versão 2D</a><button id="linkBtn">Meu link</button><button id="sndBtn">Som: ligado</button><button id="bakBtn">Guardar progresso</button><button id="recBtn">Recuperar progresso</button><button id="resetBtn">Apagar progresso</button></div>
+    <div class="foot"><button id="linkBtn">Meu link</button><button id="sndBtn">Som: ligado</button><button id="bakBtn">Guardar progresso</button><button id="recBtn">Recuperar progresso</button><button id="resetBtn">Apagar progresso</button></div>
   </section>
 
   <section id="play" class="screen">
@@ -263,6 +263,8 @@ const PLURAL={faca:'Facas',escorredor:'Escorredores',refeicao:'Refeições',micr
  sorvete:'Sorvetes',pote:'Potes',cogumelo:'Cogumelos',planta:'Vasos',pato:'Patos',sabonete:'Sabonetes',papel:'Papéis',flor:'Flores',lapis:'Lápis',cacto:'Cactos',
  foguete:'Foguetes',toalha:'Toalhas',perfume:'Perfumes',tigela:'Tigelas',panela:'Panelas',tomate:'Tomates',alface:'Alfaces',cebola:'Cebolas',batata:'Batatas',carne:'Carnes',pao:'Pães',molho:'Molhos',tabua:'Tábuas',tampa:'Tampas',caixote:'Caixotes',livros:'Pilhas de livros',retrato:'Porta-retratos',banquinho:'Banquinhos',caixa:'Caixas',radio:'Rádios',meia:'Meias',chinelo:'Chinelos',frigideira:'Frigideiras',prato:'Pratos',cenoura:'Cenouras',queijo:'Queijos',
  escova:'Escovas',esponja:'Esponjas',controle:'Controles',quadro:'Quadros',novelo:'Novelos',caderno:'Cadernos',grampeador:'Grampeadores',calculadora:'Calculadoras',regador:'Regadores',bota:'Botas'};
+Object.assign(NAMES,{notebook:'notebook',monitor:'monitor',caixasom:'caixa de som',televisao:'televisão',luminaria:'luminária',lixeira:'lixeira',travesseiro:'travesseiro',cafeteira:'cafeteira',torradeira:'torradeira',liquidificador:'liquidificador',faca:'faca',escorredor:'escorredor',refeicao:'refeição',microondas:'micro-ondas',teclado:'teclado',mouse:'mouse'});
+Object.keys(PLURAL).forEach(k=>{if(!NAMES[k])NAMES[k]=PLURAL[k].toLowerCase()});
 const CATS={},CATOF={};Object.keys(PLURAL).forEach(k=>{CATS[k]={name:PLURAL[k],kinds:[k]};CATOF[k]=k});
 /* O que existe em cada cômodo: objetos que fazem sentido naquele lugar, com pouca repetição entre cômodos. */
 /* Cada tipo de objeto e os arquivos de modelo que ele pode usar (moldes diferentes de verdade).
@@ -1455,7 +1457,7 @@ function pointAt(turn){
   const closed=it.cont&&!G.R.cont.open;
   if(turn){
     const want=closed?.5:Math.atan2(it.g.position.x,it.g.position.z);let d=want-E.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));const y0=E.yaw;
-    tween(450,p=>{E.yaw=y0+d*p;camUpdate()});
+
   }
   const top=blockers(it)[0],tg=top||it,door=closed&&!top;
   if(turn){if(top)toast(closed?'Está no armário. Tire o que está na frente da porta.':'Está embaixo de outro objeto. Tire o de cima.');else if(closed)toast('Está dentro do armário. Toque na porta.')}
@@ -1563,10 +1565,10 @@ function win(){
   /* Fim da fase: a câmera vai até o gato, que acorda e pula de alegria. */
   const g=G,y0=E.yaw,z0=E.zoom,tx0=E.tx,tz0=E.tz,cat=G.R.cat;
   if(cat){const cy0=cat.position.y,ry0=cat.rotation.y;let d=Math.atan2(cat.position.x,cat.position.z)+.5-y0;d=Math.atan2(Math.sin(d),Math.cos(d));
-    let dr=(y0+d-Math.PI/2)-ry0;dr=Math.atan2(Math.sin(dr),Math.cos(dr));
-    tween(1500,(e,p)=>{E.yaw=y0+d*e;cat.rotation.y=ry0+dr*Math.min(1,e*2.5);E.zoom=z0+(1.9-z0)*e;E.tx=tx0+(cat.position.x*.8-tx0)*e;E.tz=tz0+(cat.position.z*.8-tz0)*e;camUpdate();
+    let dr=(y0-Math.PI/2)-ry0;dr=Math.atan2(Math.sin(dr),Math.cos(dr));
+    tween(1500,(e,p)=>{cat.rotation.y=ry0+dr*Math.min(1,e*2.5);E.dirty=true;
       cat.position.y=cy0+Math.abs(Math.sin(p*Math.PI*4))*.34*Math.min(1,p*3);cat.rotation.z=Math.sin(p*Math.PI*8)*.12},()=>{cat.position.y=cy0;cat.rotation.z=0},true);
-  }else tween(1500,p=>{E.yaw=y0+1.2*p;camUpdate()});
+  }
   setTimeout(()=>{
     if(G!==g)return;
     [523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.18,'triangle'),i*110));
@@ -1601,7 +1603,7 @@ function modal(html,btns){
 function closeModal(){$('modal').classList.remove('on')}
 $('pauseBtn').onclick=()=>{
   if(!G||G.over)return;G.pauseAt=Date.now();
-  modal('<h3>Pausa</h3><p>'+G.L.name+'. Arraste para girar, dois dedos para aproximar.</p>',[
+  modal('<h3>Pausa</h3><p>'+G.L.name+'. Toque nos objetos que as caixas pedem.</p>',[
     ['Continuar',()=>{G.paused+=Date.now()-G.pauseAt;G.pauseAt=0;G.last=Date.now();closeModal()},1],
     ['Recomeçar a fase',()=>startLevel(G.L)],['Ver a casa',goHome]]);
 };
@@ -1694,7 +1696,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311818';
+const VERSAO='202612311820';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
