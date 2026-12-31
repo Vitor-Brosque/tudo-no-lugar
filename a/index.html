@@ -374,13 +374,13 @@ function bmat(o,dim){
 }
 /* O cenário fica em segundo plano: menos cor, mais claro e com contorno fino. Só os objetos ficam com cor cheia e contorno escuro. */
 function mute(m,pale){
-  m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n float l_=dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb=mix(vec3(l_),gl_FragColor.rgb,'+(pale?'.2':'.6')+');gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(1.,.965,.905),'+(pale?'.38':'.2')+');')};
+  m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n float l_=dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb=mix(vec3(l_),gl_FragColor.rgb,'+(pale?'.2':'.42')+');gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(1.,.965,.905),'+(pale?'.38':'.3')+');')};
   m.customProgramCacheKey=()=>pale?'cenario-claro':'cenario';return m;
 }
 let OLS;
 function olmS(){
-  if(!OLS){OLS=new T.MeshBasicMaterial({color:lin('#8f7767'),side:T.BackSide});
-    OLS.onBeforeCompile=sh=>{sh.vertexShader='attribute vec3 onormal;\n'+sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+onormal*0.018;')};OLS.customProgramCacheKey=()=>'contorno-cenario'}
+  if(!OLS){OLS=new T.MeshBasicMaterial({color:lin('#b5a092'),side:T.BackSide});
+    OLS.onBeforeCompile=sh=>{sh.vertexShader='attribute vec3 onormal;\n'+sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+onormal*0.012;')};OLS.customProgramCacheKey=()=>'contorno-cenario'}
   return OLS;
 }
 const SCEN=new Map();
@@ -908,7 +908,7 @@ function newRoom(ri){
     const rec=GLM[f[0]],o=f[4]||{};if(!rec||!rec.t)return;
     const m=rec.t.clone(),b=rec.box,s=o.h?o.h/b.size.y:FSC*(o.s||1),w=new T.Group();
     m.scale.multiplyScalar(s);m.position.set(-b.center.x*s,-b.min.y*s,-b.center.z*s);w.add(m);w.position.set(f[1],o.flat?.012:(o.y||0),f[2]);w.rotation.y=f[3]||0;g.add(w);
-    {const pale=/fridge|oven/.test(f[0]);w.traverse(c=>{if(c.isMesh)c.material=c.userData.ol?olmS():scen(c.material,pale)})}
+    {const pale=!o.flat;w.traverse(c=>{if(c.isMesh)c.material=c.userData.ol?olmS():scen(c.material,pale)})}
     if(!o.flat)w.traverse(c=>{if(c.isMesh&&!c.userData.ol)R.gm.push(c)});
   });
   if(ri===0)DEC.window(wraw[1],-1.9,null);if(ri===1)DEC.window(wraw[0],.3,'#ff9fb5');if(ri===2)DEC.window(wraw[1],.6,'#b48cf0');
@@ -1507,10 +1507,10 @@ function useBoost(k){
     const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
     if(ptrs.size===1){
       moved+=Math.abs(dx)+Math.abs(dy);
-      if(moved>8){E.yaw-=dx*.009;G.last=Date.now();camUpdate()}
+      if(moved>8){E.yaw-=dx*.009;if(camFree())E.pitch=clamp(E.pitch+dy*.005,.38,1.2);G.last=Date.now();camUpdate()}
     }else if(ptrs.size===2){
       const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
-      if(false&&pd){
+      if(camFree()&&pd){
         E.zoom=clamp(E.zoom*d/pd,.85,2.6);
         const k=2*E.S/E.zoom/cv.clientHeight,mx=(mid.x-pm.x)*k,my=(mid.y-pm.y)*k/Math.sin(E.pitch);
         E.tx=clamp(E.tx-Math.cos(E.yaw)*mx-Math.sin(E.yaw)*my,-3,3);E.tz=clamp(E.tz+Math.sin(E.yaw)*mx-Math.cos(E.yaw)*my,-3,3);
@@ -1525,7 +1525,7 @@ function useBoost(k){
     if(had&&e.type==='pointerup'&&ptrs.size===0&&moved<=8&&Date.now()-downT<600)tapAt(e.clientX,e.clientY);
   };
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  cv.addEventListener('wheel',e=>{e.preventDefault()},{passive:false});
+  cv.addEventListener('wheel',e=>{e.preventDefault();if(!G||!camFree())return;E.zoom=clamp(E.zoom*(e.deltaY<0?1.1:.9),.85,2.6);if(E.zoom<=.9)E.tx=E.tz=0;camUpdate()},{passive:false});
 })();
 function tapAt(cx,cy){
   if(!G||G.over)return;
@@ -1692,7 +1692,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311803';
+const VERSAO='202612311808';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
@@ -1702,11 +1702,10 @@ function checkUpdate(){
 }
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
-/* Câmera em 3 níveis fixos, para testar e escolher: 1 perto e baixa, 2 média, 3 alta e longe. O dedo só gira. */
-const CAMS=[[.5,1.75],[.62,1.5],[.8,1.3]];
-function camN(){let n=0;try{n=+localStorage.getItem('tnl-camera')||0}catch(e){}return clamp(n,0,2)}
-function camPreset(){const c=CAMS[camN()];E.pitch=c[0];E.zoom=c[1];$('camBtn').textContent='Câmera '+(camN()+1)}
-$('camBtn').onclick=()=>{try{localStorage.setItem('tnl-camera',(camN()+1)%3)}catch(e){}camPreset();camUpdate()};
+/* Câmera: "fixa" fica perto e baixa e o dedo só gira (uma mão); "livre" também inclina, e dois dedos aproximam e arrastam. */
+function camFree(){try{return localStorage.getItem('tnl-camera-livre')==='1'}catch(e){return false}}
+function camPreset(){E.pitch=.5;E.zoom=1.75;E.tx=E.tz=0;$('camBtn').textContent=camFree()?'Câmera livre':'Câmera fixa'}
+$('camBtn').onclick=()=>{try{localStorage.setItem('tnl-camera-livre',camFree()?'0':'1')}catch(e){}camPreset();camUpdate();toast(camFree()?'Câmera livre: arraste para girar e inclinar, dois dedos para aproximar.':'Câmera fixa: arraste para girar.')};
 </script>
 </body>
 </html>
