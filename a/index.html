@@ -248,7 +248,7 @@ const ROOMS=[
   kinds:['flor','cacto','cogumelo','planta','bola','maca','pato','chapeu','foguete','carrinho','lapis','sorvete']}
 ];
 ROOMS.splice(0,6,ROOMS[1],ROOMS[0],ROOMS[3]);
-ROOMS.push({name:'Camarim',secret:'Gaveta secreta',wall:'#f6c4dc',floor:'#e0bd98',kinds:[]},{name:'Estúdio',secret:'Bastidores',wall:'#c8c0f0',floor:'#b98f68',kinds:[]});
+ROOMS.push({name:'Camarim',secret:'Gaveta secreta',wall:'#f6c4dc',floor:'#e0bd98',kinds:[]},{name:'Estúdio',secret:'Bastidores',wall:'#c8c0f0',floor:'#b98f68',kinds:[]},{name:'Laranjal',secret:'Paiol',wall:'#f3b27a',floor:'#c9a06a',kinds:[]});
 const NAMES={tigela:'tigela',panela:'panela',tomate:'tomate',alface:'alface',cebola:'cebola',batata:'batata',carne:'carne',pao:'pão',molho:'molho',tabua:'tábua',tampa:'tampa',caixote:'caixote',livros:'pilha de livros',retrato:'porta-retrato',banquinho:'banquinho',caixa:'caixa',radio:'rádio',urso:'urso',almofada:'almofada',livro:'livro',chapeu:'chapéu',relogio:'despertador',abajur:'abajur',presente:'presente',bola:'bola',
  carrinho:'carrinho',robo:'robô',camera:'câmera',vela:'vela',caneca:'caneca',maca:'maçã',rosquinha:'rosquinha',cupcake:'cupcake',hamburguer:'hambúrguer',
  bule:'bule',garrafa:'garrafa',sorvete:'sorvete',pote:'pote',cogumelo:'cogumelo',planta:'planta',pato:'pato',sabonete:'sabonete',papel:'papel',flor:'flor',
@@ -263,6 +263,8 @@ const PLURAL={fone:'Fones',estojo:'Estojos de violão',videogame:'Videogames',es
 Object.assign(NAMES,{fone:'fone',estojo:'estojo de violão',videogame:'videogame',espelho:'espelho',capacete:'capacete',picles:'picles',nave:'nave',batom:'batom',esmalte:'esmalte',perfume:'perfume',pincel:'pincel',paleta:'paleta',po:'pó compacto',necessaire:'nécessaire',creme:'creme',violao:'violão',camera:'câmera',guardachuva:'guarda-chuva',garrafa:'garrafa',pelucia:'pelúcia',cubo:'cubo mágico',patins:'patins',flor:'flor',gibi:'gibi',taco:'taco',bau:'caixa fechada',notebook:'notebook',monitor:'monitor',caixasom:'caixa de som',televisao:'televisão',luminaria:'luminária',lixeira:'lixeira',travesseiro:'travesseiro',cafeteira:'cafeteira',torradeira:'torradeira',liquidificador:'liquidificador',faca:'faca',escorredor:'escorredor',refeicao:'refeição',microondas:'micro-ondas',teclado:'teclado',mouse:'mouse'});
 Object.keys(PLURAL).forEach(k=>{if(!NAMES[k])NAMES[k]=PLURAL[k].toLowerCase()});
 Object.assign(PLURAL,{prato:'Pratos e tigelas',livros:'Livros',retrato:'Porta-retratos'});Object.assign(NAMES,{prato:'prato',livros:'livro',retrato:'porta-retrato'});
+Object.assign(PLURAL,{laranja:'Laranjas',cxlaranja:'Caixas de laranja',sucolaranja:'Sucos de laranja',laranjeira:'Laranjeiras',trator:'Tratores',botina:'Botas',chapeupalha:'Chapéus de palha',vestido:'Vestidos',vinil:'Discos',pulseira:'Pulseiras da amizade',microfone:'Microfones',melancia:'Melancias',sabre:'Sabres de luz',malaviagem:'Malas',globo:'Globos',passaporte:'Passaportes',lirio:'Lírios'});
+Object.assign(NAMES,{laranja:'laranja',cxlaranja:'caixa de laranja',sucolaranja:'suco de laranja',laranjeira:'laranjeira',trator:'trator',botina:'bota',chapeupalha:'chapéu de palha',vestido:'vestido',vinil:'disco',pulseira:'pulseira da amizade',microfone:'microfone',melancia:'melancia',sabre:'sabre de luz',malaviagem:'mala',globo:'globo',passaporte:'passaporte',lirio:'lírio'});
 const CATS={},CATOF={};Object.keys(PLURAL).forEach(k=>{CATS[k]={name:PLURAL[k],kinds:[k]};CATOF[k]=k});
 /* O que existe em cada cômodo: objetos que fazem sentido naquele lugar, com pouca repetição entre cômodos. */
 /* Cada tipo de objeto e os arquivos de modelo que ele pode usar (moldes diferentes de verdade).
@@ -279,6 +281,8 @@ const KF={
  banquinho:['f/chair_stool','f/chair_stool_wood'],urso:['k/bear'],caixa:['k/cardboardBoxClosed','k/cardboardBoxOpen'],planta:['k/plantSmall1','k/plantSmall2','k/plantSmall3','k/pottedPlant'],radio:['k/radio'],bau:['m/comicbox_closed'],
  violao:['m/guitar_A','m/guitar_B'],camera:['m/instantcamera','m/instantcamera_green'],guardachuva:['m/umbrella_blue','m/umbrella_green','m/umbrella_pink','m/umbrella_yellow'],garrafa:['m/waterbottle_A','m/waterbottle_B'],
  pelucia:['m/chicken_plushie_A','m/chicken_plushie_B'],cubo:['m/puzzlecube_complete'],patins:['m/rollerskate_A','m/rollerskate_B'],flor:['m/flax_flower_A','m/flax_flower_B'],gibi:['m/comicbook_A','m/comicbooks_stacked'],taco:['m/taco'],
+ laranja:['c/laranja'],cxlaranja:['c/cxlaranja'],sucolaranja:['c/sucolaranja'],laranjeira:['c/laranjeira'],trator:['c/trator'],botina:['c/botina'],chapeupalha:['c/chapeupalha'],vestido:['c/vestido1','c/vestido2','c/vestido3','c/vestido4'],
+ vinil:['c/vinil1','c/vinil2','c/vinil3','c/vinil4','c/vinil5','c/vinil6','c/vinil7'],pulseira:['c/pulseira'],microfone:['c/microfone'],melancia:['c/melancia'],sabre:['c/sabre1','c/sabre2','c/sabre3','c/sabre4'],malaviagem:['c/mala1','c/mala2','c/mala3'],globo:['c/globo'],passaporte:['c/passaporte'],lirio:['c/lirio'],
  fone:['n/cat_headphones_A','n/cat_headphones_B','n/cat_headphones_C','n/cat_headphones_D'],estojo:['n/guitarcase'],videogame:['n/handheld_console'],espelho:['n/ornate_mirror'],capacete:['n/bicycle_helmet'],picles:['n/pickle_jar'],nave:['s/lander_A','s/lander_B','s/spacetruck'],
  batom:['q/bottle_lipstick','q/bottle_lipstick_002'],esmalte:['q/bottle_nail_polish'],perfume:['q/bottle_perfume'],pincel:['q/brush_large_blush','q/brush_large_fan','q/brush_large_blender'],paleta:['q/make_up_pallete_open','q/make_up_pallete_open_005','q/make_up_pallete_open_006','q/make_up_pallete_open_007'],po:['q/make_up_powder_open'],necessaire:['q/container_bag'],creme:['q/lotion_bottle_large','q/lotion_tube'],
  notebook:['k/laptop'],teclado:['k/computerKeyboard'],monitor:['k/computerScreen'],caixasom:['k/speaker','k/speakerSmall'],televisao:['k/televisionVintage','k/televisionModern'],
@@ -290,15 +294,15 @@ const KF={
    Os objetos seguem a mesma ordem de tamanho da vida real, mas com a diferença comprimida: em escala exata um tomate
    teria 4 pontos de tela no celular e ninguém conseguiria tocar. A cadeira mede 0,98. O menor objeto (tomate, cebola) fica com um terço disso e o maior (violão) com 85%.
    No Camarim tudo é miúdo (batom, esmalte), então o cômodo inteiro é visto 1,6 vez maior: a proporção entre os objetos dele se mantém. */
-const RSC=[1,1,1,1.6,1.1];
+const RSC=[1,1,1,1.6,1.1,1.1];
 const REAL={prato:.26,tigela:.2,frigideira:.42,panela:.32,hamburguer:.13,cenoura:.18,queijo:.16,tomate:.09,alface:.18,cebola:.09,batata:.1,carne:.22,pao:.12,pote:.15,molho:.2,tabua:.38,tampa:.24,papel:.28,caixote:.42,
- almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.4,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.3,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
+ almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.4,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.3,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.32,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.85,Math.max(.34,.26+1.15*REAL[k])));
 const RK=[
- ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles'],
- ['almofada','livros','cacto','retrato','abajur','pelucia','cubo','patins','flor','gibi','nave'],
- ['almofada','livros','cacto','retrato','abajur','camera','guardachuva','garrafa','flor','capacete','gibi']];
-RK.push(['batom','esmalte','perfume','pincel','paleta','po','necessaire','creme','flor'],['violao','estojo','fone','videogame','gibi','cubo','camera','nave','almofada']);
+ ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles','laranja','sucolaranja'],
+ ['almofada','livros','cacto','retrato','abajur','pelucia','cubo','patins','lirio','gibi','nave'],
+ ['almofada','livros','cacto','retrato','abajur','camera','guardachuva','malaviagem','globo','passaporte','flor']];
+RK.push(['batom','esmalte','perfume','pincel','paleta','po','necessaire','creme','vestido','lirio'],['violao','estojo','fone','vinil','pulseira','microfone','melancia','sabre','videogame','nave'],['laranja','cxlaranja','sucolaranja','laranjeira','trator','botina','chapeupalha']);
 ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 /* Móveis de cada cômodo: [arquivo, x, z, giro, opções]. Carregados antes de a fase começar. */
 const FURN=[
@@ -316,14 +320,15 @@ FURN.push(
  [['f/table_medium_long',0,-2.9,0],['n/ornate_mirror',0,-3.45,0,{y:1.0,h:1.25}],['f/chair_stool',0,-1.9,0],['f/cabinet_medium',-2.4,-3.1,0],['f/shelf_A_big',2.3,-3.4,0,{y:1.5}],['f/armchair',-2.7,1.2,1.5708],
   ['f/rug_oval_B',.3,.8,0,{s:1.25,flat:1}],['f/lamp_standing',2.95,-2.6,0],['f/table_small',2.6,1.6,0],['f/pictureframe_large_A',-3.52,-.8,1.5708,{y:1.25}]],
  [['f/couch_pillows',-2.88,-.2,1.5708],['f/table_low',-.6,.2,0],['f/table_medium',1.6,-3.0,0],['n/gamer_chair_A',1.6,-1.9,3.1416],['f/shelf_B_large',-1.4,-3.4,0,{y:1.5}],['f/cabinet_small',-1.4,-3.1,0],
-  ['f/rug_rectangle_B',-.4,.6,0,{s:1.25,flat:1}],['f/lamp_standing',-3.0,2.9,0],['f/chair_stool_wood',1.2,1.8,0],['f/pictureframe_large_B',-3.52,2.0,1.5708,{y:1.25}]]);
+  ['f/rug_rectangle_B',-.4,.6,0,{s:1.25,flat:1}],['f/lamp_standing',-3.0,2.9,0],['f/chair_stool_wood',1.2,1.8,0],['f/pictureframe_large_B',-3.52,2.0,1.5708,{y:1.25}]],
+ [['b/Wood_Log_Stack',-2.5,-2.8,0,{h:.8}],['b/Fuel_A_Barrels',2.5,-2.8,0,{h:1.0}],['f/table_medium_long',0,-2.9,0],['b/Pallet_Wood',-2.3,1.5,0,{h:.2}],['b/Wood_Planks_Stack_Large',2.6,1.8,1.5708,{h:.6}],['b/Pallet_Wood_Covered_A',.3,1.3,0,{h:.5}],['f/chair_stool_wood',1.5,-1.8,0],['b/Fuel_B_Barrel',-3.0,-.6,0,{h:.95}]]);
 const ROOMCATS=ROOMS.map(r=>r.kinds);
 const ANCH=[
  {panela:[.45,-2.7],frigideira:[.45,-2.6],tabua:[-2.67,-2.7],pote:[-2.67,-2.6],molho:[-1.9,-2.6],papel:[-1.1,-2.4],prato:[.7,1.3],tigela:[.7,1.3],hamburguer:[.7,1.3],pao:[.7,1.4],tampa:[-2.72,.9],carne:[-2.72,.6],queijo:[-2.72,1.2],
   caixote:[1.9,-.9],cenoura:[1.6,-1.2],tomate:[1.2,-1.4],alface:[-.4,0],cebola:[-.8,-.6],batata:[-.2,-1.0]},
  {almofada:[-2.3,-2.2],urso:[-2.3,-1.9],livros:[1.6,-3.0],livro:[1.4,-2.2],abajur:[-.6,-3.0],retrato:[1.8,-3.0],quadro:[-1,.2],cacto:[2.4,1.6],planta:[2.2,.6],caixa:[.9,1.0],radio:[.6,1.3],banquinho:[-1.2,1.6]},
  {almofada:[-2.7,-.4],urso:[-2.6,-.1],livros:[-.4,.3],livro:[-.3,.4],retrato:[1.2,-3.0],quadro:[1.0,-2.3],abajur:[2.7,1.2],cacto:[2.4,.2],planta:[2.2,-.6],caixa:[.6,1.8],radio:[-.4,.5],banquinho:[1.2,1.4]}];
-ANCH.push({},{});
+ANCH.push({},{},{});
 
 const PER_ROOM=12,BOOST_PRICE=30,REVIVE_PRICE=40,HALF=3.5;
 
@@ -621,7 +626,7 @@ function buildModel(k,m){
   return g;
 }
 /* ================= Modelos de artistas (arquivos .gltf/.glb) ================= */
-const PACK={n:['models/mix2/','.gltf'],s:['models/space/','.gltf'],q:['models/makeup/','.glb'],m:['models/mix/','.gltf'],r:['models/rest/','.gltf'],f:['models/furn/','.gltf'],k:['models/kenney/','.glb']},GLM={},TOON={},FSC=.78;   // 1 unidade do modelo do KayKit vira 0,78 no jogo: cadeira com 0,98 de altura
+const PACK={b:['models/res/','.gltf'],n:['models/mix2/','.gltf'],s:['models/space/','.gltf'],q:['models/makeup/','.glb'],m:['models/mix/','.gltf'],r:['models/rest/','.gltf'],f:['models/furn/','.gltf'],k:['models/kenney/','.glb']},GLM={},TOON={},FSC=.78;   // 1 unidade do modelo do KayKit vira 0,78 no jogo: cadeira com 0,98 de altura
 function toonFor(src,pack){
   const key=src.map?'tex:'+pack:'cor:'+src.color.getHexString();
   if(!TOON[key]){const base=new T.MeshToonMaterial({map:src.map||null,color:src.map?0xffffff:src.color.clone(),gradientMap:grad()}),dim=base.clone();dim.color.multiply(lin('#cfc4bb'));base.userData.dim=dim;dim.userData.base=base;TOON[key]=base}
@@ -629,7 +634,7 @@ function toonFor(src,pack){
   return TOON[key];
 }
 /* Variação de cor: o mesmo modelo do artista com a cor girada. Só em objeto fabricado (louça, almofada, livro...), nunca em comida ou planta. */
-const HUEK={prato:1,tigela:1,panela:1,frigideira:1,tampa:1,pote:1,almofada:1,travesseiro:1,livro:1,livros:1,abajur:1,luminaria:1,retrato:1,quadro:1,lixeira:1,caixasom:1,radio:1,notebook:1,televisao:1,cafeteira:1,torradeira:1,liquidificador:1},HUES=[0,0,.3,.55],HUEM=new Map();
+const HUEK={garrafa:1,fone:1,videogame:1,capacete:1,nave:1,batom:1,esmalte:1,perfume:1,pincel:1,paleta:1,po:1,necessaire:1,creme:1,gibi:1,patins:1,camera:1,estojo:1,violao:1,pelucia:1,botina:1,chapeupalha:0,prato:1,tigela:1,panela:1,frigideira:1,tampa:1,pote:1,almofada:1,travesseiro:1,livro:1,livros:1,abajur:1,luminaria:1,retrato:1,quadro:1,lixeira:1,caixasom:1,radio:1,notebook:1,televisao:1,cafeteira:1,torradeira:1,liquidificador:1},HUES=[0,.12,.3,.55,.8],HUEM=new Map();
 function hueTex(tex,h){
   const im=tex.image,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
   const d=x.getImageData(0,0,c.width,c.height),p=d.data,col=new T.Color(),o={};
@@ -657,8 +662,55 @@ function prep(root,pack){
   ms.forEach(m=>{const ol=new T.Mesh(m.geometry,olm());ol.userData.ol=true;m.add(ol)});
   return root;
 }
+/* ===== Objetos construídos no jogo (pedido do Vitor em 31/12/2026: as referências da namorada, que não existem prontas no traço do KayKit).
+   Usam o mesmo sombreamento em degraus e o mesmo contorno dos modelos dos artistas. Cada função devolve o objeto com cerca de 1 de altura. ===== */
+const CM=(g,c,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const m=new T.Mesh(g,new T.MeshBasicMaterial({color:lin(c)}));m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.scale.set(sx,sy,sz);return m};
+const cSP=(r,c,...p)=>CM(new T.SphereGeometry(r,18,14),c,...p),cCY=(r1,r2,h,c,...p)=>CM(new T.CylinderGeometry(r1,r2,h,20),c,...p),cBX=(w,h,d,c,...p)=>CM(new T.BoxGeometry(w,h,d),c,...p),
+  cTO=(R,r,c,...p)=>CM(new T.TorusGeometry(R,r,10,24),c,...p),cLA=(pts,c,...p)=>CM(new T.LatheGeometry(pts.map(q=>new T.Vector2(q[0],q[1])),24),c,...p),
+  cGR=(...ms)=>{const g=new T.Group();ms.flat().forEach(m=>g.add(m));return g};
+function cTex(draw){const c=document.createElement('canvas');c.width=c.height=256;draw(c.getContext('2d'));const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=T.RepeatWrapping;return t}
+function cMap(m,tex){m.material=new T.MeshBasicMaterial({map:tex,color:0xffffff});return m}
+/* estampa tropical: flores e folhas grandes sobre fundo de cor viva */
+function printTex(bg,cols,seed){return cTex(x=>{let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;x.fillStyle=bg;x.fillRect(0,0,256,256);
+  for(let i=0;i<10;i++){x.fillStyle=cols[3];x.save();x.translate(r()*256,r()*256);x.rotate(r()*6);x.beginPath();x.ellipse(0,0,26,9,0,0,7);x.fill();x.restore()}
+  for(let i=0;i<14;i++){const cx=r()*256,cy=r()*256,R=12+r()*10;x.fillStyle=cols[i%3];for(let k=0;k<5;k++){const a=k*1.2566;x.beginPath();x.arc(cx+Math.cos(a)*R*.7,cy+Math.sin(a)*R*.7,R*.55,0,7);x.fill()}x.fillStyle='#fff6c9';x.beginPath();x.arc(cx,cy,R*.32,0,7);x.fill()}})}
+const cOrange=(x,y,z,r)=>cSP(r,'#ff8a1f',x,y,z,0,0,0,1,.93,1);
+function vestido(bg,cols,seed){const d=cMap(cLA([[0,1.0],[.11,1.0],[.17,.94],[.2,.78],[.14,.62],[.21,.5],[.43,.1],[.47,.02],[0,.02]],'#fff'),printTex(bg,cols,seed));
+  return cGR(d,cCY(.02,.02,.2,'#fff6e8',.1,1.06,0,0,0,-.25),cCY(.02,.02,.2,'#fff6e8',-.1,1.06,0,0,0,.25),cBX(.34,.03,.03,'#b98a5a',0,1.16,0),cCY(.012,.012,.12,'#8a8f9a',0,1.23,0))}
+function vinil(col){return cGR(cBX(.8,.8,.07,col,0,.4,0),cBX(.5,.12,.075,'#fff6e8',0,.62,0),cCY(.36,.36,.05,'#1c1c22',.24,.4,0,R2,0,0),cCY(.13,.13,.055,'#f4d03f',.24,.4,0,R2,0,0))}
+function pulseira(cols,y){const g=[];for(let i=0;i<14;i++){const a=i/14*6.2832;g.push(i%5===2?cBX(.13,.13,.13,'#ffffff',Math.cos(a)*.36,y,Math.sin(a)*.36,0,-a,0):cSP(.085,cols[i%cols.length],Math.cos(a)*.36,y,Math.sin(a)*.36))}return g}
+function sabre(col){return cGR(cCY(.07,.07,.34,'#9aa0aa',0,.17,0),cCY(.085,.085,.05,'#3a3f4a',0,.06,0),cCY(.085,.085,.05,'#3a3f4a',0,.3,0),cBX(.05,.06,.05,'#e2475c',.07,.2,0),cCY(.05,.05,.95,col,0,.82,0),cSP(.05,col,0,1.295,0))}
+function mala(col,dk){return cGR(cBX(.66,.86,.3,col,0,.5,0),cBX(.68,.06,.32,dk,0,.32,0),cBX(.68,.06,.32,dk,0,.68,0),cCY(.02,.02,.26,'#8a8f9a',-.16,1.06,0),cCY(.02,.02,.26,'#8a8f9a',.16,1.06,0),cBX(.38,.05,.05,'#3a3f4a',0,1.2,0),
+  cSP(.06,'#2b2b2b',-.24,.05,.1),cSP(.06,'#2b2b2b',.24,.05,.1),cSP(.06,'#2b2b2b',-.24,.05,-.1),cSP(.06,'#2b2b2b',.24,.05,-.1),cBX(.16,.12,.02,'#f4d03f',-.14,.5,.16,0,0,.2),cCY(.08,.08,.02,'#e2475c',.16,.82,.16,R2,0,0),cBX(.14,.1,.02,'#58c2a4',.14,.48,.16,0,0,-.25))}
+const CODE={
+ laranja:()=>cGR(cOrange(0,.5,0,.5),cSP(.05,'#d96f0c',0,.04,0,0,0,0,1,.4,1),cCY(.03,.035,.1,'#5a3a1a',0,.98,0),cSP(.2,'#3f9a3a',.17,1.0,0,0,0,-.5,1,.22,.55)),
+ cxlaranja:()=>cGR(cBX(1,.1,.8,'#b9824f',0,.05,0),cBX(1,.34,.07,'#a9713f',0,.22,.365),cBX(1,.34,.07,'#a9713f',0,.22,-.365),cBX(.07,.34,.8,'#a9713f',.465,.22,0),cBX(.07,.34,.8,'#a9713f',-.465,.22,0),
+   [[-.28,-.18],[0,-.18],[.28,-.18],[-.28,.18],[0,.18],[.28,.18]].map(p=>cOrange(p[0],.34,p[1],.17)),cOrange(-.14,.56,0,.17),cOrange(.14,.56,0,.17),cSP(.07,'#3f9a3a',.2,.72,.04,0,0,-.4,1,.25,.6)),
+ sucolaranja:()=>cGR(cCY(.27,.2,.72,'#ffa726',0,.36,0),cCY(.285,.285,.05,'#ffffff',0,.73,0),cCY(.21,.21,.03,'#dfe6ec',0,.015,0),cCY(.028,.028,.62,'#e2475c',.1,.88,0,0,0,-.22),
+   cCY(.17,.17,.05,'#ff8a1f',-.27,.76,0,R2,0,0),cCY(.13,.13,.06,'#ffd08a',-.27,.76,0,R2,0,0)),
+ laranjeira:()=>cGR(cLA([[0,0],[.3,0],[.37,.34],[0,.34]],'#c2703d'),cCY(.33,.33,.03,'#5a3a1a',0,.33,0),cCY(.06,.08,.46,'#7a4a24',0,.57,0),cSP(.44,'#3f9a3a',0,1.12,0),cSP(.3,'#4fb04a',.27,.98,.1),cSP(.3,'#4fb04a',-.22,1.3,-.1),cSP(.26,'#4fb04a',-.1,.95,.3),
+   [[.42,1.1,.08],[-.3,1.02,.3],[.1,1.5,.2],[-.38,1.28,-.2],[.2,.95,.38],[.05,1.2,-.43],[.36,1.34,-.2]].map(p=>cOrange(p[0],p[1],p[2],.1))),
+ trator:()=>cGR(cBX(.74,.3,.42,'#2f8f3f',.2,.52,0),cBX(.44,.24,.46,'#2f8f3f',-.36,.5,0),cBX(.4,.34,.4,'#bfe6ff',-.36,.78,0),cBX(.5,.06,.5,'#f4d03f',-.36,.98,0),
+   [[-.56,.2],[-.16,.2],[-.56,-.2],[-.16,-.2]].map(p=>cBX(.04,.34,.04,'#2f8f3f',p[0],.78,p[1])),cBX(.05,.22,.34,'#f4d03f',.58,.52,0),cCY(.035,.035,.36,'#555b66',.36,.84,.12),cCY(.05,.05,.06,'#555b66',.36,1.04,.12),
+   [.3,-.3].map(z=>[cCY(.34,.34,.16,'#2b2b2b',-.36,.34,z,R2,0,0),cCY(.15,.15,.18,'#f4d03f',-.36,.34,z,R2,0,0)]),[.27,-.27].map(z=>[cCY(.2,.2,.13,'#2b2b2b',.42,.2,z,R2,0,0),cCY(.09,.09,.15,'#f4d03f',.42,.2,z,R2,0,0)])),
+ botina:()=>cGR(cCY(.2,.17,.56,'#9a5a2c',0,.54,0),cSP(.2,'#9a5a2c',.17,.2,0,0,0,0,1.55,.8,.95),cBX(.62,.07,.34,'#3f2618',.14,.035,0),cBX(.18,.13,.3,'#3f2618',-.1,.065,0),cTO(.2,.035,'#f4d03f',0,.82,0,R2,0,0),cBX(.02,.3,.14,'#f4d03f',.19,.56,0)),
+ chapeupalha:()=>cGR(cLA([[0,.44],[.27,.44],[.31,.38],[.33,.12],[.64,.07],[.68,.03],[0,.03]],'#e8c66a'),cCY(.335,.335,.09,'#c0392b',0,.17,0)),
+ vestido1:()=>vestido('#ff5a8a',['#ffd23f','#ffffff','#ff8a1f','#1f9a6a'],7),vestido2:()=>vestido('#17a39b',['#ff8fc0','#ffd23f','#ffffff','#0f6b66'],23),vestido3:()=>vestido('#ffd23f',['#e2475c','#3f7fbf','#ffffff','#3f9a3a'],51),vestido4:()=>vestido('#3f5fbf',['#ff8a1f','#ff8fc0','#ffffff','#7dd3fc'],88),
+ vinil1:()=>vinil('#b9a3e3'),vinil2:()=>vinil('#c0392b'),vinil3:()=>vinil('#e8c66a'),vinil4:()=>vinil('#3f7fbf'),vinil5:()=>vinil('#2b2b33'),vinil6:()=>vinil('#f7a8c4'),vinil7:()=>vinil('#6b9a7a'),
+ pulseira:()=>cGR(pulseira(['#ff8fc0','#b48cf0','#7dd3fc'],.09),pulseira(['#ffd23f','#ff8a1f','#58c2a4'],.27),pulseira(['#e2475c','#ffffff','#3f7fbf'],.45)),
+ microfone:()=>cGR(cCY(.24,.26,.06,'#3a3f4a',0,.03,0),cCY(.03,.03,.3,'#8a8f9a',0,.2,0),cCY(.07,.1,.5,'#b48cf0',0,.56,0,0,0,.25),cSP(.19,'#f4d03f',-.1,.92,0),cTO(.19,.03,'#8a8f9a',-.1,.92,0,R2,0,.25)),
+ melancia:()=>{const m=cMap(cSP(.5,'#fff',0,.5,0,0,0,0,1.25,1,1),cTex(x=>{for(let i=0;i<16;i++){x.fillStyle=i%2?'#2f8f3f':'#1f6a2c';x.fillRect(i*16,0,16,256)}}));return cGR(m,cCY(.03,.03,.1,'#5a3a1a',0,1.0,0))},
+ sabre1:()=>sabre('#6fd0ff'),sabre2:()=>sabre('#7dff8a'),sabre3:()=>sabre('#ff5a5a'),sabre4:()=>sabre('#c77dff'),
+ mala1:()=>mala('#3f7fbf','#2f5f8f'),mala2:()=>mala('#ff8fc0','#d96a9c'),mala3:()=>mala('#ffd23f','#d9a441'),
+ globo:()=>cGR(cCY(.22,.26,.06,'#7a4a24',0,.03,0),cCY(.03,.03,.22,'#7a4a24',0,.17,0),cSP(.4,'#3f9fe0',0,.66,0),[[.3,.8,.2],[-.25,.74,.26],[.1,.5,.36],[-.3,.6,-.24],[.2,.9,-.26],[.34,.56,-.14],[-.1,1.0,.1]].map(p=>cSP(.15,'#4fb04a',p[0]*.93,(p[1]-.66)*.93+.66,p[2]*.93,0,0,0,1,.8,1)),cTO(.44,.022,'#d9a441',0,.66,0,0,0,.4)),
+ passaporte:()=>cGR(cBX(.5,.7,.1,'#22386b',0,.35,0),cBX(.46,.66,.11,'#f3ead6',.01,.35,0),cBX(.5,.7,.04,'#22386b',0,.35,.035),cCY(.11,.11,.03,'#e8c66a',0,.42,.05,R2,0,0),cBX(.26,.035,.03,'#e8c66a',0,.2,.05),cBX(.2,.03,.03,'#e8c66a',0,.14,.05)),
+ lirio:()=>{const g=cGR(cLA([[0,0],[.17,0],[.21,.2],[.12,.42],[.17,.5],[0,.5]],'#bfe6ff'),cCY(.025,.025,.62,'#3f9a3a',0,.8,0),cSP(.16,'#3f9a3a',.14,.72,0,0,0,-.9,1,.22,.5),cSP(.16,'#3f9a3a',-.14,.84,0,0,0,.9,1,.22,.5));
+   for(let i=0;i<6;i++){const p=new T.Group();p.position.set(0,1.1,0);p.rotation.y=i*1.0472;p.add(cSP(.24,i%2?'#ff8fc0':'#ff6fae',0,.14,.2,.95,0,0,.42,1,.2));g.add(p)}
+   for(let i=0;i<3;i++){const p=new T.Group();p.position.set(0,1.12,0);p.rotation.y=i*2.094+.5;p.add(cCY(.012,.012,.26,'#fff6c9',0,.13,.05,.35,0,0),cSP(.035,'#f4a300',0,.27,.1));g.add(p)}return g}
+};
 function loadModel(key){
   if(GLM[key])return GLM[key].p;
+  if(key[0]==='c'){const rc=GLM[key]={};rc.t=prep(CODE[key.slice(2)](),'c:'+key);const b=new T.Box3().setFromObject(rc.t);rc.box={min:b.min,max:b.max,size:b.getSize(new T.Vector3()),center:b.getCenter(new T.Vector3())};rc.p=Promise.resolve(rc);return rc.p}
   const rec=GLM[key]={},pk=key[0],pp=PACK[pk];
   rec.p=new Promise(res=>new T.GLTFLoader().load(pp[0]+key.slice(2)+pp[1],g=>{rec.t=prep(g.scene,pk);const b=new T.Box3().setFromObject(rec.t);rec.box={min:b.min,max:b.max,size:b.getSize(new T.Vector3()),center:b.getCenter(new T.Vector3())};res(rec)},undefined,
     e=>{console.warn('modelo não carregou',key);const m=new T.Mesh(new T.BoxGeometry(.5,.5,.5),new T.MeshToonMaterial({color:0xffb3c4,gradientMap:grad()}));m.position.y=.25;rec.t=new T.Group();rec.t.add(m);rec.box={min:new T.Vector3(-.25,0,-.25),max:new T.Vector3(.25,.5,.25),size:new T.Vector3(.5,.5,.5),center:new T.Vector3(0,.25,0)};res(rec)}));
@@ -885,7 +937,7 @@ const CLOUDS=[[1,2.4,1.55],[1,-.4,1.75],[0,2.0,1.7],[0,-3.1,1.6],[1,-2.9,1.6],nu
 const CATPOS=[[-2.3,.74,-.4,.6],[-3.0,0,2.7,.9],[2.95,.72,-2.6,2.4],[-2.62,.64,.5,.3],[-1.6,.6,-1.55,1.2],[2.4,0,2.3,-2.2]];
 function wallFrame(i){const p=[[0,-3.62,0],[-3.62,0,R2],[0,3.62,Math.PI],[3.62,0,-R2]][i],g=new T.Group();g.position.set(p[0],0,p[1]);g.rotation.y=p[2];return g}
 [GARL,CLOUDS,SOUTHX,HIDC].forEach(a=>a.splice(0,6,a[1],a[0],a[3]));CATPOS.splice(0,6,[-3.0,0,2.7,.9],[2.6,0,2.2,-2.3],[2.4,0,1.8,-2.2]);
-GARL.push([],[]);CLOUDS.push(null,null);SOUTHX.push(-1.3,1.5);HIDC.push('','');CATPOS.push([2.6,0,2.4,-2.3],[2.7,0,2.6,-2.2]);
+GARL.push([],[],[]);CLOUDS.push(null,null,null);SOUTHX.push(-1.3,1.5,-1.3);HIDC.push('','','');CATPOS.push([2.6,0,2.4,-2.3],[2.7,0,2.6,-2.2],[-2.8,0,2.7,.9]);
 const WALLS=[
   r=>wallTex('w0','#f7cdd8','dots',{type:'panel',h:.38,c:'#fffaf4'}),
   r=>wallTex('w1','#fbe3a1','diamond',{type:'tile',h:.46,c:'#fffdf7',trim:'#7fa9c4'}),
@@ -898,7 +950,7 @@ const FLOORS=[
   ()=>woodTex('f3','#c79a70'),()=>woodTex('f4','#a98c73'),()=>grassTex('f5')
 ];
 [WALLS,FLOORS].forEach(a=>a.splice(0,6,a[1],a[0],a[3]));
-WALLS.push(r=>wallTex('w5','#f6c4dc','dots',{type:'panel',h:.38,c:'#fffaf4'}),r=>wallTex('w6','#c8c0f0','stripes',{type:'panel',h:.34,c:'#fbf9ff'}));FLOORS.push(()=>woodTex('f6','#e0bd98'),()=>woodTex('f7','#b98f68'));
+WALLS.push(r=>wallTex('w5','#f6c4dc','dots',{type:'panel',h:.38,c:'#fffaf4'}),r=>wallTex('w6','#c8c0f0','stripes',{type:'panel',h:.34,c:'#fbf9ff'}));FLOORS.push(()=>woodTex('f6','#e0bd98'),()=>woodTex('f7','#b98f68'),()=>woodTex('f8','#c9a06a'));WALLS.push(r=>wallTex('w7','#f3b27a','none',{type:'panel',h:.5,c:'#e7c9a0'}));
 function newRoom(ri){
   const info=ROOMS[ri],g=new T.Group(),st=new T.Group(),R={g,ri,foots:[],tops:[],cont:null,walls:[],occ:[]},garden=ri===5,wraw=[0,1,2,3].map(wallFrame);
   const add=m=>{st.add(m);return m};
@@ -1749,7 +1801,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311903';
+const VERSAO='202612311910';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
