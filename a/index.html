@@ -290,13 +290,13 @@ const KF={
    Os objetos seguem a mesma ordem de tamanho da vida real, mas com a diferença comprimida: em escala exata um tomate
    teria 4 pontos de tela no celular e ninguém conseguiria tocar. Os objetos são o destaque: o maior (almofada, caixote) fica com a altura da cadeira; o menor (tomate, cebola) com metade. */
 const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura:.2,queijo:.18,tomate:.09,alface:.2,cebola:.09,batata:.1,carne:.25,pao:.12,pote:.16,molho:.2,tabua:.4,tampa:.25,papel:.28,caixote:.4,
- almofada:.3,livros:.22,livro:.17,cacto:.2,retrato:.17,quadro:.22,abajur:.24,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.3,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,fone:.22,estojo:.42,videogame:.2,espelho:.38,capacete:.28,picles:.2,nave:.3,batom:.12,esmalte:.1,perfume:.14,pincel:.2,paleta:.18,po:.14,necessaire:.26,creme:.18,violao:.42,camera:.2,guardachuva:.4,garrafa:.24,pelucia:.3,cubo:.14,patins:.28,flor:.3,gibi:.26,taco:.18,faca:.22,escorredor:.36,refeicao:.26,microondas:.36,mouse:.14};
+ almofada:.3,livros:.22,livro:.17,cacto:.2,retrato:.17,quadro:.22,abajur:.24,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.3,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,fone:.22,estojo:.42,videogame:.2,espelho:.38,capacete:.28,picles:.2,nave:.3,batom:.36,esmalte:.3,perfume:.3,pincel:.42,paleta:.28,po:.24,necessaire:.3,creme:.34,violao:.6,camera:.2,guardachuva:.4,garrafa:.24,pelucia:.3,cubo:.14,patins:.28,flor:.3,gibi:.26,taco:.18,faca:.22,escorredor:.36,refeicao:.26,microondas:.36,mouse:.14};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.82,Math.max(.52,.45+.8*REAL[k])));
 const RK=[
  ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles'],
  ['almofada','livros','cacto','retrato','abajur','pelucia','cubo','patins','flor','gibi','nave'],
  ['almofada','livros','cacto','retrato','abajur','camera','guardachuva','garrafa','flor','capacete','gibi']];
-RK.push(['batom','esmalte','perfume','pincel','paleta','po','necessaire','creme','espelho','flor'],['violao','estojo','fone','videogame','gibi','cubo','camera','nave','almofada']);
+RK.push(['batom','esmalte','perfume','pincel','paleta','po','necessaire','creme','flor'],['violao','estojo','fone','videogame','gibi','cubo','camera','nave','almofada']);
 ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 /* Móveis de cada cômodo: [arquivo, x, z, giro, opções]. Carregados antes de a fase começar. */
 const FURN=[
@@ -311,7 +311,7 @@ const FURN=[
   ['f/rug_rectangle_stripes_A',-.2,.5,0,{s:1.25,flat:1}],['f/lamp_standing',2.95,-3.0,0],['f/chair_A',2.6,2.3,-2.4],['f/table_small',2.7,1.2,0],
   ['k/bookcaseClosedWide',-1.3,3.2,3.1416,{h:1.9}],['k/bookcaseOpen',3.2,-.9,-1.5708,{h:2.0}]]];
 FURN.push(
- [['f/table_medium_long',0,-2.9,0],['n/ornate_mirror',0,-3.45,0,{y:1.0}],['f/chair_stool',0,-1.9,0],['f/cabinet_medium',-2.4,-3.1,0],['f/shelf_A_big',2.3,-3.4,0,{y:1.5}],['f/armchair',-2.7,1.2,1.5708],
+ [['f/table_medium_long',0,-2.9,0],['n/ornate_mirror',0,-3.45,0,{y:1.0,h:1.25}],['f/chair_stool',0,-1.9,0],['f/cabinet_medium',-2.4,-3.1,0],['f/shelf_A_big',2.3,-3.4,0,{y:1.5}],['f/armchair',-2.7,1.2,1.5708],
   ['f/rug_oval_B',.3,.8,0,{s:1.25,flat:1}],['f/lamp_standing',2.95,-2.6,0],['f/table_small',2.6,1.6,0],['f/pictureframe_large_A',-3.52,-.8,1.5708,{y:1.25}]],
  [['f/couch_pillows',-2.88,-.2,1.5708],['f/table_low',-.6,.2,0],['f/table_medium',1.6,-3.0,0],['n/gamer_chair_A',1.6,-1.9,3.1416],['f/shelf_B_large',-1.4,-3.4,0,{y:1.5}],['f/cabinet_small',-1.4,-3.1,0],
   ['f/rug_rectangle_B',-.4,.6,0,{s:1.25,flat:1}],['f/lamp_standing',-3.0,2.9,0],['f/chair_stool_wood',1.2,1.8,0],['f/pictureframe_large_B',-3.52,2.0,1.5708,{y:1.25}]]);
@@ -1747,7 +1747,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311858';
+const VERSAO='202612311900';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
