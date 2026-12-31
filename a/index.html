@@ -288,10 +288,12 @@ const KF={
 /* Medida real de cada objeto, em metros (a maior dimensão). A cadeira do cenário tem 0,9 m e mede 0,98 no jogo,
    então 1 unidade do jogo vale cerca de 0,92 m. Os móveis usam essa escala direto.
    Os objetos seguem a mesma ordem de tamanho da vida real, mas com a diferença comprimida: em escala exata um tomate
-   teria 4 pontos de tela no celular e ninguém conseguiria tocar. Os objetos são o destaque: o maior (almofada, caixote) fica com a altura da cadeira; o menor (tomate, cebola) com metade. */
-const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura:.2,queijo:.18,tomate:.09,alface:.2,cebola:.09,batata:.1,carne:.25,pao:.12,pote:.16,molho:.2,tabua:.4,tampa:.25,papel:.28,caixote:.4,
- almofada:.3,livros:.22,livro:.17,cacto:.2,retrato:.17,quadro:.22,abajur:.24,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.3,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,fone:.22,estojo:.42,videogame:.2,espelho:.38,capacete:.28,picles:.2,nave:.3,batom:.36,esmalte:.3,perfume:.3,pincel:.42,paleta:.28,po:.24,necessaire:.3,creme:.34,violao:.6,camera:.2,guardachuva:.4,garrafa:.24,pelucia:.3,cubo:.14,patins:.28,flor:.3,gibi:.26,taco:.18,faca:.22,escorredor:.36,refeicao:.26,microondas:.36,mouse:.14};
-const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.82,Math.max(.52,.45+.8*REAL[k])));
+   teria 4 pontos de tela no celular e ninguém conseguiria tocar. A cadeira mede 0,98. O menor objeto (tomate, cebola) fica com um terço disso e o maior (violão) com 85%.
+   No Camarim tudo é miúdo (batom, esmalte), então o cômodo inteiro é visto 1,6 vez maior: a proporção entre os objetos dele se mantém. */
+const RSC=[1,1,1,1.6,1.1];
+const REAL={prato:.26,tigela:.2,frigideira:.42,panela:.32,hamburguer:.13,cenoura:.18,queijo:.16,tomate:.09,alface:.18,cebola:.09,batata:.1,carne:.22,pao:.12,pote:.15,molho:.2,tabua:.38,tampa:.24,papel:.28,caixote:.42,
+ almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.4,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.3,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
+const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.85,Math.max(.34,.26+1.15*REAL[k])));
 const RK=[
  ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles'],
  ['almofada','livros','cacto','retrato','abajur','pelucia','cubo','patins','flor','gibi','nave'],
@@ -1123,7 +1125,7 @@ function makeWorld(R){
   return w;
 }
 function spawnPhys(kind,x,y,z,r,world){
-  const v=pick(VARS[kind]||[0],r),md=Math.floor(r()*moldCount(kind)),g=new T.Group(),m=proto(kind,v,md).clone(),sc=(.25+.8*(KS[kind]||1))*(.94+r()*.12),d=DIM[kind+'|'+md];
+  const v=pick(VARS[kind]||[0],r),md=Math.floor(r()*moldCount(kind)),g=new T.Group(),m=proto(kind,v,md).clone(),sc=(.25+.8*(KS[kind]||1))*(.94+r()*.12)*(kind==='bau'?1:(RSC[E.room?E.room.ri:0]||1)),d=DIM[kind+'|'+md];
   m.traverse(o=>{if(o.isMesh)o.userData.shared=true});tint(m,kind,r);
   m.scale.setScalar(sc);m.position.set(-d.c.x*sc,-d.c.y*sc,-d.c.z*sc);g.add(m);
   const hit=new T.Mesh(HITGEO,HITMAT);hit.userData.shared=true;hit.scale.setScalar(Math.max(sc*1.05,.84));g.add(hit);
@@ -1747,7 +1749,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311900';
+const VERSAO='202612311903';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
