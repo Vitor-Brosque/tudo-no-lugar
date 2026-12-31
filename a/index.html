@@ -46,6 +46,7 @@ img{max-width:100%;-webkit-user-drag:none}
 .screen{position:absolute;inset:0;display:none;flex-direction:column}
 .screen.on{display:flex}
 .bx.pick{outline:4px solid #ffc93c;outline-offset:2px}
+.bx .label.multi{width:72px;height:72px;max-width:96%}
 #swapBtn{flex:none;margin:0 12px 8px;padding:9px 12px;border:0;border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--line);color:var(--ink);font:inherit;font-size:13px}
 #fsTip{flex:none;margin:0 12px 8px;padding:10px 12px;border:0;border-radius:14px;background:#1f2a44;color:#fff;font:inherit;font-size:13px;line-height:1.25;text-align:left}
 
@@ -1563,7 +1564,7 @@ function paintCard(i){
   el.classList.toggle('empty',!b);
   if(!b)return;
   el.classList.toggle('k1',b.need<=3);el.classList.toggle('k3',b.need>=5);el.style.flexGrow=b.need<=3?.82:b.need>=5?1.2:1;el.querySelector('.bar i').style.width=(100*b.shown/b.need)+'%';
-  el.querySelector('img').src=catThumb(b.cat);el.querySelector('.nm').textContent=CATS[b.cat].name;el.querySelector('.cnt').textContent=b.shown+'/'+b.need;
+  el.querySelector('img').src=catThumb(b.cat);el.querySelector('.label').classList.toggle('multi',CATS[b.cat].kinds.filter(k=>ROOMS[G.L.room].kinds.includes(k)).length>1);el.querySelector('.nm').textContent=CATS[b.cat].name;el.querySelector('.cnt').textContent=b.shown+'/'+b.need;
   el.setAttribute('aria-label','Caixa de '+CATS[b.cat].name+', '+b.shown+' de '+b.need);
 }
 function renderNext(){
@@ -1932,7 +1933,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311959';
+const VERSAO='202612312002';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
