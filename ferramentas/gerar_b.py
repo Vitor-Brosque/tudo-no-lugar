@@ -14,7 +14,7 @@ i=a.index("const PACK={");j=a.index("}",i);a=a[:i]+a[i:j].replace("['models/","[
 # sem móvel na frente tampando a vista: a câmera não gira
 a,n=re.subn(r",\s*\['(?:r/fridge_B|r/oven|k/bookcase\w+)'[^\]]*\]","",a);assert n==6,n
 # cenário com cor (como na referência), mas ainda atrás dos objetos
-rep("{const pale=!o.flat;","{const pale=false;")
+rep("pale=!o.flat&&!isC;","pale=false;")
 rep("gl_FragColor.rgb,'+(pale?'.2':'.42')+');","gl_FragColor.rgb,'+(pale?'.2':'.66')+');")
 rep("vec3(1.,.965,.905),'+(pale?'.38':'.3')+');","vec3(1.,.965,.905),'+(pale?'.38':'.14')+');")
 rep("OLS=new T.MeshBasicMaterial({color:lin('#b5a092'),side:T.BackSide})","OLS=new T.MeshBasicMaterial({color:lin('#7d6555'),side:T.BackSide})")
