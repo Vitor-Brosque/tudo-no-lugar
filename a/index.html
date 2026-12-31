@@ -269,13 +269,13 @@ const KF={
    então 1 unidade do jogo vale cerca de 0,92 m. Os móveis usam essa escala direto.
    Os objetos seguem a mesma ordem de tamanho da vida real, mas com a diferença comprimida: em escala exata um tomate
    teria 4 pontos de tela no celular e ninguém conseguiria tocar. Os objetos são o destaque: o maior (almofada, caixote) fica com a altura da cadeira; o menor (tomate, cebola) com metade. */
-const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura:.2,queijo:.18,tomate:.09,alface:.2,cebola:.09,batata:.1,carne:.25,pao:.12,pote:.16,molho:.2,tabua:.4,tampa:.25,papel:.28,caixote:.5,
- almofada:.5,livros:.28,livro:.24,cacto:.3,retrato:.22,quadro:.3,abajur:.5,banquinho:.45,urso:.4,caixa:.5,planta:.3,radio:.3};
+const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura:.2,queijo:.18,tomate:.09,alface:.2,cebola:.09,batata:.1,carne:.25,pao:.12,pote:.16,molho:.2,tabua:.4,tampa:.25,papel:.28,caixote:.4,
+ almofada:.42,livros:.28,livro:.24,cacto:.3,retrato:.22,quadro:.3,abajur:.32,banquinho:.45,urso:.4,caixa:.5,planta:.3,radio:.3};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.max(.48,1.55*Math.pow(REAL[k],.6)));
 const RK=[
  ['prato','tigela','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote'],
- ['almofada','livros','livro','cacto','retrato','quadro','abajur','caixa','planta','radio'],
- ['almofada','livros','livro','cacto','retrato','quadro','abajur','caixa','planta','radio']];
+ ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio'],
+ ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio']];
 ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 /* Móveis de cada cômodo: [arquivo, x, z, giro, opções]. Carregados antes de a fase começar. */
 const FURN=[
