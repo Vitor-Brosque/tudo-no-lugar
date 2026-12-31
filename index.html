@@ -491,6 +491,9 @@ const ALT={
  cacto:[()=>grp(cy(.3,.24,.26,'#ffd9e1',0,0,0),sp(.3,'#4fb060',0,.5,0,1,.9,1),...ring(8,(a,i)=>sp(.016,'#fff',Math.cos(a)*.29,.5+(i%2)*.1,Math.sin(a)*.29)),sp(.08,'#ff9fc0',0,.8,0,1,.6,1),sp(.03,'#ffc93c',0,.84,0),face(0,.5,.3,1.0,.3))],
  toalha:[()=>grp(bx(.8,.14,.6,'#7fd0c0',0,0,0,.06),bx(.78,.14,.58,'#fffdf5',0,.14,0,.06),bx(.76,.14,.56,'#ffb3c4',0,.28,0,.06))]
 };
+/* Tamanho de cada tipo em relação ao cenário (1 = médio). Antes tudo saía quase do mesmo tamanho e grande demais. */
+const KS={lapis:.68,sabonete:.68,perfume:.7,rosquinha:.7,cupcake:.72,maca:.68,cogumelo:.76,vela:.76,caneca:.7,papel:.74,relogio:.8,camera:.8,pote:.82,garrafa:.84,bule:.86,hamburguer:.8,
+  sorvete:.84,pato:.84,livro:.9,flor:.94,cacto:.94,chapeu:.95,toalha:.95,bola:1,robo:1,carrinho:1,foguete:1.04,presente:1.05,urso:1.12,planta:1.12,almofada:1.14,abajur:1.18};
 const moldCount=k=>3+(ALT[k]||[]).length;
 function buildModel(k,m){
   const na=(ALT[k]||[]).length;
@@ -689,14 +692,17 @@ function garland(g,x0,x1){
     g.add(rot(bx(.2,.2,.03,PASTEL[k%5],x,y-.14,.2,.02),0,0,.785));if(k<n)g.add(bx((x1-x0)/n+.02,.02,.02,'#b98360',x+(x1-x0)/n/2,y+.1,.2,.008))}
 }
 function cloud(g,x,y){g.add(sp(.2,'#fff',x,y,.06,1,.8,.25),sp(.26,'#fff',x+.26,y+.06,.06,1,.85,.25),sp(.18,'#fff',x+.52,y,.06,1,.8,.25),sp(.02,'#3a2a22',x+.18,y+.02,.12),sp(.02,'#3a2a22',x+.34,y+.02,.12),sp(.03,'#ff9db5',x+.1,y-.04,.11,1,.6,.5),sp(.03,'#ff9db5',x+.42,y-.04,.11,1,.6,.5))}
-function cat(R,x,y,z,ry,col){
-  const d='#3a2a22',p='#ffb3c4',g=grp(sp(.3,col,0,.2,0,1.3,.72,1),sp(.22,col,.34,.33,0),cy(0,.075,.13,col,.33,.5,-.12,8),cy(0,.075,.13,col,.33,.5,.12,8),cy(0,.04,.07,p,.345,.51,-.12,6),cy(0,.04,.07,p,.345,.51,.12,6),
-    sp(.02,d,.54,.36,-.08,.5,.5,1.8),sp(.02,d,.54,.36,.08,.5,.5,1.8),sp(.022,'#ff8fa8',.56,.31,0),sp(.035,p,.5,.29,-.14,.5,.6,1),sp(.035,p,.5,.29,.14,.5,.6,1),to(.2,.05,col,-.28,.07,.12),sp(.1,'#fff',.2,.12,.22,1.2,.6,.8));
+function cat(R,x,y,z,ry){
+  const c='#a3a8b4',k='#646a78',d='#3a2a22',p='#ffb3c4',w='#fffdf8',st=(px)=>{const m=to(.262,.024,k,px,.21,0,false);m.rotation.y=R2;m.scale.y=.8;return m};
+  const g=grp(sp(.3,c,0,.2,0,1.3,.72,1),st(-.2),st(-.06),st(.08),sp(.22,c,.34,.33,0),cy(0,.075,.13,c,.33,.5,-.12,8),cy(0,.075,.13,c,.33,.5,.12,8),cy(0,.04,.07,p,.345,.51,-.12,6),cy(0,.04,.07,p,.345,.51,.12,6),
+    sp(.03,k,.42,.52,0,.7,.5,2.2),sp(.026,k,.38,.53,-.06,.7,.5,1.8),sp(.026,k,.38,.53,.06,.7,.5,1.8),
+    sp(.02,d,.54,.36,-.08,.5,.5,1.8),sp(.02,d,.54,.36,.08,.5,.5,1.8),sp(.09,w,.5,.29,0,.7,.7,1.3),sp(.022,'#ff8fa8',.565,.31,0),sp(.035,p,.5,.29,-.15,.5,.6,1),sp(.035,p,.5,.29,.15,.5,.6,1),
+    to(.2,.05,c,-.28,.07,.12),sp(.06,k,-.2,.07,.3),sp(.1,w,.2,.12,.22,1.2,.6,.8));
   g.position.set(x,y,z);g.rotation.y=ry;R.add(g);
 }
 const GARL=[[[0,-3.4,.3],[1,-3.4,3.4]],[[1,-3.4,3.4]],[[1,-3.4,3.4]],[[1,-3.4,3.4]],[[0,-3.4,1.6]],[]];
 const CLOUDS=[[1,2.4,1.55],[1,-.4,1.75],[0,2.0,1.7],[0,-3.1,1.6],[1,-2.9,1.6],null];
-const CATPOS=[[-2.3,.74,-.4,.6,'#f6c38a'],[-3.0,0,2.7,.9,'#fffdf8'],[2.95,.72,-2.6,2.4,'#b9bfcc'],[-2.62,.64,.5,.3,'#f6c38a'],[-1.6,.6,-1.55,1.2,'#5a5563'],[2.4,0,2.3,-2.2,'#fffdf8']];
+const CATPOS=[[-2.3,.74,-.4,.6],[-3.0,0,2.7,.9],[2.95,.72,-2.6,2.4],[-2.62,.64,.5,.3],[-1.6,.6,-1.55,1.2],[2.4,0,2.3,-2.2]];
 function wallFrame(i){const p=[[0,-3.62,0],[-3.62,0,R2],[0,3.62,Math.PI],[3.62,0,-R2]][i],g=new T.Group();g.position.set(p[0],0,p[1]);g.rotation.y=p[2];return g}
 const WALLS=[
   r=>wallTex('w0','#f7cdd8','dots',{type:'panel',h:.38,c:'#fffaf4'}),
@@ -893,7 +899,7 @@ function makeSpots(R,n,useCont,r,stack){
 }
 const HITGEO=T?new T.SphereGeometry(.52,10,8):null,HITMAT=T?new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}):null;
 function spawn(kind,spot,r){
-  const v=pick(VARS[kind]||[0],r),md=Math.floor(r()*moldCount(kind)),g=new T.Group(),m=proto(kind,v,md).clone(),sc=(spot.small?.88:1.28)*(.95+r()*.1);
+  const v=pick(VARS[kind]||[0],r),md=Math.floor(r()*moldCount(kind)),g=new T.Group(),m=proto(kind,v,md).clone(),sc=(spot.small?.82:1.1)*(KS[kind]||1)*(.95+r()*.1);
   m.traverse(o=>{if(o.isMesh)o.userData.shared=true});
   m.scale.setScalar(sc);m.rotation.y=spot.cont?r()*.8-.4:r()*6.28;g.add(m);
   const hit=new T.Mesh(HITGEO,HITMAT);hit.userData.shared=true;hit.position.y=.44*sc;hit.scale.setScalar(sc);g.add(hit);
@@ -923,10 +929,10 @@ function makeWorld(R){
   return w;
 }
 function spawnPhys(kind,x,y,z,r,world){
-  const v=pick(VARS[kind]||[0],r),md=Math.floor(r()*moldCount(kind)),g=new T.Group(),m=proto(kind,v,md).clone(),sc=1.16*(.92+r()*.2),d=DIM[kind+'|'+md];
+  const v=pick(VARS[kind]||[0],r),md=Math.floor(r()*moldCount(kind)),g=new T.Group(),m=proto(kind,v,md).clone(),sc=(KS[kind]||1)*(.94+r()*.12),d=DIM[kind+'|'+md];
   m.traverse(o=>{if(o.isMesh)o.userData.shared=true});
   m.scale.setScalar(sc);m.position.set(-d.c.x*sc,-d.c.y*sc,-d.c.z*sc);g.add(m);
-  const hit=new T.Mesh(HITGEO,HITMAT);hit.userData.shared=true;hit.scale.setScalar(sc*1.05);g.add(hit);
+  const hit=new T.Mesh(HITGEO,HITMAT);hit.userData.shared=true;hit.scale.setScalar(Math.max(sc*1.05,.84));g.add(hit);
   const hx=d.s.x*sc/2,hy=d.s.y*sc/2,hz=d.s.z*sc/2;
   const body=new C.Body({mass:1,linearDamping:.2,angularDamping:.5});
   body.addShape(ROUND[kind]?new C.Sphere(hy):new C.Box(new C.Vec3(hx*.94,hy*.94,hz*.94)));
@@ -1091,7 +1097,7 @@ function startLevel(L){
   const tip=$('tip');
   tip.textContent=L.id==='0-0'?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles. Arraste para girar.':L.id==='0-2'?'Objeto embaixo de outro fica preso. Tire o de cima primeiro.':L.cont&&L.id==='0-3'?'Tem coisa guardada no armário. Toque na porta. Se tiver algo na frente, tire antes.':'';
   tip.classList.toggle('off',!tip.textContent);
-  E.zoom=1;E.tx=E.tz=0;E.pitch=.66;E.tweens=[];E.lt=0;
+  E.zoom=1;E.tx=E.tz=0;E.pitch=.5;E.tweens=[];E.lt=0;
   resizeGL();
   tween(1400,p=>{E.yaw=.78+1.5*(1-p);camUpdate()});
   clearInterval(timer);timer=setInterval(tick,250);
