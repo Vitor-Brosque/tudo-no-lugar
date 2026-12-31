@@ -915,7 +915,8 @@ function colliders(R){
   R.g.updateMatrixWorld(true);
   for(let i=0;i<N;i++){H.push([]);for(let j=0;j<N;j++){o.set(-3.4+i*s,9,-3.4+j*s);ray.set(o,down);const h=ray.intersectObjects(R.solid,false)[0];H[i].push(h?Math.round(Math.max(0,h.point.y)*10)/10:0)}}
   for(let j=0;j<N;j++){let i=0;while(i<N){const h=H[i][j];let k=i;while(k+1<N&&H[k+1][j]===h)k++;if(h>.05)out.push({x:-3.4+(i+k)/2*s,z:-3.4+j*s,w:(k-i+1)*s,h,d:s});i=k+1}}
-  const open=[];for(let i=1;i<N-1;i++)for(let j=1;j<N-1;j++)if(H[i][j]<1.2)open.push({x:-3.4+i*s,z:-3.4+j*s});
+  /* Onde os objetos podem cair: só em lugar baixo e longe de móvel alto, para nada parar em cima do guarda-roupa ou da cabeceira. */
+  const open=[];for(let i=1;i<N-1;i++)for(let j=1;j<N-1;j++){let ok=H[i][j]<.9;for(let a=-1;a<=1&&ok;a++)for(let b=-1;b<=1;b++)if(H[i+a][j+b]>=1.2)ok=false;if(ok)open.push({x:-3.4+i*s,z:-3.4+j*s})}
   return HF[R.ri]={boxes:out,open};
 }
 function stBox(w,x,y,z,hx,hy,hz){const b=new C.Body({mass:0});b.addShape(new C.Box(new C.Vec3(hx,hy,hz)));b.position.set(x,y,z);w.addBody(b);return b}
@@ -1082,7 +1083,7 @@ function startLevel(L){
   let items,world=null;
   if(C){
     world=makeWorld(R);
-    const rc=R.cont.rect,inCab=L.cont?shuffled(R.cont.spots,r).slice(0,Math.floor(list.length*.14)):[],all=shuffled(colliders(R).open.filter(c=>!(Math.abs(c.x-rc.x)<rc.w/2+.35&&Math.abs(c.z-rc.z)<rc.d/2+.35)),r),open=all.slice(0,Math.max(8,Math.ceil(all.length*(L.spread||.7))));
+    const rc=R.cont.rect,inCab=L.cont?shuffled(R.cont.spots,r).slice(0,Math.floor(list.length*.14)):[],all=shuffled(colliders(R).open.filter(c=>!(Math.abs(c.x-rc.x)<rc.w/2+.6&&Math.abs(c.z-rc.z)<rc.d/2+.6)),r),open=all.slice(0,Math.max(8,Math.ceil(all.length*(L.spread||.7))));
     items=list.map((k,i)=>{
       if(i<inCab.length){const s=inCab[i];return spawn(k,{x:s.x,y:s.y,z:s.z,small:true,cont:true},r)}
       const c=open[i%open.length];return spawnPhys(k,clamp(c.x+(r()-.5)*.3,-3,3),2.2+(i-inCab.length)*.17,clamp(c.z+(r()-.5)*.3,-3,3),r,world);
