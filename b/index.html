@@ -252,6 +252,7 @@ const ROOMS=[
   kinds:['flor','cacto','cogumelo','planta','bola','maca','pato','chapeu','foguete','carrinho','lapis','sorvete']}
 ];
 ROOMS.splice(0,6,ROOMS[1],ROOMS[0],ROOMS[3]);
+ROOMS.push({name:'Camarim',secret:'Gaveta secreta',wall:'#f6c4dc',floor:'#e0bd98',kinds:[]},{name:'Estúdio',secret:'Bastidores',wall:'#c8c0f0',floor:'#b98f68',kinds:[]});
 const NAMES={tigela:'tigela',panela:'panela',tomate:'tomate',alface:'alface',cebola:'cebola',batata:'batata',carne:'carne',pao:'pão',molho:'molho',tabua:'tábua',tampa:'tampa',caixote:'caixote',livros:'pilha de livros',retrato:'porta-retrato',banquinho:'banquinho',caixa:'caixa',radio:'rádio',urso:'urso',almofada:'almofada',livro:'livro',chapeu:'chapéu',relogio:'despertador',abajur:'abajur',presente:'presente',bola:'bola',
  carrinho:'carrinho',robo:'robô',camera:'câmera',vela:'vela',caneca:'caneca',maca:'maçã',rosquinha:'rosquinha',cupcake:'cupcake',hamburguer:'hambúrguer',
  bule:'bule',garrafa:'garrafa',sorvete:'sorvete',pote:'pote',cogumelo:'cogumelo',planta:'planta',pato:'pato',sabonete:'sabonete',papel:'papel',flor:'flor',
@@ -297,8 +298,9 @@ const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.95,Math.max(.6,.52+.9*REAL[k])));
 const RK=[
  ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles'],
- ['almofada','livros','cacto','retrato','abajur','violao','pelucia','cubo','patins','flor','gibi','fone','videogame','nave','batom','esmalte','perfume','pincel','paleta','po','necessaire','creme'],
- ['almofada','livros','cacto','retrato','abajur','violao','camera','guardachuva','garrafa','flor','gibi','fone','estojo','espelho','capacete']];
+ ['almofada','livros','cacto','retrato','abajur','pelucia','cubo','patins','flor','gibi','nave'],
+ ['almofada','livros','cacto','retrato','abajur','camera','guardachuva','garrafa','flor','capacete','gibi']];
+RK.push(['batom','esmalte','perfume','pincel','paleta','po','necessaire','creme','espelho','flor'],['violao','estojo','fone','videogame','gibi','cubo','camera','nave','almofada']);
 ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 /* Móveis de cada cômodo: [arquivo, x, z, giro, opções]. Carregados antes de a fase começar. */
 const FURN=[
@@ -309,12 +311,18 @@ const FURN=[
   ['f/rug_oval_A',.9,1.0,0,{s:1.25,flat:1}],['f/lamp_standing',-3.0,2.95,0],['f/armchair',-2.75,1.0,1.5708],['f/chair_C',2.7,2.2,-2.3]],
  [['f/couch',-2.88,-.4,1.5708],['f/armchair',-2.3,-2.7,.6],['f/table_low',-.4,.3,0],['f/cabinet_medium',1.2,-3.1,0],['f/shelf_A_big',-1.2,-3.4,0,{y:1.5}],['f/pictureframe_large_A',-3.52,2.2,1.5708,{y:1.25}],
   ['f/rug_rectangle_stripes_A',-.2,.5,0,{s:1.25,flat:1}],['f/lamp_standing',2.95,-3.0,0],['f/chair_A',2.6,2.3,-2.4],['f/table_small',2.7,1.2,0]]];
+FURN.push(
+ [['f/table_medium_long',0,-2.9,0],['n/ornate_mirror',0,-3.45,0,{y:1.0}],['f/chair_stool',0,-1.9,0],['f/cabinet_medium',-2.4,-3.1,0],['f/shelf_A_big',2.3,-3.4,0,{y:1.5}],['f/armchair',-2.7,1.2,1.5708],
+  ['f/rug_oval_B',.3,.8,0,{s:1.25,flat:1}],['f/lamp_standing',2.95,-2.6,0],['f/table_small',2.6,1.6,0],['f/pictureframe_large_A',-3.52,-.8,1.5708,{y:1.25}]],
+ [['f/couch_pillows',-2.88,-.2,1.5708],['f/table_low',-.6,.2,0],['f/table_medium',1.6,-3.0,0],['n/gamer_chair_A',1.6,-1.9,3.1416],['f/shelf_B_large',-1.4,-3.4,0,{y:1.5}],['f/cabinet_small',-1.4,-3.1,0],
+  ['f/rug_rectangle_B',-.4,.6,0,{s:1.25,flat:1}],['f/lamp_standing',-3.0,2.9,0],['f/chair_stool_wood',1.2,1.8,0],['f/pictureframe_large_B',-3.52,2.0,1.5708,{y:1.25}]]);
 const ROOMCATS=ROOMS.map(r=>r.kinds);
 const ANCH=[
  {panela:[.45,-2.7],frigideira:[.45,-2.6],tabua:[-2.67,-2.7],pote:[-2.67,-2.6],molho:[-1.9,-2.6],papel:[-1.1,-2.4],prato:[.7,1.3],tigela:[.7,1.3],hamburguer:[.7,1.3],pao:[.7,1.4],tampa:[-2.72,.9],carne:[-2.72,.6],queijo:[-2.72,1.2],
   caixote:[1.9,-.9],cenoura:[1.6,-1.2],tomate:[1.2,-1.4],alface:[-.4,0],cebola:[-.8,-.6],batata:[-.2,-1.0]},
  {almofada:[-2.3,-2.2],urso:[-2.3,-1.9],livros:[1.6,-3.0],livro:[1.4,-2.2],abajur:[-.6,-3.0],retrato:[1.8,-3.0],quadro:[-1,.2],cacto:[2.4,1.6],planta:[2.2,.6],caixa:[.9,1.0],radio:[.6,1.3],banquinho:[-1.2,1.6]},
  {almofada:[-2.7,-.4],urso:[-2.6,-.1],livros:[-.4,.3],livro:[-.3,.4],retrato:[1.2,-3.0],quadro:[1.0,-2.3],abajur:[2.7,1.2],cacto:[2.4,.2],planta:[2.2,-.6],caixa:[.6,1.8],radio:[-.4,.5],banquinho:[1.2,1.4]}];
+ANCH.push({},{});
 
 const PER_ROOM=12,BOOST_PRICE=30,REVIVE_PRICE=40,HALF=3.5;
 
@@ -876,6 +884,7 @@ const CLOUDS=[[1,2.4,1.55],[1,-.4,1.75],[0,2.0,1.7],[0,-3.1,1.6],[1,-2.9,1.6],nu
 const CATPOS=[[-2.3,.74,-.4,.6],[-3.0,0,2.7,.9],[2.95,.72,-2.6,2.4],[-2.62,.64,.5,.3],[-1.6,.6,-1.55,1.2],[2.4,0,2.3,-2.2]];
 function wallFrame(i){const p=[[0,-3.62,0],[-3.62,0,R2],[0,3.62,Math.PI],[3.62,0,-R2]][i],g=new T.Group();g.position.set(p[0],0,p[1]);g.rotation.y=p[2];return g}
 [GARL,CLOUDS,SOUTHX,HIDC].forEach(a=>a.splice(0,6,a[1],a[0],a[3]));CATPOS.splice(0,6,[-3.0,0,2.7,.9],[2.6,0,2.2,-2.3],[2.4,0,1.8,-2.2]);
+GARL.push([],[]);CLOUDS.push(null,null);SOUTHX.push(-1.3,1.5);HIDC.push('','');CATPOS.push([2.6,0,2.4,-2.3],[2.7,0,2.6,-2.2]);
 const WALLS=[
   r=>wallTex('w0','#f7cdd8','dots',{type:'panel',h:.38,c:'#fffaf4'}),
   r=>wallTex('w1','#fbe3a1','diamond',{type:'tile',h:.46,c:'#fffdf7',trim:'#7fa9c4'}),
@@ -888,6 +897,7 @@ const FLOORS=[
   ()=>woodTex('f3','#c79a70'),()=>woodTex('f4','#a98c73'),()=>grassTex('f5')
 ];
 [WALLS,FLOORS].forEach(a=>a.splice(0,6,a[1],a[0],a[3]));
+WALLS.push(r=>wallTex('w5','#f6c4dc','dots',{type:'panel',h:.38,c:'#fffaf4'}),r=>wallTex('w6','#c8c0f0','stripes',{type:'panel',h:.34,c:'#fbf9ff'}));FLOORS.push(()=>woodTex('f6','#e0bd98'),()=>woodTex('f7','#b98f68'));
 function newRoom(ri){
   const info=ROOMS[ri],g=new T.Group(),st=new T.Group(),R={g,ri,foots:[],tops:[],cont:null,walls:[],occ:[]},garden=ri===5,wraw=[0,1,2,3].map(wallFrame);
   const add=m=>{st.add(m);return m};
@@ -1201,7 +1211,7 @@ function roomShot(ri){
    fase 2 prateleira, fase 3 pilha (objeto preso), fase 5 ajudas, fase 8 objeto escondido atrás de móvel, fase 14 caixa fechada com sinal amarelo. */
 const SAW=[0,.7,1.4,.5,1.9,.3];
 function journeyLevel(room,j){
-  const g=room*PER_ROOM+j,d=g*.2+SAW[g%6],hard=g%6===4,first=g===0;
+  const g=room*PER_ROOM+j,d=Math.min(8.2,g*.2)+SAW[g%6],hard=g%6===4,first=g===0;
   const pile=g<2?1:d<4?2:3,hide=g<7?0:Math.min(.3,.08+(d-2)*.03),baus=g<13?0:d<7?1:2;
   const n=first?24:3*Math.round((34+d*7)/3);
   const tip=g===0?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles.':g===1?'Se nenhuma caixa pede o objeto, ele vai para a prateleira. Se ela lotar, a fase acaba.':g===2?'Objeto embaixo de outro fica preso. Tire o de cima primeiro.':g===4?'Travou? Use as ajudas aqui embaixo: desfazer, ímã, achar e espaço.':g===13?'A caixa com o sinal amarelo guarda objetos. Toque nela para abrir.':'';
@@ -1214,11 +1224,11 @@ function secretLevel(room){
 }
 function dailyLevel(){
   const d=today(),seed=Number(d.replace(/-/g,'')),r=rng(seed);
-  return {id:'d-'+d,mode:'daily',room:Math.floor(r()*3),n:63,kinds:9,active:2,slots:5,pile:2,hide:.2,baus:1,cont:false,seed,name:'Desafio do dia'};
+  return {id:'d-'+d,mode:'daily',room:Math.floor(r()*ROOMS.length),n:63,kinds:9,active:2,slots:5,pile:2,hide:.2,baus:1,cont:false,seed,name:'Desafio do dia'};
 }
 function zenLevel(){
   const seed=Math.floor(Math.random()*1e9),r=rng(seed);
-  return {id:'zen',mode:'zen',room:new URLSearchParams(location.search).has('room')?+new URLSearchParams(location.search).get('room')%3:Math.floor(r()*3),n:48+3*Math.floor(r()*8),kinds:8,active:3,slots:6,pile:2,hide:.15,baus:1,cont:false,seed,name:'Sem pressa'};
+  return {id:'zen',mode:'zen',room:new URLSearchParams(location.search).has('room')?+new URLSearchParams(location.search).get('room')%ROOMS.length:Math.floor(r()*ROOMS.length),n:48+3*Math.floor(r()*8),kinds:8,active:3,slots:6,pile:2,hide:.15,baus:1,cont:false,seed,name:'Sem pressa'};
 }
 const doneCount=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)if(S.levels[room+'-'+j])c++;return c};
 const roomStars=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)c+=S.levels[room+'-'+j]||0;return c};
@@ -1266,7 +1276,7 @@ function renderHome(){
     card.append(topEl,nodes,sec);box.appendChild(card);
   });
   if(!E.R)return;
-  loadRoom(heroRoom%3).then(()=>{if($('home').classList.contains('on'))$('ctaPic').style.backgroundImage='url('+roomShot(heroRoom%3)+')'});
+  loadRoom(heroRoom%ROOMS.length).then(()=>{if($('home').classList.contains('on'))$('ctaPic').style.backgroundImage='url('+roomShot(heroRoom%ROOMS.length)+')'});
   imgs.forEach((img,ri)=>loadRoom(ri).then(()=>setTimeout(()=>{if($('home').classList.contains('on'))img.src=roomShot(ri)},200+ri*300)));
 }
 
@@ -1738,7 +1748,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311856';
+const VERSAO='202612311858';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
@@ -1771,7 +1781,7 @@ function camPreset(){const v=view2d();E.yaw=v.yaw;E.pitch=v.pitch;E.zoom=v.zoom;
   show();setInterval(()=>{if(rico()&&$('home').classList.contains('on')&&$('hCoins').textContent!=='∞')show()},600);
 })();
 /* Corregedoria: abre com ?galeria=1. Mostra todos os objetos e moldes; toque marca os reprovados e monta a lista para enviar. */
-if(new URLSearchParams(location.search).has('galeria')&&E.R)Promise.all([0,1,2].map(loadRoom)).then(()=>{
+if(new URLSearchParams(location.search).has('galeria')&&E.R)Promise.all(ROOMS.map((_,i)=>loadRoom(i))).then(()=>{
   const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99;background:#fff7e8;overflow:auto;padding:10px;font:700 12px system-ui;color:#1f2a44';
   const out=document.createElement('textarea');out.readOnly=true;out.style.cssText='width:100%;height:70px;margin:6px 0;font:12px monospace';
   const bad=new Set(),h=document.createElement('div');h.textContent='Corregedoria dos objetos. Toque nos que não servem; a lista abaixo é para copiar e mandar.';w.append(h,out);
