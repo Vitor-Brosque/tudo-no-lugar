@@ -112,6 +112,8 @@ class Pedido(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Methods", "GET, PUT, OPTIONS")
             self.send_header("Access-Control-Allow-Headers", "Content-Type")
             self.send_header("Access-Control-Max-Age", "86400")
+            # Aparelho dentro da rede Tailscale chega aqui por endereço interno; o Chrome só deixa com este aviso.
+            self.send_header("Access-Control-Allow-Private-Network", "true")
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(dados)))
