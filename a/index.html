@@ -1089,12 +1089,18 @@ function garland(g,x0,x1){
 }
 function cloud(g,x,y){g.add(sp(.2,'#fff',x,y,.06,1,.8,.25),sp(.26,'#fff',x+.26,y+.06,.06,1,.85,.25),sp(.18,'#fff',x+.52,y,.06,1,.8,.25),sp(.02,'#3a2a22',x+.18,y+.02,.12),sp(.02,'#3a2a22',x+.34,y+.02,.12),sp(.03,'#ff9db5',x+.1,y-.04,.11,1,.6,.5),sp(.03,'#ff9db5',x+.42,y-.04,.11,1,.6,.5))}
 function cat(R,x,y,z,ry){
-  const c='#a3a8b4',k='#646a78',d='#3a2a22',p='#ffb3c4',w='#fffdf8',st=(px)=>{const m=to(.262,.024,k,px,.21,0,false);m.rotation.y=R2;m.scale.y=.8;return m};
-  const g=grp(sp(.3,c,0,.2,0,1.3,.72,1),st(-.2),st(-.06),st(.08),sp(.22,c,.34,.33,0),cy(0,.075,.13,c,.33,.5,-.12,8),cy(0,.075,.13,c,.33,.5,.12,8),cy(0,.04,.07,p,.345,.51,-.12,6),cy(0,.04,.07,p,.345,.51,.12,6),
-    sp(.03,k,.42,.52,0,.7,.5,2.2),sp(.026,k,.38,.53,-.06,.7,.5,1.8),sp(.026,k,.38,.53,.06,.7,.5,1.8),
-    sp(.02,d,.54,.36,-.08,.5,.5,1.8),sp(.02,d,.54,.36,.08,.5,.5,1.8),sp(.09,w,.5,.29,0,.7,.7,1.3),sp(.022,'#ff8fa8',.565,.31,0),sp(.035,p,.5,.29,-.15,.5,.6,1),sp(.035,p,.5,.29,.15,.5,.6,1),
-    to(.2,.05,c,-.28,.07,.12),sp(.06,k,-.2,.07,.3),sp(.1,w,.2,.12,.22,1.2,.6,.8));
-  const b=bake(g);b.position.set(x,y,z);b.rotation.y=ry;R.g.add(b);R.cat=b;
+  /* O gato do jogo, feito a partir da foto do gato de verdade: cinza malhado, magro, em pé, rabo erguido com anéis e uma pata branca.
+     Fica com cor cheia e contorno escuro, como os objetos, para não sumir no cenário. Olha para +x. */
+  const C='#8f8a80',D='#57524a',L='#d8d2c6',anel=(px,r)=>cTO(r,.028,D,px,.43,0,0,R2,0,1,.96,1);
+  const o=cGR(cSP(.3,C,0,.42,0,0,0,0,1.5,.72,.75),cSP(.22,C,.3,.46,0),cSP(.2,L,.06,.33,0,0,0,0,1.6,.5,.6),
+    [-.25,-.08,.09,.25].map(px=>anel(px,.225*Math.sqrt(1-(px/.45)*(px/.45))+.012)),
+    cSP(.22,C,.52,.68,0,0,0,0,1,.92,1.05),cSP(.1,L,.68,.62,0,0,0,0,.8,.7,1.1),cSP(.03,'#c98a80',.755,.64,0),
+    [.13,-.13].map(q=>[cCY(.005,.085,.17,C,.5,.92,q),cCY(.004,.045,.1,'#e7b3ad',.53,.91,q)]),
+    [.1,-.1].map(q=>[cSP(.042,'#b7c84a',.685,.72,q),cSP(.022,'#1c1c22',.715,.72,q)]),
+    [[.56,.9,0],[.53,.9,.075],[.53,.9,-.075]].map(p=>cBX(.1,.022,.03,D,p[0],p[1],p[2],0,0,-.5)),
+    [[.3,.13,L],[.3,-.13,C],[-.3,.13,C],[-.3,-.13,C]].map(p=>[cCY(.07,.06,.34,C,p[0],.18,p[1]),cSP(.078,p[2]===L?'#f3efe6':C,p[0]+.02,.05,p[1],0,0,0,1.2,.7,1)]),
+    [[-.46,.55],[-.54,.68],[-.585,.82],[-.575,.96],[-.5,1.06],[-.4,1.09]].map((p,k)=>cSP(.07,k%2?D:C,p[0],p[1],0)),cSP(.06,D,-.32,1.07,0));
+  prep(o,'c:gato');o.position.set(x,y,z);o.rotation.y=ry;R.g.add(o);R.cat=o;
 }
 const SOUTHX=[-1.3,-1.3,1.5,-1.3,-1.3,1.5],HIDC=['#e8c9a0','#dfe6ec','#9fc5d8','#b98360','#8fa3b8',''];
 const GARL=[[[0,-3.4,.3],[1,-3.4,3.4]],[[1,-3.4,3.4]],[[1,-3.4,3.4]],[[1,-3.4,3.4]],[[0,-3.4,1.6]],[]];
@@ -1858,7 +1864,7 @@ function tapAt(cx,cy){
 
 /* ----- fim de fase ----- */
 /* Retrato do gato do jogo (o cinza malhado), tirado do próprio cômodo, para a tela de fim de fase. */
-function gatoFoto(){try{const c=G.R.cat.clone();c.position.set(0,.12,0);c.rotation.set(0,-.7,0);c.scale.setScalar(1.35);E.tScene.add(c);E.tR.setClearColor(0,0);E.tR.setSize(360,360,false);E.tR.render(E.tScene,E.tCam);const u=E.tR.domElement.toDataURL();E.tScene.remove(c);return u}catch(e){return ''}}
+function gatoFoto(){try{const c=G.R.cat.clone();c.position.set(.02,.0,0);c.rotation.set(0,-.95,0);c.scale.setScalar(.8);E.tScene.add(c);E.tR.setClearColor(0,0);E.tR.setSize(360,360,false);E.tR.render(E.tScene,E.tCam);const u=E.tR.domElement.toDataURL();E.tScene.remove(c);return u}catch(e){return ''}}
 function win(){
   G.over=true;clearInterval(timer);
   const L=G.L,NT=nota(),tempo=elapsed(),stars=L.mode==='secret'||L.mode==='zen'?3:NT.patas;
@@ -2007,7 +2013,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312017';
+const VERSAO='202612312021';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
