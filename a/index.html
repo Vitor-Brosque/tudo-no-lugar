@@ -1451,7 +1451,7 @@ function journeyLevel(room,j){
   const pile=g<2?1:d<4?2:3,hide=g<7?0:Math.min(.3,.08+(d-2)*.03),baus=g<13?0:d<7?1:2;
   const n=first?30:Math.min(126,3*Math.round((45+d*9)/3));
   const tip=g===0?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles. Arraste para girar.':g===1?'Se nenhuma caixa pede o objeto, ele vai para a prateleira. Se ela lotar, a fase acaba.':g===2?'Objeto embaixo de outro fica preso. Tire o de cima primeiro.':g===4?'Travou? Use as ajudas aqui embaixo: desfazer, ímã, achar e espaço.':g===7?'Agora tem objeto escondido atrás dos móveis. Gire o cômodo para achar.':g===13?'O móvel com o sinal amarelo guarda objetos. Toque nele para abrir.':g===16?'Caixa com cadeado só abre quando outra caixa encher.':g===20?'Objeto embrulhado: o primeiro toque desembrulha, o segundo guarda.':g===24?'Agora dá para ver as duas próximas caixas, ali à direita.':'';
-  const nc=ROOMCATS[room].length,cats=Math.min(nc,first?5:5+Math.floor(d)),nn=Math.min(n,3*Math.round(cats*11/3));
+  const nc=ROOMCATS[room].length,cats=Math.min(nc,first?5:5+Math.floor(d)),nn=Math.min(n,3*Math.round(cats*(8.5+SAW[g%6]*1.6)/3));
   const LV={id:room+'-'+j,mode:'journey',room,j,n:nn,cats,sizes:d<1.5?[3]:d<5?[3,3,4]:[3,4,4],active:hard&&g>5?2:3,slots:5,pile,hide,baus,tip,
     cont:false,seed:1000+room*100+j,lock:g>=16,cover:g>=20?.14:0,fila:g>=24,name:(room===5?['Pederneiras','Três Marias','Águas de Sta. Bárbara'][j>>2]+' '+(j%4+1):ROOMS[room].name+' '+(j+1))+(hard?' · difícil':'')};
   LV.gato=g>=26;LV.chave=g>=32;LV.regar=room===5&&j>=1;LV.cor=g>=38;LV.dust=g>=44?.12:0;LV.par=g>=56?2:0;
@@ -2073,7 +2073,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312058';
+const VERSAO='202612312059';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
