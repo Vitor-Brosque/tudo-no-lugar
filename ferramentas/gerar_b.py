@@ -9,7 +9,7 @@ def rep(x,y,n=1):
     a=a.replace(x,y)
 rep("<title>Tudo no Lugar (3D com modelos de artistas)</title>","<title>Tudo no Lugar (2D)</title>")
 # o progresso é o mesmo da versão 3D (mesma chave de gravação)
-rep("const PACK={r:['models/rest/','.gltf'],f:['models/furn/','.gltf'],k:['models/kenney/','.glb']}","const PACK={r:['../a/models/rest/','.gltf'],f:['../a/models/furn/','.gltf'],k:['../a/models/kenney/','.glb']}")
+rep("const PACK={m:['models/mix/','.gltf'],r:['models/rest/','.gltf'],f:['models/furn/','.gltf'],k:['models/kenney/','.glb']}","const PACK={m:['../a/models/mix/','.gltf'],r:['../a/models/rest/','.gltf'],f:['../a/models/furn/','.gltf'],k:['../a/models/kenney/','.glb']}")
 # sem móvel na frente tampando a vista: a câmera não gira
 a,n=re.subn(r",\s*\['(?:r/fridge_B|r/oven|k/bookcase\w+)'[^\]]*\]","",a);assert n==6,n
 # cenário com cor (como na referência), mas ainda atrás dos objetos

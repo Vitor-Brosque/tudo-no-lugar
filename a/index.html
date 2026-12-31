@@ -254,12 +254,12 @@ const NAMES={tigela:'tigela',panela:'panela',tomate:'tomate',alface:'alface',ceb
  lapis:'lápis',cacto:'cacto',foguete:'foguete',toalha:'toalha',perfume:'perfume',meia:'meia',chinelo:'chinelo',frigideira:'frigideira',prato:'prato',cenoura:'cenoura',queijo:'queijo',
  escova:'escova de dente',esponja:'esponja',controle:'controle remoto',quadro:'porta-retrato',novelo:'novelo',caderno:'caderno',grampeador:'grampeador',calculadora:'calculadora',regador:'regador',bota:'bota'};
 /* Cada caixa pede UM tipo de objeto (em qualquer cor). Nada de categoria larga: um objeto nunca cabe em duas caixas. */
-const PLURAL={faca:'Facas',escorredor:'Escorredores',refeicao:'Refeições',microondas:'Micro-ondas',mouse:'Mouses',notebook:'Notebooks',teclado:'Teclados',monitor:'Monitores',caixasom:'Caixas de som',televisao:'Televisões',luminaria:'Luminárias',lixeira:'Lixeiras',travesseiro:'Travesseiros',cafeteira:'Cafeteiras',torradeira:'Torradeiras',liquidificador:'Liquidificadores',urso:'Ursos',almofada:'Almofadas',livro:'Livros soltos',chapeu:'Chapéus',relogio:'Relógios',abajur:'Abajures',presente:'Presentes',bola:'Bolas',carrinho:'Veículos',
+const PLURAL={violao:'Violões',camera:'Câmeras',guardachuva:'Guarda-chuvas',garrafa:'Garrafas',pelucia:'Pelúcias',cubo:'Cubos mágicos',patins:'Patins',flor:'Flores',gibi:'Gibis',taco:'Tacos',faca:'Facas',escorredor:'Escorredores',refeicao:'Refeições',microondas:'Micro-ondas',mouse:'Mouses',notebook:'Notebooks',teclado:'Teclados',monitor:'Monitores',caixasom:'Caixas de som',televisao:'Televisões',luminaria:'Luminárias',lixeira:'Lixeiras',travesseiro:'Travesseiros',cafeteira:'Cafeteiras',torradeira:'Torradeiras',liquidificador:'Liquidificadores',urso:'Ursos',almofada:'Almofadas',livro:'Livros soltos',chapeu:'Chapéus',relogio:'Relógios',abajur:'Abajures',presente:'Presentes',bola:'Bolas',carrinho:'Veículos',
  robo:'Robôs',camera:'Câmeras',vela:'Velas',caneca:'Copos e canecas',maca:'Maçãs',rosquinha:'Rosquinhas',cupcake:'Cupcakes',hamburguer:'Hambúrgueres',bule:'Bules',garrafa:'Garrafas',
  sorvete:'Sorvetes',pote:'Potes',cogumelo:'Cogumelos',planta:'Vasos',pato:'Patos',sabonete:'Sabonetes',papel:'Papéis',flor:'Flores',lapis:'Lápis',cacto:'Cactos',
  foguete:'Foguetes',toalha:'Toalhas',perfume:'Perfumes',tigela:'Tigelas',panela:'Panelas',tomate:'Tomates',alface:'Alfaces',cebola:'Cebolas',batata:'Batatas',carne:'Carnes',pao:'Pães',molho:'Molhos',tabua:'Tábuas',tampa:'Tampas',caixote:'Caixotes',livros:'Pilhas de livros',retrato:'Porta-retratos',banquinho:'Banquinhos',caixa:'Caixas',radio:'Rádios',meia:'Meias',chinelo:'Chinelos',frigideira:'Frigideiras',prato:'Pratos',cenoura:'Cenouras',queijo:'Queijos',
  escova:'Escovas',esponja:'Esponjas',controle:'Controles',quadro:'Quadros',novelo:'Novelos',caderno:'Cadernos',grampeador:'Grampeadores',calculadora:'Calculadoras',regador:'Regadores',bota:'Botas'};
-Object.assign(NAMES,{bau:'caixote roxo',notebook:'notebook',monitor:'monitor',caixasom:'caixa de som',televisao:'televisão',luminaria:'luminária',lixeira:'lixeira',travesseiro:'travesseiro',cafeteira:'cafeteira',torradeira:'torradeira',liquidificador:'liquidificador',faca:'faca',escorredor:'escorredor',refeicao:'refeição',microondas:'micro-ondas',teclado:'teclado',mouse:'mouse'});
+Object.assign(NAMES,{violao:'violão',camera:'câmera',guardachuva:'guarda-chuva',garrafa:'garrafa',pelucia:'pelúcia',cubo:'cubo mágico',patins:'patins',flor:'flor',gibi:'gibi',taco:'taco',bau:'caixote roxo',notebook:'notebook',monitor:'monitor',caixasom:'caixa de som',televisao:'televisão',luminaria:'luminária',lixeira:'lixeira',travesseiro:'travesseiro',cafeteira:'cafeteira',torradeira:'torradeira',liquidificador:'liquidificador',faca:'faca',escorredor:'escorredor',refeicao:'refeição',microondas:'micro-ondas',teclado:'teclado',mouse:'mouse'});
 Object.keys(PLURAL).forEach(k=>{if(!NAMES[k])NAMES[k]=PLURAL[k].toLowerCase()});
 Object.assign(PLURAL,{prato:'Pratos e tigelas',livros:'Livros',retrato:'Porta-retratos'});Object.assign(NAMES,{prato:'prato',livros:'livro',retrato:'porta-retrato'});
 const CATS={},CATOF={};Object.keys(PLURAL).forEach(k=>{CATS[k]={name:PLURAL[k],kinds:[k]};CATOF[k]=k});
@@ -276,6 +276,8 @@ const KF={
  almofada:['f/pillow_A','f/pillow_B'],livros:['f/book_set','f/book_single'],livro:['f/book_single'],cacto:['f/cactus_medium_A','f/cactus_medium_B','f/cactus_small_A','f/cactus_small_B'],
  retrato:['f/pictureframe_standing_A','f/pictureframe_standing_B','f/pictureframe_small_A','f/pictureframe_small_B','f/pictureframe_small_C','f/pictureframe_medium'],quadro:['f/pictureframe_small_A','f/pictureframe_small_B','f/pictureframe_small_C','f/pictureframe_medium'],abajur:['f/lamp_table'],
  banquinho:['f/chair_stool','f/chair_stool_wood'],urso:['k/bear'],caixa:['k/cardboardBoxClosed','k/cardboardBoxOpen'],planta:['k/plantSmall1','k/plantSmall2','k/plantSmall3','k/pottedPlant'],radio:['k/radio'],bau:['r/crate'],
+ violao:['m/guitar_A','m/guitar_B'],camera:['m/instantcamera','m/instantcamera_green'],guardachuva:['m/umbrella_blue','m/umbrella_green','m/umbrella_pink','m/umbrella_yellow'],garrafa:['m/waterbottle_A','m/waterbottle_B'],
+ pelucia:['m/chicken_plushie_A','m/chicken_plushie_B'],cubo:['m/puzzlecube_complete'],patins:['m/rollerskate_A','m/rollerskate_B'],flor:['m/flax_flower_A','m/flax_flower_B'],gibi:['m/comicbook_A','m/comicbooks_stacked'],taco:['m/taco'],
  notebook:['k/laptop'],teclado:['k/computerKeyboard'],monitor:['k/computerScreen'],caixasom:['k/speaker','k/speakerSmall'],televisao:['k/televisionVintage','k/televisionModern'],
  luminaria:['k/lampRoundTable','k/lampSquareTable'],lixeira:['k/trashcan'],travesseiro:['k/pillowLong','k/pillowBlueLong'],cafeteira:['k/kitchenCoffeeMachine'],torradeira:['k/toaster'],liquidificador:['k/kitchenBlender'],
  faca:['r/knife'],escorredor:['r/dishrack','r/dishrack_plates'],refeicao:['r/food_dinner'],microondas:['k/kitchenMicrowave'],mouse:['k/computerMouse']
@@ -285,12 +287,12 @@ const KF={
    Os objetos seguem a mesma ordem de tamanho da vida real, mas com a diferença comprimida: em escala exata um tomate
    teria 4 pontos de tela no celular e ninguém conseguiria tocar. Os objetos são o destaque: o maior (almofada, caixote) fica com a altura da cadeira; o menor (tomate, cebola) com metade. */
 const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura:.2,queijo:.18,tomate:.09,alface:.2,cebola:.09,batata:.1,carne:.25,pao:.12,pote:.16,molho:.2,tabua:.4,tampa:.25,papel:.28,caixote:.4,
- almofada:.3,livros:.22,livro:.17,cacto:.2,retrato:.17,quadro:.22,abajur:.24,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.3,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,faca:.22,escorredor:.36,refeicao:.26,microondas:.36,mouse:.14};
+ almofada:.3,livros:.22,livro:.17,cacto:.2,retrato:.17,quadro:.22,abajur:.24,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.3,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,violao:.42,camera:.2,guardachuva:.4,garrafa:.24,pelucia:.3,cubo:.14,patins:.28,flor:.3,gibi:.26,taco:.18,faca:.22,escorredor:.36,refeicao:.26,microondas:.36,mouse:.14};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.82,Math.max(.52,.45+.8*REAL[k])));
 const RK=[
- ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao'],
- ['almofada','livros','cacto','retrato','abajur'],
- ['almofada','livros','cacto','retrato','abajur']];
+ ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa'],
+ ['almofada','livros','cacto','retrato','abajur','violao','pelucia','cubo','patins','flor','gibi'],
+ ['almofada','livros','cacto','retrato','abajur','violao','camera','guardachuva','garrafa','flor','gibi']];
 ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 /* Móveis de cada cômodo: [arquivo, x, z, giro, opções]. Carregados antes de a fase começar. */
 const FURN=[
@@ -607,7 +609,7 @@ function buildModel(k,m){
   return g;
 }
 /* ================= Modelos de artistas (arquivos .gltf/.glb) ================= */
-const PACK={r:['models/rest/','.gltf'],f:['models/furn/','.gltf'],k:['models/kenney/','.glb']},GLM={},TOON={},FSC=.78;   // 1 unidade do modelo do KayKit vira 0,78 no jogo: cadeira com 0,98 de altura
+const PACK={m:['models/mix/','.gltf'],r:['models/rest/','.gltf'],f:['models/furn/','.gltf'],k:['models/kenney/','.glb']},GLM={},TOON={},FSC=.78;   // 1 unidade do modelo do KayKit vira 0,78 no jogo: cadeira com 0,98 de altura
 function toonFor(src,pack){
   const key=src.map?'tex:'+pack:'cor:'+src.color.getHexString();
   if(!TOON[key]){const base=new T.MeshToonMaterial({map:src.map||null,color:src.map?0xffffff:src.color.clone(),gradientMap:grad()}),dim=base.clone();dim.color.multiply(lin('#cfc4bb'));base.userData.dim=dim;dim.userData.base=base;TOON[key]=base}
@@ -1721,7 +1723,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311839';
+const VERSAO='202612311847';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
