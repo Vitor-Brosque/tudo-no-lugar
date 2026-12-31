@@ -272,7 +272,7 @@ const KF={
  cebola:['r/food_ingredient_onion'],batata:['r/food_ingredient_potato'],carne:['r/food_ingredient_steak','r/food_ingredient_ham','r/food_ingredient_ham_cooked'],
  pao:['r/food_ingredient_bun'],pote:['r/jar_A_large','r/jar_B_medium','r/jar_C_small','r/jar_D_large','r/jar_A_small','r/jar_C_medium','r/jar_A_medium','r/jar_B_large','r/jar_B_small','r/jar_C_large','r/jar_D_medium','r/jar_D_small'],molho:['r/ketchup','r/mustard'],tabua:['r/cuttingboard'],
  tampa:['r/lid_A','r/lid_B','r/lid_large'],papel:['r/papertowel'],caixote:['r/crate_carrots','r/crate_tomatoes','r/crate_cheese','r/crate_buns','r/crate_lettuce','r/crate_onions','r/crate_ham','r/crate_potatoes','r/crate_steak','r/crate'],
- almofada:['f/pillow_A','f/pillow_B','k/pillow','k/pillowBlue'],livros:['f/book_set','k/books'],livro:['f/book_single'],cacto:['f/cactus_medium_A','f/cactus_medium_B','f/cactus_small_A','f/cactus_small_B'],
+ almofada:['f/pillow_A','f/pillow_B'],livros:['f/book_set'],livro:['f/book_single'],cacto:['f/cactus_medium_A','f/cactus_medium_B','f/cactus_small_A','f/cactus_small_B'],
  retrato:['f/pictureframe_standing_A','f/pictureframe_standing_B'],quadro:['f/pictureframe_small_A','f/pictureframe_small_B','f/pictureframe_small_C','f/pictureframe_medium'],abajur:['f/lamp_table'],
  banquinho:['f/chair_stool','f/chair_stool_wood'],urso:['k/bear'],caixa:['k/cardboardBoxClosed','k/cardboardBoxOpen'],planta:['k/plantSmall1','k/plantSmall2','k/plantSmall3','k/pottedPlant'],radio:['k/radio'],bau:['r/crate'],
  notebook:['k/laptop'],teclado:['k/computerKeyboard'],monitor:['k/computerScreen'],caixasom:['k/speaker','k/speakerSmall'],televisao:['k/televisionVintage','k/televisionModern'],
@@ -287,9 +287,9 @@ const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura
  almofada:.3,livros:.22,livro:.17,cacto:.2,retrato:.17,quadro:.22,abajur:.24,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.3,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,faca:.22,escorredor:.36,refeicao:.26,microondas:.36,mouse:.14};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.82,Math.max(.52,.45+.8*REAL[k])));
 const RK=[
- ['prato','tigela','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','cafeteira','torradeira','liquidificador','faca','escorredor','refeicao','microondas'],
- ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio','notebook','monitor','caixasom','televisao','luminaria','lixeira','travesseiro'],
- ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio','notebook','monitor','caixasom','televisao','luminaria','lixeira','travesseiro']];
+ ['prato','tigela','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao'],
+ ['almofada','livros','livro','cacto','retrato','quadro','abajur','pote','caixote'],
+ ['almofada','livros','livro','cacto','retrato','quadro','abajur','pote','caixote']];
 ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 /* Móveis de cada cômodo: [arquivo, x, z, giro, opções]. Carregados antes de a fase começar. */
 const FURN=[
@@ -1717,7 +1717,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311827';
+const VERSAO='202612311829';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
