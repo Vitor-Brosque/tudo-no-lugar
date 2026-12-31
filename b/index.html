@@ -50,6 +50,8 @@ img{max-width:100%;-webkit-user-drag:none}
 #tip{bottom:calc(92px + env(safe-area-inset-bottom))!important}
 .top .name,.top .meter{text-shadow:0 1px 0 #fff8,0 0 6px #fff}
 .bx.pick{outline:4px solid #ffc93c;outline-offset:2px}
+.st s,.big s,.node em s{filter:grayscale(1);opacity:.3;text-decoration:none}.gato{font-size:68px;line-height:1.1;text-align:center}
+.placar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.placar span{background:var(--paper);border-radius:12px;padding:6px 2px;font-size:11px;color:var(--ink-soft);text-align:center}.placar b{display:block;font-family:var(--display);font-size:20px;color:var(--ink)}.placar .nt{color:#c0392b}
 .bx .label.multi{width:72px;height:72px;max-width:96%}
 #swapBtn{flex:none;margin:0 12px 8px;padding:9px 12px;border:0;border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--line);color:var(--ink);font:inherit;font-size:13px}
 #fsTip{flex:none;margin:0 12px 8px;padding:10px 12px;border:0;border-radius:14px;background:#1f2a44;color:#fff;font:inherit;font-size:13px;line-height:1.25;text-align:left}
@@ -190,7 +192,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
     <div class="brand">
       <h1>Tudo no <b>Lugar</b></h1>
       <div class="wallet">
-        <span class="pill"><span class="star">★</span><span id="hStars">0</span></span>
+        <span class="pill"><span class="star">🐾</span><span id="hStars">0</span></span>
         <span class="pill"><span class="coin"></span><span id="hCoins">0</span></span>
       </div>
     </div>
@@ -226,6 +228,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
     </div>
   </section>
 
+  <label id="hapt" style="position:fixed;left:-200px;top:0;opacity:0;pointer-events:none" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
   <div id="modal"><div class="sheet" id="sheet"></div></div>
   <div id="toast"></div>
 </div>
@@ -305,7 +308,7 @@ const KF={
    No Camarim tudo é miúdo (batom, esmalte), então o cômodo inteiro é visto 1,6 vez maior: a proporção entre os objetos dele se mantém. */
 const RSC=[1,1,1,1.6,1.1,1.1];
 const REAL={prato:.26,tigela:.2,frigideira:.42,panela:.32,hamburguer:.13,cenoura:.18,queijo:.16,tomate:.09,alface:.18,cebola:.09,batata:.1,carne:.22,pao:.12,pote:.15,molho:.2,tabua:.38,tampa:.24,papel:.28,caixote:.42,
- almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.4,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.32,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
+ almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.4,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.95,Math.max(.44,.34+1.25*REAL[k])));
 const RK=[
  ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles','laranja','sucolaranja','garfo','colher'],
@@ -329,7 +332,7 @@ FURN.push(
   ['f/rug_rectangle_B',-.4,.6,0,{s:1.25,flat:1}],['f/lamp_standing',-3.0,2.9,0],['f/chair_stool_wood',1.2,1.8,0],['f/pictureframe_large_B',-3.52,2.0,1.5708,{y:1.25}]],
  [['b/Wood_Log_Stack',-2.5,-2.8,0,{h:.8}],['b/Fuel_A_Barrels',2.5,-2.8,0,{h:1.0}],['f/table_medium_long',0,-2.9,0],['b/Pallet_Wood',-2.3,1.5,0,{h:.2}],['b/Wood_Planks_Stack_Large',2.6,1.8,1.5708,{h:.6}],['b/Pallet_Wood_Covered_A',.3,1.3,0,{h:.5}],['f/chair_stool_wood',1.5,-1.8,0],['b/Fuel_B_Barrel',-3.0,-.6,0,{h:.95}]]);
 /* Caixas por família: a caixa pede qualquer objeto da família (como os legumes). Só entram famílias que não se confundem entre si. */
-const GRUPOS={legumes:['Legumes',['cenoura','batata','cebola','tomate','alface']],panelas:['Panelas e frigideiras',['panela','frigideira','tampa']],lanches:['Lanches',['hamburguer','taco','pao','refeicao']],conservas:['Potes e conservas',['pote','picles']],bebidas:['Bebidas',['garrafa','sucolaranja']],
+const GRUPOS={legumes:['Legumes',['cenoura','batata','cebola','tomate','alface']],panelas:['Panelas, frigideiras e tampas',['panela','frigideira','tampa']],lanches:['Lanches',['hamburguer','taco','pao','refeicao']],conservas:['Potes e conservas',['pote','picles']],bebidas:['Bebidas',['garrafa','sucolaranja']],
  brinquedos:['Brinquedos',['pelucia','cubo','patins']],cama:['Almofadas e travesseiros',['almofada','travesseiro']],talheres:['Talheres',['faca','garfo','colher']],ferramentas:['Regador e balde',['regador','balde']],plantas:['Plantas e flores',['cacto','lirio','flor','laranjeira']],leitura:['Livros e gibis',['livros','gibi']],viagem:['Coisas de viagem',['malaviagem','globo','passaporte','camera','guardachuva']],
  labios:['Batons e esmaltes',['batom','esmalte']],pinceis:['Pincéis e paletas',['pincel','paleta','po']],cremes:['Cremes e perfumes',['perfume','creme']],musica:['Instrumentos e som',['violao','estojo','microfone','fone']],roca:['Roupa da roça',['botina','chapeupalha']],laranjas:['Laranjas',['laranja','cxlaranja','cesto']]};
 Object.keys(GRUPOS).forEach(g=>{CATS[g]={name:GRUPOS[g][0],kinds:GRUPOS[g][1]};GRUPOS[g][1].forEach(k=>CATOF[k]=g);NAMES[g]=GRUPOS[g][0].toLowerCase()});
@@ -689,7 +692,7 @@ function printTex(bg,cols,seed){return cTex(x=>{let s=seed;const r=()=>(s=(s*168
 const cOrange=(x,y,z,r)=>cSP(r,'#ff8a1f',x,y,z,0,0,0,1,.93,1);
 function vestido(bg,cols,seed){const d=cMap(cLA([[0,.02],[.56,.02],[.54,.1],[.4,.34],[.24,.58],[.16,.66],[.17,.72],[.24,.84],[.25,.93],[.2,1.0],[0,1.0]],'#fff'),printTex(bg,cols,seed));
   return cGR(d,cTO(.57,.035,cols[1],0,.05,0,R2,0,0),cTO(.165,.03,cols[0],0,.68,0,R2,0,0),cCY(.025,.025,.24,cols[1],.13,1.08,0,0,0,-.3),cCY(.025,.025,.24,cols[1],-.13,1.08,0,0,0,.3),cBX(.42,.04,.04,'#b98a5a',0,1.2,0),cTO(.05,.012,'#8a8f9a',0,1.27,0))}
-function capa(col,title,draw,ink){return cTex(x=>{x.fillStyle=col;x.fillRect(0,0,256,256);x.fillStyle=x.strokeStyle=ink;x.lineCap='round';draw(x,ink);x.fillStyle=ink;x.textAlign='center';x.font='italic 900 40px Georgia,serif';x.fillText(title,128,244,240)})}
+function capa(col,title,draw,ink){return cTex(x=>{x.fillStyle=col;x.fillRect(0,0,256,256);x.fillStyle=x.strokeStyle=ink;x.lineCap='round';draw(x,ink);x.fillStyle=ink;x.textAlign='center';x.fillStyle=col;x.globalAlpha=.82;x.fillRect(0,196,256,60);x.globalAlpha=1;x.fillStyle=ink;x.font='italic 900 54px Georgia,serif';x.textBaseline='middle';x.fillText(title,128,228,246)})}
 /* silhueta de busto: ombros, pescoço, cabeça */
 const busto=(x,cx,cy,s)=>{x.beginPath();x.ellipse(cx,cy+78*s,62*s,40*s,0,Math.PI,0);x.fill();x.fillRect(cx-11*s,cy+22*s,22*s,26*s);x.beginPath();x.arc(cx,cy,30*s,0,7);x.fill()};
 const curva=(x,pts,w)=>{x.lineWidth=w;x.beginPath();x.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=4)x.quadraticCurveTo(pts[i],pts[i+1],pts[i+2],pts[i+3]);x.stroke()};
@@ -763,7 +766,7 @@ function prato(rim,draw){const t=cTex(x=>{x.fillStyle='#fffdf7';x.fillRect(0,0,2
 const anel=(x,emo,n,R,s)=>{x.textAlign='center';x.textBaseline='middle';x.font=s+'px '+EMO;for(let i=0;i<n;i++){const q=i/n*6.2832;x.fillText(emo,128+Math.cos(q)*R,128+Math.sin(q)*R)}};
 Object.assign(CODE,{
  pote1:()=>pote(.3,.6,'#d93a4a','#e9e2d0','#ffe1e6','🍓','GELEIA'),pote2:()=>pote(.28,.66,'#f2a81d','#7a4a24','#fff1c9','🍯','MEL'),pote3:()=>pote(.26,.7,'#7a8f3a','#2f5f3a','#eef3d6','🫒','AZEITONA'),pote4:()=>pote(.36,.5,'#c9965a','#b3261e','#fde9cf','🍪','BISCOITO'),
- pote5:()=>pote(.26,.62,'#5a3a22','#1c1c22','#ead9c4','☕','CAFÉ'),pote6:()=>pote(.22,.56,'#c0392b','#f4d03f','#ffe0d6','🌶️','PIMENTA'),pote7:()=>pote(.3,.56,'#d9a864','#3f7fbf','#fff3d9','🥜','AMENDOIM'),pote8:()=>pote(.3,.64,'#f3f3f3','#f7a8c4','#ffe9f2','🍬','BALAS'),
+ pote5:()=>pote(.26,.62,'#5a3a22','#1c1c22','#ead9c4','☕','CAFÉ'),pote6:()=>pote(.24,.56,'#b9772e','#f4d03f','#fdebd0','🍮','DOCE'),pote7:()=>pote(.3,.56,'#d9a864','#3f7fbf','#fff3d9','🥜','AMENDOIM'),pote8:()=>pote(.3,.64,'#f3f3f3','#f7a8c4','#ffe9f2','🍬','BALAS'),
  molho1:()=>molho('#c0392b','#ffffff','#ffe1dc','🍅','KETCHUP'),molho2:()=>molho('#f4c20d','#c0392b','#fff5c9','🌭','MOSTARDA'),molho3:()=>molho('#f6efd9','#3f7fbf','#e6f0ff','🥚','MAIONESE'),molho4:()=>molho('#8e1f14','#2f8f3f','#ffd9cf','🌶️','PIMENTA',.13),
  molho5:()=>molho('#231a14','#c0392b','#f3ead6','🍣','SHOYU',.14),molho6:()=>molho('#6b3a1f','#1c1c22','#f6dcc0','🍖','BARBECUE'),
  garrafa1:()=>garrafa('#bfe6ff','#3f7fbf','#e6f6ff','💧','ÁGUA'),garrafa2:()=>garrafa('#ff8a1f','#2f8f3f','#fff0dc','🍊','LARANJA'),garrafa3:()=>garrafa('#7d4fa8','#f4d03f','#efe2ff','🍇','UVA'),garrafa4:()=>garrafa('#cfe05a','#2f8f3f','#f6ffd6','🍋','LIMÃO'),
@@ -1419,7 +1422,7 @@ function renderHome(){
   $('ctaName').textContent=nx?nx.name:'Casa toda arrumada';
   $('cta').onclick=()=>startLevel(nx||zenLevel());
   const dd=S.daily[today()];
-  $('dailyInfo').textContent=dd?'Feito hoje: '+'★'.repeat(dd):'Uma fase nova por dia';
+  $('dailyInfo').textContent=dd?'Feito hoje: '+'🐾'.repeat(dd):'Uma fase nova por dia';
   $('zenInfo').textContent=S.zen?S.zen+' cômodos arrumados':'Não dá para perder';
   $('sndBtn').textContent='Som: '+(S.sound?'ligado':'desligado');
   const box=$('rooms');box.textContent='';const imgs=[];
@@ -1428,18 +1431,18 @@ function renderHome(){
     const topEl=document.createElement('div');topEl.className='roomtop';
     const img=document.createElement('img');img.alt='';imgs.push(img);
     const tx=document.createElement('div');
-    tx.innerHTML='<strong>'+room.name+'</strong><small>'+(open?roomStars(ri)+' de '+PER_ROOM*3+' estrelas':'Termine 6 fases do cômodo anterior')+'</small>';
+    tx.innerHTML='<strong>'+room.name+'</strong><small>'+(open?roomStars(ri)+' de '+PER_ROOM*3+' patinhas':'Termine 6 fases do cômodo anterior')+'</small>';
     topEl.append(img,tx);
     const nodes=document.createElement('div');nodes.className='nodes';
     for(let j=0;j<PER_ROOM;j++){
       const b=document.createElement('button'),st=S.levels[ri+'-'+j]||0,ok=levelOpen(ri,j);
       b.className='node'+(st?' done':ok?' next':'');b.disabled=!ok;b.textContent=j+1;b.setAttribute('aria-label',room.name+' fase '+(j+1));
-      if(st){const e=document.createElement('em');e.textContent='★'.repeat(st);b.appendChild(e)}
+      if(st){const e=document.createElement('em');e.textContent='🐾'.repeat(st);b.appendChild(e)}
       b.onclick=()=>startLevel(journeyLevel(ri,j));nodes.appendChild(b);
     }
     const sec=document.createElement('button'),need=16,has=roomStars(ri),sOpen=has>=need,sDone=S.levels[ri+'-s'];
     sec.className='secret'+(sOpen?' open':'');sec.disabled=!sOpen;
-    sec.innerHTML='<span>'+room.secret+'</span><span>'+(sDone?'★'.repeat(sDone):sOpen?'Entrar':has+' de '+need+' ★ para abrir')+'</span>';
+    sec.innerHTML='<span>'+room.secret+'</span><span>'+(sDone?'🐾'.repeat(sDone):sOpen?'Entrar':has+' de '+need+' 🐾 para abrir')+'</span>';
     sec.onclick=()=>startLevel(secretLevel(ri));
     card.append(topEl,nodes,sec);box.appendChild(card);
   });
@@ -1547,7 +1550,9 @@ function endScene(){
 }
 function elapsed(){return (Date.now()-G.t0-G.paused)/1000}
 function par(L){return [L.n*2.8+15,L.n*4.5+30]}
-function starsNow(){const e=elapsed(),p=par(G.L);return e<=p[0]?3:e<=p[1]?2:1}
+/* Nota da fase: começa em 100 e perde por objeto mandado para a prateleira (4), ajuda usada (5), devolução ao lotar (15) e demora grande (até 8). */
+function nota(){const e=elapsed(),p=par(G.L),pts=Math.max(0,100-(G.err||0)*4-(G.help||0)*5-(G.revived?15:0)-(e>p[1]?8:e>p[0]?3:0)),g=pts>=92?'A+':pts>=82?'A':pts>=68?'B':pts>=52?'C':'D';return {pts,g,patas:pts>=82?3:pts>=68?2:1}}
+function starsNow(){return nota().patas}
 function tick(){
   if(!G||G.over||G.pauseAt||!G.ready)return;
   const m=$('meter'),L=G.L,fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -1555,7 +1560,7 @@ function tick(){
     const left=Math.max(0,L.limit-elapsed());m.textContent=fmt(left);m.classList.toggle('hot',left<20);
     if(left<=0)return lose('time');
   }else if(L.mode==='zen'){m.textContent=S.coins+' moedas';m.classList.remove('hot')}
-  else{const s=starsNow();m.innerHTML='<span class="st">'+'★'.repeat(s)+'<s>'+'★'.repeat(3-s)+'</s></span> '+fmt(elapsed());m.classList.remove('hot')}
+  else{const s=starsNow();m.innerHTML='<span class="st">'+'🐾'.repeat(s)+'<s>'+'🐾'.repeat(3-s)+'</s></span> '+fmt(elapsed());m.classList.remove('hot')}
   if(Date.now()-G.last>20000){G.last=Date.now();pointAt(false)}
 }
 
@@ -1611,6 +1616,7 @@ function screenOf(it){
   return {x:r.left-a.left+(v.x+1)/2*r.width,y:r.top-a.top+(1-v.y)/2*r.height};
 }
 const roomFor=cat=>G.boxes.findIndex(b=>b&&b.cat===cat&&b.count<b.need);
+function buzz(){try{if(navigator.vibrate)navigator.vibrate(8);else if($('hapt'))$('hapt').click()}catch(e){}}
 function takeItem(it,forced){
   if(!G||G.over||!G.ready||it.state!=='scene')return;
   if(it.cont&&!G.R.cont.open&&!forced)return;
@@ -1618,10 +1624,11 @@ function takeItem(it,forced){
   G.last=Date.now();$('tip').classList.add('off');
   const from=screenOf(it);E.scene.remove(it.g);it.state='out';E.dirty=true;E.sd=true;
   if(it.body){it.px=it.g.position.x;it.pz=it.g.position.z;G.world.remove(it.body);wakeNear(it,true)}
-  try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+  buzz();
   const i=roomFor(CATOF[it.kind]);
   if(i>=0){const b=G.boxes[i];b.count++;sendToBox(b,it,from);if(b.count===b.need)completeBox(i)}
   else{
+    if(!forced)G.err=(G.err||0)+1;
     G.temp.push(it);it.state='temp';it.vis=false;renderShelf();snd(300,.08);
     fly(from,$('shelf').children[Math.min(G.temp.length,G.slots)-1],thumb(it.kind,it.v,it.md),()=>{it.vis=true;renderShelf()});
   }
@@ -1706,6 +1713,7 @@ function useBoost(k){
   if(paid&&S.coins<BOOST_PRICE){shop();return}
   if(!BOOSTS[k]())return;
   if(paid)S.coins-=BOOST_PRICE;else S.boost[k]--;
+  G.help=(G.help||0)+1;
   G.last=Date.now();snd(620,.12,'square',.04);save();renderBoosts();
 }
 
@@ -1789,7 +1797,7 @@ function tapAt(cx,cy){
 /* ----- fim de fase ----- */
 function win(){
   G.over=true;clearInterval(timer);
-  const L=G.L,stars=L.mode==='secret'||L.mode==='zen'?3:starsNow();
+  const L=G.L,NT=nota(),tempo=elapsed(),stars=L.mode==='secret'||L.mode==='zen'?3:NT.patas;
   let coins=10+stars*5;if(L.mode==='secret')coins*=3;if(L.mode==='daily')coins+=15;
   S.coins+=coins;
   if(L.mode==='zen')S.zen++;
@@ -1812,7 +1820,9 @@ function win(){
     [523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.18,'triangle'),i*110));
     for(let i=0;i<46;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'%';c.style.background=['#ffc93c','#ff6f7d','#58c2a4','#4aa3df','#b48cf0'][i%5];c.style.animationDelay=Math.random()*.5+'s';$('app').appendChild(c);setTimeout(()=>c.remove(),2600)}
     modal('<h3>'+(L.mode==='secret'?'Segredo arrumado!':'Tudo no lugar!')+'</h3>'+
-    '<div class="big">'+'★'.repeat(stars)+'<s>'+'★'.repeat(3-stars)+'</s></div>'+
+    '<div class="big">'+'🐾'.repeat(stars)+'<s>'+'🐾'.repeat(3-stars)+'</s></div>'+
+    '<div class="gato">'+['🙀','😺','😻'][stars-1]+'</div><p><b>'+['O gatinho levou um susto com a bagunça.','O gatinho gostou. Dá para caprichar mais!','O gatinho está ronronando de orgulho!'][stars-1]+'</b></p>'+
+    '<div class="placar"><span>Tempo<b>'+Math.floor(tempo/60)+':'+String(Math.floor(tempo%60)).padStart(2,'0')+'</b></span><span>Erros<b>'+(G.err||0)+'</b></span><span>Ajudas<b>'+(G.help||0)+'</b></span><span>Nota<b class="nt">'+NT.g+'</b></span></div>'+
     '<p>Você ganhou '+coins+' moedas'+(L.mode==='secret'?', um ímã e duas lupas':'')+'.</p>',
     [next&&[L.mode==='zen'?'Outro cômodo':'Próxima fase',()=>startLevel(next),1],['Ver a casa',goHome,!next]]);
   },1650);
@@ -1934,7 +1944,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312002';
+const VERSAO='202612312006';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
