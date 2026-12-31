@@ -2,11 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tudo no Lugar">
-<meta name="theme-color" content="#fde6ee">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="../icone-180.png">
+<link rel="icon" href="../icone-180.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="theme-color" content="#ffe9c2">
 <title>Tudo no Lugar (3D com modelos de artistas)</title>
 <meta name="claude:search" content="Tudo no Lugar é um jogo 3D de arrumar cômodos para celular, sem anúncios. A pessoa gira o cômodo com o dedo, acha os objetos espalhados e toca neles para encher as caixas pedidas no topo, sem lotar a prateleira de espera. Tem jornada por seis cômodos com móveis e armários que abrem, cômodos secretos com tempo, desafio do dia e modo sem pressa. É um quebra-cabeça de procurar e organizar objetos em caixas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,6 +45,9 @@ img{max-width:100%;-webkit-user-drag:none}
 #app{position:relative;height:100%;max-width:520px;margin:0 auto;overflow:hidden}
 .screen{position:absolute;inset:0;display:none;flex-direction:column}
 .screen.on{display:flex}
+#fsTip{flex:none;margin:0 12px 8px;padding:10px 12px;border:0;border-radius:14px;background:#1f2a44;color:#fff;font:inherit;font-size:13px;line-height:1.25;text-align:left}
+.screen{bottom:env(safe-area-inset-bottom)}
+
 
 /* ---------- Início ---------- */
 #home{overflow-y:auto;padding:16px 16px 28px;gap:14px}
@@ -1642,6 +1649,17 @@ function start(d){
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+/* Tela cheia: no iPhone só existe pela Tela de Início; no Android o botão já abre em tela cheia. */
+(function(){
+  const solo=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
+  const br=document.querySelector('#home .brand');if(solo||!br||!/Android|iPhone|iPad|iPod/.test(navigator.userAgent))return;
+  const b=document.createElement('button');b.type='button';b.id='fsTip';
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  b.textContent=ios?'Jogar em tela cheia: toque em Compartilhar e depois em "Adicionar à Tela de Início"':'Tocar aqui para jogar em tela cheia';
+  b.onclick=()=>{if(!ios&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().then(()=>b.remove()).catch(()=>{});else b.remove()};
+  br.after(b);
+})();
 </script>
 </body>
 </html>
