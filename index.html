@@ -330,7 +330,7 @@ function bmat(o,dim){
   const k=(o?JSON.stringify(o):'')+(dim?'#d':'');if(BMAT[k])return BMAT[k];
   const p={vertexColors:true,gradientMap:grad()};
   if(o)['emissive','emissiveIntensity','transparent','opacity','side'].forEach(f=>{if(o[f]!=null)p[f]=o[f]});
-  if(p.emissive)p.emissive=lin(p.emissive);if(dim)p.color=lin('#8d8699');
+  if(p.emissive)p.emissive=lin(p.emissive);if(dim)p.color=lin('#b9b3c6');
   return BMAT[k]=new T.MeshToonMaterial(p);
 }
 function olm(){
@@ -1122,12 +1122,14 @@ function startLevel(L){
   let items,world=null;
   if(C){
     world=makeWorld(R);
-    const rc=R.cont.rect,hf=colliders(R),inCab=L.cont?shuffled(R.cont.spots,r).slice(0,Math.floor(list.length*.14)):[],all=shuffled(colliders(R).open.filter(c=>!(Math.abs(c.x-rc.x)<rc.w/2+.6&&Math.abs(c.z-rc.z)<rc.d/2+.6)),r),open=all.slice(0,Math.max(8,Math.ceil(all.length*(L.spread||.7))));
+    const rc=R.cont.rect,hf=colliders(R),used={},inCab=L.cont?shuffled(R.cont.spots,r).slice(0,Math.floor(list.length*.14)):[],all=shuffled(colliders(R).open.filter(c=>!(Math.abs(c.x-rc.x)<rc.w/2+.6&&Math.abs(c.z-rc.z)<rc.d/2+.6)),r),open=all.slice(0,Math.max(8,Math.ceil(all.length*(L.spread||.7))));
     items=list.map((k,i)=>{
       if(i<inCab.length){const s=inCab[i];return spawn(k,{x:s.x,y:s.y,z:s.z,small:true,cont:true},r)}
       const a=ANCH[L.room][k],inRc=(x,z)=>Math.abs(x-rc.x)<rc.w/2+.6&&Math.abs(z-rc.z)<rc.d/2+.6;let x,z,ok=false;
-      if(a&&r()<.72)for(let t=0;t<6&&!ok;t++){x=a[0]+(r()-.5)*1.7;z=a[1]+(r()-.5)*1.7;ok=hf.free(x,z)&&!inRc(x,z)}
-      if(!ok){const c=open[i%open.length];x=c.x+(r()-.5)*.3;z=c.z+(r()-.5)*.3}
+      const room2=(x,z)=>{const q=Math.round(x/.55)+','+Math.round(z/.55);if((used[q]||0)>=2)return false;used[q]=(used[q]||0)+1;return true};
+      if(a&&r()<.7)for(let t=0;t<8&&!ok;t++){x=a[0]+(r()-.5)*2.2;z=a[1]+(r()-.5)*2.2;ok=hf.free(x,z)&&!inRc(x,z)&&room2(x,z)}
+      for(let t=0;t<open.length&&!ok;t++){const c=open[(i+t)%open.length];x=c.x+(r()-.5)*.3;z=c.z+(r()-.5)*.3;ok=room2(x,z)}
+      if(!ok){const c=open[i%open.length];x=c.x;z=c.z}
       return spawnPhys(k,clamp(x,-3,3),2.2+(i-inCab.length)*.15,clamp(z,-3,3),r,world);
     });
   }else{const spots=makeSpots(R,list.length,L.cont,r,0);items=list.map((k,i)=>spawn(k,spots[i],r))}
@@ -1150,7 +1152,8 @@ function startLevel(L){
 function finalize(){
   if(!G||G.ready)return;
   G.ready=true;G.blk=new Map(G.items.map(it=>[it,blockers(it)]));
-  let q=G.kq;for(let t=0;t<80;t++){q=shuffled(G.kq,Math.random);if(solvableNow(q))break}
+  const spread=a=>{const pool=a.slice(),out=[];while(pool.length){const last=out.slice(-G.L.active).map(b=>b.cat);let i=pool.findIndex(b=>!last.includes(b.cat));if(i<0)i=0;out.push(pool.splice(i,1)[0])}return out};
+  let q=G.kq;for(let t=0;t<80;t++){q=spread(shuffled(G.kq,Math.random));if(solvableNow(q))break}
   G.queue=q.map(b=>({cat:b.cat,need:b.need}));
   cards.forEach((c,i)=>{const b=mkBox(G.queue,i);G.boxes[i]=b;c.box=b;paintCard(i);c.el.classList.remove('enter');void c.el.offsetWidth;c.el.classList.add('enter')});
   renderNext();G.t0=Date.now();G.paused=0;G.last=Date.now();snd(700,.12,'triangle');tick();G.moved=false;refreshLocks();
