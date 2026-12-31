@@ -290,8 +290,8 @@ const KF={
  pelucia:['m/chicken_plushie_A','c/pel_gato','c/pel_coelho'],cubo:['m/puzzlecube_complete'],patins:['m/rollerskate_A','m/rollerskate_B'],flor:['m/flax_flower_A','m/flax_flower_B'],gibi:['c/gibi1','c/gibi2','c/gibi3','c/gibi4','c/gibi5','c/gibi6'],taco:['m/taco'],
  cesto:['c/cesto'],regador:['c/regador'],balde:['c/balde'],placa:['c/placa'],garfo:['c/garfo'],colher:['c/colher'],despertador:['c/despertador1','c/desp_digital','c/desp_retro'],chinelo:['c/chinelo1','c/chin_pantufa','c/chin_slide'],vela:['c/vela1','c/vela_pote','c/vela_castical','c/vela_rechaud'],controle:['c/controle'],xicara:['c/xicara1','c/xicara_caneca','c/xicara_copo'],
  laranja:['c/laranja','c/laranja2','c/laranja3'],cxlaranja:['c/cxlaranja'],sucolaranja:['c/sucolaranja'],laranjeira:['c/laranjeira'],trator:['c/trator'],botina:['c/botina'],chapeupalha:['c/chapeupalha'],vestido:['c/vestido1','c/vestido2','c/vestido3','c/vestido4'],
- vinil:['c/vinil1','c/vinil2','c/vinil3','c/vinil4','c/vinil5','c/vinil6','c/vinil7','c/vinil8','c/vinil9','c/vinil10','c/vinil11'],pulseira:['c/pulseira'],microfone:['n/cat_headphones_A','c/fone_bud','c/fone_arco'],melancia:['c/melancia'],sabre:['c/sabre1','c/sabre2','c/sabre3','c/sabre4'],malaviagem:['c/mala1','c/mala_vintage','c/mala_mochila','c/mala_bolsa'],globo:['c/globo'],passaporte:['c/passaporte'],lirio:['c/lirio'],
- fone:['n/cat_headphones_A','n/cat_headphones_B','n/cat_headphones_C','n/cat_headphones_D'],estojo:['n/guitarcase'],videogame:['n/handheld_console'],espelho:['n/ornate_mirror'],capacete:['n/bicycle_helmet'],picles:['n/pickle_jar'],nave:['s/lander_A','s/lander_B','s/spacetruck'],
+ vinil:['c/vinil1','c/vinil2','c/vinil3','c/vinil4','c/vinil5','c/vinil6','c/vinil7','c/vinil8','c/vinil9','c/vinil10','c/vinil11'],pulseira:['c/pulseira'],microfone:['c/microfone'],melancia:['c/melancia'],sabre:['c/sabre1','c/sabre2','c/sabre3','c/sabre4'],malaviagem:['c/mala1','c/mala_vintage','c/mala_mochila','c/mala_bolsa'],globo:['c/globo'],passaporte:['c/passaporte'],lirio:['c/lirio'],
+ fone:['n/cat_headphones_A','c/fone_bud','c/fone_arco'],estojo:['n/guitarcase'],videogame:['n/handheld_console'],espelho:['n/ornate_mirror'],capacete:['n/bicycle_helmet'],picles:['n/pickle_jar'],nave:['s/lander_A','s/lander_B','s/spacetruck'],
  batom:['c/batom1','c/batom2','c/batom3','c/batom4'],esmalte:['q/bottle_nail_polish'],perfume:['c/perfume1','c/perfume2','c/perfume3'],pincel:['q/brush_large_blush','q/brush_large_fan','q/brush_large_blender'],paleta:['c/paleta1','c/paleta2','c/paleta3'],po:['q/make_up_powder_open'],necessaire:['q/container_bag'],creme:['q/lotion_bottle_large','q/lotion_tube'],
  notebook:['k/laptop'],teclado:['k/computerKeyboard'],monitor:['k/computerScreen'],caixasom:['k/speaker','k/speakerSmall'],televisao:['k/televisionVintage','k/televisionModern'],
  luminaria:['k/lampRoundTable','k/lampSquareTable'],lixeira:['k/trashcan'],travesseiro:['c/travesseiro1','c/trav_rolo','c/trav_coracao'],cafeteira:['k/kitchenCoffeeMachine'],torradeira:['k/toaster'],liquidificador:['k/kitchenBlender'],
@@ -1971,7 +1971,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312011';
+const VERSAO='202612312013';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
