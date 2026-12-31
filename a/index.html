@@ -206,6 +206,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
       <button class="icon" id="pauseBtn" aria-label="Pausar">II</button>
       <div class="name" id="lvName"></div>
       <div class="meter" id="meter"></div>
+      <button class="icon" id="camBtn" aria-label="Trocar a câmera" style="width:auto;padding:0 10px;font-size:13px">Câmera 1</button>
     </div>
     <div id="boxrow"><div id="boxes"></div><div id="next"></div></div>
     <div id="shelf"></div>
@@ -1294,7 +1295,7 @@ function startLevelNow(L){
   const tip=$('tip');
   tip.textContent=L.id==='0-0'?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles. Arraste para girar.':L.id==='0-2'?'Objeto embaixo de outro fica preso. Tire o de cima primeiro.':L.cont&&L.id==='0-3'?'Tem coisa guardada no armário. Toque na porta. Se tiver algo na frente, tire antes.':'';
   tip.classList.toggle('off',!tip.textContent);
-  E.zoom=1.3;E.tx=E.tz=0;E.pitch=.5;E.tweens=[];E.lt=0;{const q=$('stage').getBoundingClientRect();if(q.width&&q.height)E.pitch=clamp(.5+(q.height/q.width-1)*1.1,.5,.95)}
+  E.tx=E.tz=0;E.tweens=[];E.lt=0;camPreset();
   resizeGL();
   tween(1400,p=>{E.yaw=.78+1.5*(1-p);camUpdate()});
   clearInterval(timer);timer=setInterval(tick,250);
@@ -1691,7 +1692,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311800';
+const VERSAO='202612311803';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
@@ -1700,6 +1701,12 @@ function checkUpdate(){
   }).catch(()=>{});
 }
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+
+/* Câmera em 3 níveis fixos, para testar e escolher: 1 perto e baixa, 2 média, 3 alta e longe. O dedo só gira. */
+const CAMS=[[.5,1.75],[.62,1.5],[.8,1.3]];
+function camN(){let n=0;try{n=+localStorage.getItem('tnl-camera')||0}catch(e){}return clamp(n,0,2)}
+function camPreset(){const c=CAMS[camN()];E.pitch=c[0];E.zoom=c[1];$('camBtn').textContent='Câmera '+(camN()+1)}
+$('camBtn').onclick=()=>{try{localStorage.setItem('tnl-camera',(camN()+1)%3)}catch(e){}camPreset();camUpdate()};
 </script>
 </body>
 </html>
