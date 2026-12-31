@@ -1149,8 +1149,8 @@ function roomShot(ri){
 /* ================= Fases ================= */
 function journeyLevel(room,j){
   const first=room===0&&j===0;
-  let n=3*Math.round((22+room*7+j*4.5)/3)+(j===7?10:0);if(first)n=9;
-  return {id:room+'-'+j,mode:'journey',room,j,n,spread:1-Math.min(.55,room*.08+j*.02+(j===7?.1:0)),cats:first?3:Math.min(9,4+(room>>1)+(j>>1)),sizes:room===0&&j<3?[3]:room>=3?[4,5,6]:[3,4,5],kinds:first?3:Math.min(11,4+(room>>1)+(j>>1)+(room>2?1:0)),active:(room>=2||j===7)?2:3,slots:5,stack:room===0?(j<2?0:.14):Math.min(.34,.14+room*.04+(j===7?.06:0)),
+  let n=3*Math.round((30+room*6+j*5)/3)+(j===7?10:0);if(first)n=12;
+  return {id:room+'-'+j,mode:'journey',room,j,n,spread:1-Math.min(.55,room*.08+j*.02+(j===7?.1:0)),cats:first?4:Math.min(14,7+j),sizes:[3,3,4],kinds:first?3:Math.min(11,4+(room>>1)+(j>>1)+(room>2?1:0)),active:(room>=2||j===7)?2:3,slots:5,stack:room===0?(j<2?0:.14):Math.min(.34,.14+room*.04+(j===7?.06:0)),
     cont:false,seed:1000+room*100+j,name:ROOMS[room].name+' '+(j+1)+(j===7?' · difícil':'')};
 }
 function secretLevel(room){
@@ -1227,22 +1227,26 @@ function startLevelNow(L){
   if(!E.R){toast('Este navegador não abriu o 3D. Tente atualizar a página.');return}
   closeModal();endScene();
   const r=rng(L.seed),R=newRoom(L.room);E.room=R;E.scene.add(R.g);
-  const cats=shuffled(ROOMCATS[L.room],r).slice(0,L.cats||7),kq=[];let list=[];
-  for(let tot=0,i=0;tot<L.n;i++){const need=pick(L.sizes||[3,4,5],r),cat=cats[i%cats.length];kq.push({cat,need});tot+=need;for(let k=0;k<need;k++)list.push(pick(CATS[cat].kinds,r))}
+  const cats=shuffled(ROOMCATS[L.room],r).slice(0,L.cats||12),kq=[];let list=[];
+  for(let tot=0,i=0;tot<L.n;i++){const need=pick(L.sizes||[3,3,4],r),cat=cats[i%cats.length];kq.push({cat,need});tot+=need;for(let k=0;k<need;k++)list.push(pick(CATS[cat].kinds,r))}
   list=shuffled(list,r);
   let items,world=null;
   if(C){
     world=makeWorld(R);
-    const rc=R.cont?R.cont.rect:{x:99,z:99,w:0,d:0},hf=colliders(R),used={},inCab=L.cont?shuffled(R.cont.spots,r).slice(0,Math.floor(list.length*.14)):[],all=shuffled(colliders(R).open.filter(c=>!(Math.abs(c.x-rc.x)<rc.w/2+.6&&Math.abs(c.z-rc.z)<rc.d/2+.6)),r),open=all.slice(0,Math.max(8,Math.ceil(all.length*(L.spread||.7))));
+    const rc=R.cont?R.cont.rect:{x:99,z:99,w:0,d:0},hf=colliders(R),used={},inCab=L.cont?shuffled(R.cont.spots,r).slice(0,Math.floor(list.length*.14)):[],all=shuffled(colliders(R).open.filter(c=>!(Math.abs(c.x-rc.x)<rc.w/2+.6&&Math.abs(c.z-rc.z)<rc.d/2+.6)),r),open=all,kp={};
     items=list.map((k,i)=>{
       if(i<inCab.length){const s=inCab[i];return spawn(k,{x:s.x,y:s.y,z:s.z,small:true,cont:true},r)}
       const a=ANCH[L.room][k],inRc=(x,z)=>Math.abs(x-rc.x)<rc.w/2+.6&&Math.abs(z-rc.z)<rc.d/2+.6;let x,z,ok=false;
-      const room2=(x,z)=>{const q=Math.round(x/.55)+','+Math.round(z/.55);if((used[q]||0)>=2)return false;used[q]=(used[q]||0)+1;return true};
+      const room2=(x,z,cap)=>{const q=Math.round(x/.55)+','+Math.round(z/.55);if((used[q]||0)>=(cap||1))return false;used[q]=(used[q]||0)+1;return true};
+      /* o mesmo tipo nunca cai junto: cada um fica a pelo menos 1,5 de distância dos irmãos */
+      const far=(x,z)=>!(kp[k]||[]).some(p=>Math.hypot(p[0]-x,p[1]-z)<1.5);
       /* cerca de 1 em cada 5 objetos cai atrás dos móveis da frente: só aparece girando o cômodo */
-      if(r()<.2){const hz=r()<.5,hx=SOUTHX[L.room];for(let t=0;t<6&&!ok;t++){x=hz?hx+(r()-.5)*1.7:2.4+(r()-.5)*.5;z=hz?2.4+(r()-.5)*.5:-.9+(r()-.5)*1.5;ok=hf.free(x,z)&&!inRc(x,z)&&room2(x,z)}}
-      if(!ok&&a&&r()<.7)for(let t=0;t<8&&!ok;t++){x=a[0]+(r()-.5)*2.2;z=a[1]+(r()-.5)*2.2;ok=hf.free(x,z)&&!inRc(x,z)&&room2(x,z)}
-      for(let t=0;t<open.length&&!ok;t++){const c=open[(i+t)%open.length];x=c.x+(r()-.5)*.3;z=c.z+(r()-.5)*.3;ok=room2(x,z)}
+      if(r()<.2){const hz=r()<.5,hx=SOUTHX[L.room];for(let t=0;t<6&&!ok;t++){x=hz?hx+(r()-.5)*1.7:2.4+(r()-.5)*.5;z=hz?2.4+(r()-.5)*.5:-.9+(r()-.5)*1.5;ok=hf.free(x,z)&&!inRc(x,z)&&far(x,z)&&room2(x,z)}}
+      if(!ok&&a&&r()<.22)for(let t=0;t<8&&!ok;t++){x=a[0]+(r()-.5)*2.2;z=a[1]+(r()-.5)*2.2;ok=hf.free(x,z)&&!inRc(x,z)&&far(x,z)&&room2(x,z)}
+      for(let t=0;t<open.length&&!ok;t++){const c=open[(i*7+t)%open.length];x=c.x+(r()-.5)*.3;z=c.z+(r()-.5)*.3;ok=far(x,z)&&room2(x,z)}
+      for(let t=0;t<open.length&&!ok;t++){const c=open[(i*7+t)%open.length];x=c.x+(r()-.5)*.3;z=c.z+(r()-.5)*.3;ok=room2(x,z,2)}
       if(!ok){const c=open[i%open.length];x=c.x;z=c.z}
+      (kp[k]=kp[k]||[]).push([x,z]);
       return spawnPhys(k,clamp(x,-3,3),2.2+(i-inCab.length)*.15,clamp(z,-3,3),r,world);
     });
   }else{const spots=makeSpots(R,list.length,L.cont,r,0);items=list.map((k,i)=>spawn(k,spots[i],r))}
