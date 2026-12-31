@@ -635,7 +635,7 @@ function toonFor(src,pack){
   return TOON[key];
 }
 /* Variação de cor: o mesmo modelo do artista com a cor girada. Só em objeto fabricado (louça, almofada, livro...), nunca em comida ou planta. */
-const HUEK={garrafa:1,fone:1,videogame:1,capacete:1,nave:1,batom:1,esmalte:1,perfume:1,pincel:1,paleta:1,po:1,necessaire:1,creme:1,gibi:1,patins:1,camera:1,estojo:1,violao:1,pelucia:1,botina:1,chapeupalha:0,prato:1,tigela:1,panela:1,frigideira:1,tampa:1,pote:1,almofada:1,travesseiro:1,livro:1,livros:1,abajur:1,luminaria:1,retrato:1,quadro:1,lixeira:1,caixasom:1,radio:1,notebook:1,televisao:1,cafeteira:1,torradeira:1,liquidificador:1},HUES=[0,.12,.3,.55,.8],HUEM=new Map();
+const HUEK={garrafa:1,fone:1,videogame:1,capacete:1,nave:1,batom:1,esmalte:1,perfume:1,pincel:1,paleta:1,po:1,necessaire:1,creme:1,gibi:1,patins:1,camera:1,estojo:1,violao:1,pelucia:1,prato:1,tigela:1,panela:1,frigideira:1,tampa:1,pote:1,almofada:1,travesseiro:1,livro:1,livros:1,abajur:1,luminaria:1,retrato:1,quadro:1,lixeira:1,caixasom:1,radio:1,notebook:1,televisao:1,cafeteira:1,torradeira:1,liquidificador:1},HUES=[0,.12,.3,.55,.8],HUEM=new Map();
 function hueTex(tex,h){
   const im=tex.image,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
   const d=x.getImageData(0,0,c.width,c.height),p=d.data,col=new T.Color(),o={};
@@ -668,7 +668,7 @@ function prep(root,pack){
 const CM=(g,c,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const m=new T.Mesh(g,new T.MeshBasicMaterial({color:lin(c)}));m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.scale.set(sx,sy,sz);return m};
 const cSP=(r,c,...p)=>CM(new T.SphereGeometry(r,18,14),c,...p),cCY=(r1,r2,h,c,...p)=>CM(new T.CylinderGeometry(r1,r2,h,20),c,...p),cBX=(w,h,d,c,...p)=>CM(new T.BoxGeometry(w,h,d),c,...p),
   cTO=(R,r,c,...p)=>CM(new T.TorusGeometry(R,r,10,24),c,...p),cLA=(pts,c,...p)=>{if(pts[0][1]>pts[pts.length-1][1])pts=pts.slice().reverse();return CM(new T.LatheGeometry(pts.map(q=>new T.Vector2(q[0],q[1])),24),c,...p)},
-  cGR=(...ms)=>{const g=new T.Group();ms.flat().forEach(m=>g.add(m));return g};
+  cGR=(...ms)=>{const g=new T.Group();ms.flat(4).forEach(m=>g.add(m));return g};
 function cTex(draw){const c=document.createElement('canvas');c.width=c.height=256;draw(c.getContext('2d'));const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=T.RepeatWrapping;return t}
 function cMap(m,tex){m.material=new T.MeshBasicMaterial({map:tex,color:0xffffff});return m}
 /* estampa tropical: flores e folhas grandes sobre fundo de cor viva */
@@ -1802,7 +1802,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311912';
+const VERSAO='202612311914';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
