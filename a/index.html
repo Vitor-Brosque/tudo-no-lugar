@@ -277,6 +277,7 @@ Object.assign(NAMES,{laranja:'laranja',cxlaranja:'caixa de laranja',sucolaranja:
 Object.assign(PLURAL,{cesto:'Cestos de laranja',regador:'Regadores',balde:'Baldes',placa:'Placas',garfo:'Garfos',colher:'Colheres',despertador:'Despertadores',chinelo:'Chinelos',vela:'Velas',controle:'Controles remotos',xicara:'Xícaras',travesseiro:'Travesseiros',nave:'Naves',faca:'Facas'});
 Object.assign(NAMES,{cesto:'cesto de laranja',regador:'regador',balde:'balde',placa:'placa',garfo:'garfo',colher:'colher',despertador:'despertador',chinelo:'chinelo',vela:'vela',controle:'controle remoto',xicara:'xícara',travesseiro:'travesseiro'});
 Object.assign(PLURAL,{jujuba:'Balas de goma',bombom:'Bombons',confeito:'Confeitos'});Object.assign(NAMES,{jujuba:'bala de goma',bombom:'bombom',confeito:'confeito'});
+Object.assign(PLURAL,{presV:'Presentes vermelhos',presA:'Presentes azuis',presAm:'Presentes amarelos',presVd:'Presentes verdes'});Object.assign(NAMES,{presV:'presente vermelho',presA:'presente azul',presAm:'presente amarelo',presVd:'presente verde'});
 const CATS={},CATOF={};Object.keys(PLURAL).forEach(k=>{CATS[k]={name:PLURAL[k],kinds:[k]};CATOF[k]=k});
 /* O que existe em cada cômodo: objetos que fazem sentido naquele lugar, com pouca repetição entre cômodos. */
 /* Cada tipo de objeto e os arquivos de modelo que ele pode usar (moldes diferentes de verdade).
@@ -292,7 +293,7 @@ const KF={
  retrato:['c/quadro1','c/quadro2','c/quadro3','c/quadro4','c/quadro5','c/quadro6'],quadro:['f/pictureframe_small_A','f/pictureframe_small_B','f/pictureframe_small_C','f/pictureframe_medium'],abajur:['f/lamp_table','c/abajur2','c/abajur3'],
  banquinho:['f/chair_stool','f/chair_stool_wood'],urso:['k/bear'],caixa:['k/cardboardBoxClosed','k/cardboardBoxOpen'],planta:['k/plantSmall1','k/plantSmall2','k/plantSmall3','k/pottedPlant'],radio:['k/radio'],bau:['m/comicbox_closed'],
  violao:['m/guitar_A','m/guitar_B'],camera:['m/instantcamera','c/camera_dslr','c/camera_filma'],guardachuva:['m/umbrella_blue','c/guarda_fechado','c/guarda_estampado'],garrafa:['c/garrafa1','c/garrafa2','c/garrafa3','c/garrafa4','c/garrafa5','c/garrafa6'],
- pelucia:['m/chicken_plushie_A','c/pel_gato','c/pel_coelho'],cubo:['m/puzzlecube_complete'],patins:['m/rollerskate_A','m/rollerskate_B'],flor:['m/flax_flower_A','m/flax_flower_B'],gibi:['c/gibi1','c/gibi2','c/gibi3','c/gibi4','c/gibi5','c/gibi6'],taco:['m/taco'],chave:['c/chave'],broto:['c/broto'],jujuba:['c/jujuba'],bombom:['c/bombom'],confeito:['c/confeito'],
+ pelucia:['m/chicken_plushie_A','c/pel_gato','c/pel_coelho'],cubo:['m/puzzlecube_complete'],patins:['m/rollerskate_A','m/rollerskate_B'],flor:['m/flax_flower_A','m/flax_flower_B'],gibi:['c/gibi1','c/gibi2','c/gibi3','c/gibi4','c/gibi5','c/gibi6'],taco:['m/taco'],presV:['c/presV'],presA:['c/presA'],presAm:['c/presAm'],presVd:['c/presVd'],chave:['c/chave'],broto:['c/broto'],jujuba:['c/jujuba'],bombom:['c/bombom'],confeito:['c/confeito'],
  cesto:['c/cesto'],regador:['c/regador'],balde:['c/balde'],placa:['c/placa'],garfo:['c/garfo'],colher:['c/colher'],despertador:['c/despertador1','c/desp_digital','c/desp_retro'],chinelo:['c/chinelo1','c/chin_pantufa','c/chin_slide'],vela:['c/vela1','c/vela_pote','c/vela_castical','c/vela_rechaud'],controle:['c/controle'],xicara:['c/xicara1','c/xicara_caneca','c/xicara_copo'],
  laranja:['c/laranja','c/laranja2','c/laranja3'],cxlaranja:['c/cxlaranja'],sucolaranja:['c/sucolaranja'],laranjeira:['c/laranjeira'],trator:['c/trator1','c/trator2','c/trator3'],botina:['c/botina','c/botina2','c/botina3'],chapeupalha:['c/chapeupalha'],vestido:['c/vestido1','c/vestido2','c/vestido3','c/vestido4'],
  vinil:['c/vinil1','c/vinil2','c/vinil3','c/vinil4','c/vinil5','c/vinil6','c/vinil7','c/vinil8','c/vinil9','c/vinil10','c/vinil11'],pulseira:['c/pulseira'],microfone:['c/microfone'],melancia:['c/melancia'],sabre:['c/sabre1','c/sabre2','c/sabre3','c/sabre4'],malaviagem:['c/mala1','c/mala_vintage','c/mala_mochila','c/mala_bolsa'],globo:['c/globo'],passaporte:['c/passaporte'],lirio:['c/lirio'],
@@ -309,7 +310,7 @@ const KF={
    No Camarim tudo é miúdo (batom, esmalte), então o cômodo inteiro é visto 1,6 vez maior: a proporção entre os objetos dele se mantém. */
 const RSC=[1,1,1,1.6,1.1,1.1];
 const REAL={prato:.26,tigela:.2,frigideira:.42,panela:.32,hamburguer:.13,cenoura:.18,queijo:.16,tomate:.09,alface:.18,cebola:.09,batata:.1,carne:.22,pao:.12,pote:.15,molho:.2,tabua:.38,tampa:.24,papel:.28,caixote:.42,
- almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.4,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,chave:.3,broto:.22,jujuba:.2,bombom:.12,confeito:.2,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
+ almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.4,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,presV:.22,presA:.22,presAm:.22,presVd:.22,chave:.3,broto:.22,jujuba:.2,bombom:.12,confeito:.2,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.85,Math.max(.34,.26+1.15*REAL[k])));
 const RK=[
  ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles','laranja','sucolaranja','garfo','colher','jujuba','bombom','confeito'],
@@ -869,6 +870,9 @@ Object.assign(CODE,{
  chave:()=>cGR(cTO(.16,.045,'#e8b930',0,.78,0),cCY(.045,.045,.6,'#e8b930',0,.36,0),cBX(.16,.07,.06,'#e8b930',.09,.12,0),cBX(.12,.07,.06,'#e8b930',.07,.26,0)),
  broto:()=>cGR(cLA([[0,0],[.22,0],[.28,.26],[0,.26]],'#c2703d'),cCY(.25,.25,.02,'#5a3a1a',0,.26,0),cCY(.022,.022,.22,'#4fb04a',0,.37,0),cSP(.11,'#4fb04a',.09,.5,0,0,0,-.5,1,.35,.6),cSP(.11,'#6fd07f',-.09,.5,0,0,0,.5,1,.35,.6))
 });
+function presente(col,fita){return cGR(cBX(.6,.46,.6,col,0,.23,0),cBX(.66,.12,.66,col,0,.52,0),cBX(.12,.6,.62,fita,0,.3,0),cBX(.62,.6,.12,fita,0,.3,0),cBX(.13,.13,.68,fita,0,.52,0),cBX(.68,.13,.13,fita,0,.52,0),cTO(.09,.035,fita,-.1,.66,0,0,0,.4),cTO(.09,.035,fita,.1,.66,0,0,0,-.4))}
+Object.assign(CODE,{presV:()=>presente('#e2475c','#ffe08a'),presA:()=>presente('#3f7fbf','#ffffff'),presAm:()=>presente('#ffd23f','#e2475c'),presVd:()=>presente('#58c2a4','#ffffff')});
+const CORK=['presV','presA','presAm','presVd'];
 function loadModel(key){
   if(GLM[key])return GLM[key].p;
   if(key[0]==='c'){const rc=GLM[key]={};let obj;try{obj=CODE[key.slice(2)]()}catch(e){console.warn('modelo com erro',key,e);obj=cGR(cBX(.5,.5,.5,'#ffb3c4',0,.25,0))}rc.t=prep(obj,'c:'+key);const b=new T.Box3().setFromObject(rc.t);rc.box={min:b.min,max:b.max,size:b.getSize(new T.Vector3()),center:b.getCenter(new T.Vector3())};rc.p=Promise.resolve(rc);return rc.p}
@@ -879,7 +883,7 @@ function loadModel(key){
 }
 const ROOMLOAD={};
 function loadRoom(ri){
-  if(!ROOMLOAD[ri]){const keys=new Set(FURN[ri].map(f=>f[0]));RK[ri].forEach(k=>KF[k].forEach(f=>keys.add(f)));keys.add('m/comicbox_closed');keys.add('c/chave');keys.add('c/broto');if(!KF.regador.every(f=>keys.has(f)))KF.regador.forEach(f=>keys.add(f));ROOMLOAD[ri]=Promise.all([...keys].map(loadModel))}
+  if(!ROOMLOAD[ri]){const keys=new Set(FURN[ri].map(f=>f[0]));RK[ri].forEach(k=>KF[k].forEach(f=>keys.add(f)));keys.add('m/comicbox_closed');keys.add('c/chave');keys.add('c/broto');['presV','presA','presAm','presVd'].forEach(k=>keys.add('c/'+k));if(!KF.regador.every(f=>keys.has(f)))KF.regador.forEach(f=>keys.add(f));ROOMLOAD[ri]=Promise.all([...keys].map(loadModel))}
   return ROOMLOAD[ri];
 }
 const PROTO={};
@@ -1042,7 +1046,7 @@ function loop(now){
 const THUMB={};
 /* figura da caixa: um tipo só mostra o objeto; uma caixa de vários tipos (legumes) mostra três deles juntos */
 function catThumb(cat){
-  const ri=G&&G.L?G.L.room:0,rk=ROOMS[ri].kinds,ks=CATS[cat].kinds.filter(k=>rk.includes(k));if(ks.length<2)return thumb(ks[0]||CATS[cat].kinds[0]);const key='cat|'+cat+'|'+ri;if(THUMB[key])return THUMB[key];
+  const ri=G&&G.L?G.L.room:0,rk=ROOMS[ri].kinds,ks=CATS[cat].kinds.filter(k=>rk.includes(k)||CORK.includes(k));if(ks.length<2)return thumb(ks[0]||CATS[cat].kinds[0]);const key='cat|'+cat+'|'+ri;if(THUMB[key])return THUMB[key];
   const n=Math.min(ks.length,6),cols=n<=4?2:3,rows=Math.ceil(n/cols),g=new T.Group();
   ks.slice(0,n).forEach((k,i)=>{const m=proto(k,0,0).clone(),dd=DIM[k+'|0'],f=(.86/Math.max(cols,rows))/Math.max(dd.s.x,dd.s.y,dd.s.z),row=Math.floor(i/cols),inRow=row===rows-1?n-row*cols:cols,col=i-row*cols;
     m.scale.multiplyScalar(f);m.position.set((col+.5)/inRow-.5-dd.c.x*f,.94-(row+.5)*(.94/rows)-dd.c.y*f,-dd.c.z*f);g.add(m)});
@@ -1093,17 +1097,19 @@ function garland(g,x0,x1){
 }
 function cloud(g,x,y){g.add(sp(.2,'#fff',x,y,.06,1,.8,.25),sp(.26,'#fff',x+.26,y+.06,.06,1,.85,.25),sp(.18,'#fff',x+.52,y,.06,1,.8,.25),sp(.02,'#3a2a22',x+.18,y+.02,.12),sp(.02,'#3a2a22',x+.34,y+.02,.12),sp(.03,'#ff9db5',x+.1,y-.04,.11,1,.6,.5),sp(.03,'#ff9db5',x+.42,y-.04,.11,1,.6,.5))}
 function cat(R,x,y,z,ry){
-  /* O gato do jogo, feito a partir da foto do gato de verdade: cinza malhado, magro, em pé, rabo erguido com anéis e uma pata branca.
-     Fica com cor cheia e contorno escuro, como os objetos, para não sumir no cenário. Olha para +x. */
-  const C='#8f8a80',D='#57524a',L='#d8d2c6',anel=(px,r)=>cTO(r,.028,D,px,.43,0,0,R2,0,1,.96,1);
-  const o=cGR(cSP(.3,C,0,.42,0,0,0,0,1.5,.72,.75),cSP(.22,C,.3,.46,0),cSP(.2,L,.06,.33,0,0,0,0,1.6,.5,.6),
-    [-.25,-.08,.09,.25].map(px=>anel(px,.225*Math.sqrt(1-(px/.45)*(px/.45))+.012)),
+  /* O gato do jogo, a partir da foto do gato de verdade: cinza malhado, magro, em pé, rabo erguido com anéis, uma pata branca.
+     Corpo e rabo são peças contínuas com as listras desenhadas por cima. Olha para +x. */
+  const C='#8f8a80',D='#57524a',L='#d8d2c6';
+  const tex=cTex(g=>{g.fillStyle=C;g.fillRect(0,0,256,256);g.fillStyle=D;for(let i=0;i<9;i++){const yy=10+i*28;g.beginPath();g.moveTo(0,yy);for(let k=0;k<=8;k++)g.lineTo(k*32,yy+(k%2?6:-6));for(let k=8;k>=0;k--)g.lineTo(k*32,yy+13+(k%2?6:-6));g.fill()}});tex.wrapT=T.RepeatWrapping;
+  const tg=new T.TubeGeometry(new T.CatmullRomCurve3([[-.4,.48],[-.54,.6],[-.62,.78],[-.61,.96],[-.52,1.09],[-.38,1.13]].map(p=>new T.Vector3(p[0],p[1],0))),28,.058,12,false),uv=tg.attributes.uv;
+  for(let k=0;k<uv.count;k++)uv.setXY(k,uv.getY(k),uv.getX(k)*.75);
+  const o=cGR(cMap(cSP(.3,'#fff',0,.43,0,0,0,R2,.74,1.55,.76),tex),cSP(.2,L,.05,.3,0,0,0,0,1.75,.4,.55),
+    cMap(CM(tg,'#fff'),tex),cSP(.058,D,-.38,1.13,0),
     cSP(.22,C,.52,.68,0,0,0,0,1,.92,1.05),cSP(.1,L,.68,.62,0,0,0,0,.8,.7,1.1),cSP(.03,'#c98a80',.755,.64,0),
     [.13,-.13].map(q=>[cCY(.005,.085,.17,C,.5,.92,q),cCY(.004,.045,.1,'#e7b3ad',.53,.91,q)]),
     [.1,-.1].map(q=>[cSP(.042,'#b7c84a',.685,.72,q),cSP(.022,'#1c1c22',.715,.72,q)]),
-    [[.56,.9,0],[.53,.9,.075],[.53,.9,-.075]].map(p=>cBX(.1,.022,.03,D,p[0],p[1],p[2],0,0,-.5)),
-    [[.3,.13,L],[.3,-.13,C],[-.3,.13,C],[-.3,-.13,C]].map(p=>[cCY(.07,.06,.34,C,p[0],.18,p[1]),cSP(.078,p[2]===L?'#f3efe6':C,p[0]+.02,.05,p[1],0,0,0,1.2,.7,1)]),
-    [[-.46,.55],[-.54,.68],[-.585,.82],[-.575,.96],[-.5,1.06],[-.4,1.09]].map((p,k)=>cSP(.07,k%2?D:C,p[0],p[1],0)),cSP(.06,D,-.32,1.07,0));
+    [0,.075,-.075].map(q=>cSP(.03,D,.55,.895,q,0,0,-.5,2,.45,.75)),
+    [[.3,.13,1],[.3,-.13,0],[-.28,.13,0],[-.28,-.13,0]].map(p=>[cCY(.07,.062,.36,C,p[0],.19,p[1]),cCY(.074,.08,.07,p[2]?'#f3efe6':C,p[0]+.015,.035,p[1])]));
   prep(o,'c:gato');o.children.forEach(m=>{m.userData.gato=1});o.position.set(x,y,z);o.rotation.y=ry;R.g.add(o);R.cat=o;
 }
 const SOUTHX=[-1.3,-1.3,1.5,-1.3,-1.3,1.5],HIDC=['#e8c9a0','#dfe6ec','#9fc5d8','#b98360','#8fa3b8',''];
@@ -1448,9 +1454,9 @@ function journeyLevel(room,j){
   const nc=ROOMCATS[room].length,cats=Math.min(nc,first?5:5+Math.floor(d)),nn=Math.min(n,3*Math.round(cats*8/3));
   const LV={id:room+'-'+j,mode:'journey',room,j,n:nn,cats,sizes:d<1.5?[3]:d<5?[3,3,4]:[3,4,4],active:hard&&g>5?2:3,slots:5,pile,hide,baus,tip,
     cont:false,seed:1000+room*100+j,lock:g>=16,cover:g>=20?.14:0,fila:g>=24,name:(room===5?['Pederneiras','Três Marias','Águas de Sta. Bárbara'][j>>2]+' '+(j%4+1):ROOMS[room].name+' '+(j+1))+(hard?' · difícil':'')};
-  LV.gato=g>=26;LV.chave=g>=32;LV.regar=room===5&&j>=1;
-  if(j===PER_ROOM-1)Object.assign(LV,{bonus:true,limit:80,pile:1,hide:0,baus:0,lock:false,cover:0,gato:false,chave:false,regar:false,active:3,tip:'Fase bônus: feche o máximo de caixas antes de o tempo acabar. Não dá para perder.',name:ROOMS[room].name+' · bônus'});
-  else if(!LV.tip)LV.tip=g===26?'O gato deitou em cima de alguns objetos. Toque nele para ele mudar de lugar.':g===32?'Móvel trancado: ache a chave dourada pelo cômodo e toque nela.':g===61?'Toque no regador com o sinal amarelo: os brotos viram laranjas e laranjeiras.':'';
+  LV.gato=g>=26;LV.chave=g>=32;LV.regar=room===5&&j>=1;LV.cor=g>=38;LV.dust=g>=44?.12:0;LV.par=g>=56?2:0;
+  if(j===PER_ROOM-1)Object.assign(LV,{bonus:true,limit:80,pile:1,hide:0,baus:0,lock:false,cover:0,gato:false,chave:false,regar:false,cor:false,dust:0,par:0,active:3,tip:'Fase bônus: feche o máximo de caixas antes de o tempo acabar. Não dá para perder.',name:ROOMS[room].name+' · bônus'});
+  else if(!LV.tip)LV.tip=g===26?'O gato deitou em cima de alguns objetos. Toque nele para ele mudar de lugar.':g===32?'Móvel trancado: ache a chave dourada pelo cômodo e toque nela.':g===38?'Chegaram presentes. Cada caixa pede uma cor: olhe a cor do presente antes de tocar.':g===44?'Objeto empoeirado fica cinza. Um toque limpa, outro guarda.':g===56?'Objetos amarrados por uma fita vão juntos: pegar um leva o outro.':g===61?'Toque no regador com o sinal amarelo: os brotos viram laranjas e laranjeiras.':'';
   return LV;
 }
 function secretLevel(room){
@@ -1463,7 +1469,7 @@ function dailyLevel(){
 }
 function zenLevel(){
   const seed=Math.floor(Math.random()*1e9),r=rng(seed);
-  return {id:'zen',mode:'zen',room:new URLSearchParams(location.search).has('room')?+new URLSearchParams(location.search).get('room')%ROOMS.length:Math.floor(r()*ROOMS.length),n:48+3*Math.floor(r()*8),kinds:8,active:3,slots:6,pile:2,hide:.15,baus:1,lock:true,cover:.1,fila:true,gato:true,chave:true,cont:false,seed,name:'Sem pressa'};
+  return {id:'zen',mode:'zen',room:new URLSearchParams(location.search).has('room')?+new URLSearchParams(location.search).get('room')%ROOMS.length:Math.floor(r()*ROOMS.length),n:48+3*Math.floor(r()*8),kinds:8,active:3,slots:6,pile:2,hide:.15,baus:1,lock:true,cover:.1,fila:true,gato:true,chave:true,cor:true,dust:.08,par:1,cont:false,seed,name:'Sem pressa'};
 }
 const doneCount=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)if(S.levels[room+'-'+j])c++;return c};
 const roomStars=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)c+=S.levels[room+'-'+j]||0;return c};
@@ -1527,8 +1533,8 @@ function startLevelNow(L){
   if(!E.R){toast('Este navegador não abriu o 3D. Tente atualizar a página.');return}
   closeModal();endScene();
   const r=rng(L.seed),R=newRoom(L.room);E.room=R;E.scene.add(R.g);
-  const cats=shuffled(ROOMCATS[L.room],r).slice(0,L.cats||12),kq=[];let list=[];
-  for(let tot=0,i=0;tot<L.n;i++){const need=pick(L.sizes||[3,3,4],r),cat=cats[i%cats.length];kq.push({cat,need});tot+=need;for(let k=0;k<need;k++)list.push(pick(CATS[cat].kinds.filter(k=>ROOMS[L.room].kinds.includes(k)),r))}
+  const cats=shuffled(ROOMCATS[L.room],r).slice(0,L.cats||12).concat(L.cor?shuffled(CORK,r).slice(0,2):[]),kq=[];let list=[];
+  for(let tot=0,i=0;tot<L.n;i++){const need=pick(L.sizes||[3,3,4],r),cat=cats[i%cats.length];kq.push({cat,need});tot+=need;for(let k=0;k<need;k++)list.push(pick(CATS[cat].kinds.filter(k=>ROOMS[L.room].kinds.includes(k)||CORK.includes(k)),r))}
   list=shuffled(list,r);
   const nb=C?(L.baus||0):0,inner=list.splice(0,nb*3);
   const RG=['laranja','laranjeira','cxlaranja','cesto'],sem=[];if(C&&L.regar)for(let q=list.length-1;q>=0&&sem.length<3;q--)if(RG.includes(list[q]))sem.push(list.splice(q,1)[0]);
@@ -1567,9 +1573,10 @@ function startLevelNow(L){
     if(sem.length){const tr=solta('regador',1);tr.state='bau';tr.g.add(bauMark(tr));tr.inner=[];
       tr.regar=sem.map((kd,n)=>{const b=solta('broto',n+2),g0=new T.Group();b.state='broto';b.h={kind:kd,state:'hidden',g:g0,m:g0,hit:{userData:{}},meshes:[],sc:1,body:null};items.push(b,b.h);return b});items.push(tr)}
     /* o gato deita em cima de um monte; o que estiver embaixo dele fica preso */
+    if(L.par){const sc=items.filter(q=>q.state==='scene'&&q.body&&!q.cover);let n=0;for(let u=0;u<sc.length&&n<L.par;u++){const a1=sc[u];if(a1.par)continue;const b1=sc.find(q=>q!==a1&&!q.par&&CATOF[q.kind]===CATOF[a1.kind]);if(b1){amarra(a1,b1,world,R);n++}}}
     R.gatoAt=null;if(L.gato&&R.cat){const c=cel(7);R.cat.position.set(c.x,c.h,c.z);R.gatoAt={x:c.x,z:c.z}}
   }else{const spots=makeSpots(R,list.length,L.cont,r,0);items=list.map((k,i)=>spawn(k,spots[i],r))}
-  if(L.cover)items.forEach(it=>{if(it.state==='scene'&&it.body&&r()<L.cover)cover(it)});
+  {const pc=L.cover||0,pd=L.dust||0;if(pc+pd>0)items.forEach(it=>{if(it.state==='scene'&&it.body){const q=r();if(q<pc)cover(it);else if(q<pc+pd)cover(it,1)}})}
   items.forEach(it=>E.scene.add(it.g));E.sd=true;
   G={L,R,items,world,kq,queue:[],boxes:[],temp:[],slots:L.slots,t0:Date.now(),born:performance.now(),ready:false,paused:0,pauseAt:0,over:false,revived:false,last:Date.now()};
   show('play');$('lvName').textContent=L.name;$('meter').textContent='';
@@ -1645,7 +1652,7 @@ function paintCard(i){
   el.classList.toggle('empty',!b);
   if(!b)return;
   el.classList.toggle('k1',b.need<=3);el.classList.toggle('k3',b.need>=5);el.style.flexGrow=b.need<=3?.82:b.need>=5?1.2:1;el.querySelector('.bar i').style.width=(100*b.shown/b.need)+'%';
-  el.querySelector('img').src=catThumb(b.cat);el.querySelector('.label').classList.toggle('multi',CATS[b.cat].kinds.filter(k=>ROOMS[G.L.room].kinds.includes(k)).length>1);el.querySelector('.nm').textContent=CATS[b.cat].name;el.querySelector('.cnt').textContent=b.shown+'/'+b.need;
+  el.querySelector('img').src=catThumb(b.cat);el.querySelector('.label').classList.toggle('multi',CATS[b.cat].kinds.filter(k=>ROOMS[G.L.room].kinds.includes(k)||CORK.includes(k)).length>1);el.querySelector('.nm').textContent=CATS[b.cat].name;el.querySelector('.cnt').textContent=b.shown+'/'+b.need;
   el.setAttribute('aria-label','Caixa de '+CATS[b.cat].name+', '+b.shown+' de '+b.need);
 }
 function renderNext(){
@@ -1694,15 +1701,28 @@ const roomFor=cat=>G.boxes.findIndex(b=>b&&!b.locked&&b.cat===cat&&b.count<b.nee
 function buzz(){try{if(navigator.vibrate)navigator.vibrate(8);else if($('hapt'))$('hapt').click()}catch(e){}}
 let COVM=null;
 function covMat(){if(!COVM){COVM=new T.MeshToonMaterial({color:lin('#dcc39a'),gradientMap:grad()});const d=new T.MeshToonMaterial({color:lin('#b8a384'),gradientMap:grad()});COVM.userData.dim=d;d.userData.base=COVM}return COVM}
-function cover(it){it.cover=true;it.meshes.forEach(m=>{if(m.userData.gl){m.userData.cm=m.material;m.material=covMat()}})}
+let DUSM=null;
+function dusMat(){if(!DUSM){DUSM=new T.MeshToonMaterial({color:lin('#b0aba3'),gradientMap:grad()});const d=new T.MeshToonMaterial({color:lin('#8c8781'),gradientMap:grad()});DUSM.userData.dim=d;d.userData.base=DUSM}return DUSM}
+function cover(it,dust){it.cover=true;it.dust=!!dust;const M=dust?dusMat():covMat();it.meshes.forEach(m=>{if(m.userData.gl){m.userData.cm=m.material;m.material=M}})}
 function uncover(it){it.cover=false;it.meshes.forEach(m=>{if(m.userData.cm){m.material=it.lk?(m.userData.cm.userData.dim||m.userData.cm):m.userData.cm;m.userData.cm=null}});snd(560,.1,'triangle');buzz();G.last=Date.now();
   tween(260,(e,p)=>{it.m.scale.setScalar(it.sc*(1+.25*Math.sin(p*Math.PI)))},()=>{it.m.scale.setScalar(it.sc)},true);E.dirty=true}
+/* Par amarrado: dois objetos da mesma família presos por uma fita. Pegar um leva o outro. */
+function amarra(a1,b1,world,R){
+  b1.body.position.set(a1.body.position.x+.45,a1.body.position.y+.25,a1.body.position.z);
+  const k=new C.DistanceConstraint(a1.body,b1.body,.8);world.addConstraint(k);
+  const m=new T.Mesh(new T.CylinderGeometry(.03,.03,1,8),new T.MeshBasicMaterial({color:lin('#e2475c')}));R.g.add(m);
+  const lc={k,m,t:0};a1.par=b1;b1.par=a1;a1.laco=b1.laco=lc;const up=new T.Vector3(0,1,0),d=new T.Vector3();
+  lc.t=setInterval(()=>{if(!a1.par||a1.state!=='scene'||b1.state!=='scene'||!m.parent){clearInterval(lc.t);if(m.parent)m.parent.remove(m);return}
+    d.subVectors(b1.g.position,a1.g.position);const n=d.length();m.position.copy(a1.g.position).addScaledVector(d,.5);m.position.y+=.12;m.scale.set(1,Math.max(.05,n),1);m.quaternion.setFromUnitVectors(up,d.normalize());E.dirty=true},60);
+}
+function desamarra(it){const l=it.laco,p=it.par;if(l){try{G.world.removeConstraint(l.k)}catch(e){}clearInterval(l.t);if(l.m.parent)l.m.parent.remove(l.m)}if(p){p.par=null;p.laco=null}it.par=null;it.laco=null}
 function takeItem(it,forced){
   if(!G||G.over||!G.ready||it.state!=='scene')return;
   if(it.cont&&!G.R.cont.open&&!forced)return;
   if(it.cover&&!forced&&!blocked(it)){uncover(it);return}
   if(!forced&&blocked(it)){snd(160,.12,'square',.04);tween(320,(e,p)=>{it.m.rotation.z=Math.sin(p*Math.PI*4)*.22*(1-p)},()=>{it.m.rotation.z=0},true);toast('Está preso embaixo de: '+NAMES[blockers(it)[0].kind]);return}
   G.last=Date.now();$('tip').classList.add('off');
+  const parDele=it.par;if(parDele)desamarra(it);
   const from=screenOf(it);E.scene.remove(it.g);it.state='out';E.dirty=true;E.sd=true;
   if(it.body){it.px=it.g.position.x;it.pz=it.g.position.z;G.world.remove(it.body);wakeNear(it,true)}
   buzz();
@@ -1714,6 +1734,7 @@ function takeItem(it,forced){
     G.temp.push(it);it.state='temp';it.vis=false;renderShelf();snd(300,.08);
     fly(from,$('shelf').children[Math.min(G.temp.length,G.slots)-1],thumb(it.kind,it.v,it.md),()=>{it.vis=true;renderShelf()});
   }
+  if(parDele&&parDele.state==='scene')takeItem(parDele,true);
   updateHandles();if(!forced)checkEnd();
 }
 /* Cadeado: a caixa trancada não recebe nada até outra caixa encher. Se a prateleira estiver quase cheia, o cadeado abre sozinho (nunca vira beco sem saída). */
@@ -2052,7 +2073,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312027';
+const VERSAO='202612312045';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
