@@ -49,6 +49,7 @@ img{max-width:100%;-webkit-user-drag:none}
 #play>.top,#boxrow,#shelf,.boosts{position:relative;z-index:1}.boosts{margin-top:auto}#camBtn{display:none}
 #tip{bottom:calc(92px + env(safe-area-inset-bottom))!important}
 .top .name,.top .meter{text-shadow:0 1px 0 #fff8,0 0 6px #fff}
+#swapBtn{flex:none;margin:0 12px 8px;padding:9px 12px;border:0;border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--line);color:var(--ink);font:inherit;font-size:13px}
 #fsTip{flex:none;margin:0 12px 8px;padding:10px 12px;border:0;border-radius:14px;background:#1f2a44;color:#fff;font:inherit;font-size:13px;line-height:1.25;text-align:left}
 
 
@@ -268,10 +269,10 @@ const CATS={},CATOF={};Object.keys(PLURAL).forEach(k=>{CATS[k]={name:PLURAL[k],k
    r/ = KayKit Restaurant Bits, f/ = KayKit Furniture Bits, k/ = Kenney Furniture Kit. Todos CC0. */
 const KF={
  prato:['r/plate','r/plate_small','r/plate_dirty'],tigela:['r/bowl','r/bowl_small','r/bowl_dirty','r/food_stew'],frigideira:['r/pan_A','r/pan_B','r/pan_006'],
- panela:['r/pot_A','r/pot_B','r/pot_A_stew','r/pot_B_stew','r/pot_large'],hamburguer:['r/food_burger','r/food_vegetableburger'],cenoura:['r/food_ingredient_carrot','r/food_ingredient_carrot_chopped','r/food_ingredient_carrot_pieces'],
- queijo:['r/food_ingredient_cheese','r/food_ingredient_cheese_chopped','r/food_ingredient_cheese_slice'],tomate:['r/food_ingredient_tomato','r/food_ingredient_tomato_slices','r/food_ingredient_tomato_slice'],alface:['r/food_ingredient_lettuce','r/food_ingredient_lettuce_chopped','r/food_ingredient_lettuce_slice'],
- cebola:['r/food_ingredient_onion','r/food_ingredient_onion_chopped','r/food_ingredient_onion_rings'],batata:['r/food_ingredient_potato','r/food_ingredient_potato_chopped'],carne:['r/food_ingredient_steak','r/food_ingredient_ham','r/food_ingredient_ham_cooked','r/food_ingredient_steak_pieces'],
- pao:['r/food_ingredient_bun','r/food_ingredient_bun_top','r/food_ingredient_bun_bottom'],pote:['r/jar_A_large','r/jar_B_medium','r/jar_C_small','r/jar_D_large','r/jar_A_small','r/jar_C_medium','r/jar_A_medium','r/jar_B_large','r/jar_B_small','r/jar_C_large','r/jar_D_medium','r/jar_D_small'],molho:['r/ketchup','r/mustard'],tabua:['r/cuttingboard'],
+ panela:['r/pot_A','r/pot_B','r/pot_A_stew','r/pot_B_stew','r/pot_large'],hamburguer:['r/food_burger','r/food_vegetableburger'],cenoura:['r/food_ingredient_carrot'],
+ queijo:['r/food_ingredient_cheese'],tomate:['r/food_ingredient_tomato'],alface:['r/food_ingredient_lettuce'],
+ cebola:['r/food_ingredient_onion'],batata:['r/food_ingredient_potato'],carne:['r/food_ingredient_steak','r/food_ingredient_ham','r/food_ingredient_ham_cooked'],
+ pao:['r/food_ingredient_bun'],pote:['r/jar_A_large','r/jar_B_medium','r/jar_C_small','r/jar_D_large','r/jar_A_small','r/jar_C_medium','r/jar_A_medium','r/jar_B_large','r/jar_B_small','r/jar_C_large','r/jar_D_medium','r/jar_D_small'],molho:['r/ketchup','r/mustard'],tabua:['r/cuttingboard'],
  tampa:['r/lid_A','r/lid_B','r/lid_large'],papel:['r/papertowel'],caixote:['r/crate_carrots','r/crate_tomatoes','r/crate_cheese','r/crate_buns','r/crate_lettuce','r/crate_onions','r/crate_ham','r/crate_potatoes','r/crate_steak','r/crate'],
  almofada:['f/pillow_A','f/pillow_B','k/pillow','k/pillowBlue'],livros:['f/book_set','k/books'],livro:['f/book_single'],cacto:['f/cactus_medium_A','f/cactus_medium_B','f/cactus_small_A','f/cactus_small_B'],
  retrato:['f/pictureframe_standing_A','f/pictureframe_standing_B'],quadro:['f/pictureframe_small_A','f/pictureframe_small_B','f/pictureframe_small_C','f/pictureframe_medium'],abajur:['f/lamp_table'],
@@ -289,8 +290,8 @@ const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.95,Math.max(.6,.52+.9*REAL[k])));
 const RK=[
  ['prato','tigela','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','cafeteira','torradeira','liquidificador','faca','escorredor','refeicao','microondas'],
- ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio','notebook','teclado','monitor','caixasom','televisao','luminaria','lixeira','travesseiro','mouse'],
- ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio','notebook','teclado','monitor','caixasom','televisao','luminaria','lixeira','travesseiro','mouse']];
+ ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio','notebook','monitor','caixasom','televisao','luminaria','lixeira','travesseiro'],
+ ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio','notebook','monitor','caixasom','televisao','luminaria','lixeira','travesseiro']];
 ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 /* Móveis de cada cômodo: [arquivo, x, z, giro, opções]. Carregados antes de a fase começar. */
 const FURN=[
@@ -311,7 +312,7 @@ const ANCH=[
 const PER_ROOM=8,BOOST_PRICE=30,REVIVE_PRICE=40,HALF=3.5;
 
 /* ================= Progresso salvo ================= */
-const KEY='tudo-no-lugar-b-v2';
+const KEY='tudo-no-lugar-a-v1';
 const fresh=()=>({v:1,levels:{},coins:60,boost:{undo:3,magnet:3,hint:5,slot:2},daily:{},zen:0,sound:true});
 let S=fresh();
 function load(extra){
@@ -1693,7 +1694,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311808';
+const VERSAO='202612311818';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
@@ -1708,6 +1709,14 @@ function camFree(){return false}
 /* Vista fixa da 2D: de perto, cômodo cortado pelas bordas, centro um pouco abaixo do meio (as caixas ficam por cima, no alto). */
 function view2d(){const as=Math.min(innerWidth,520)/innerHeight,zoom=1.9,S=Math.max(5.35/as,4.4),W=S*as/zoom,Hh=S/zoom,yaw=.78,pitch=.8,g=Hh*.2/Math.sin(pitch);return{yaw,pitch,zoom,W,Hh,tx:-Math.sin(yaw)*g,tz:-Math.cos(yaw)*g}}
 function camPreset(){const v=view2d();E.yaw=v.yaw;E.pitch=v.pitch;E.zoom=v.zoom;E.tx=v.tx;E.tz=v.tz}
+
+/* Botão da tela inicial para trocar entre a versão 3D e a 2D. */
+(function(){
+  const br=document.querySelector('#home .brand');if(!br)return;
+  const is2d=typeof view2d==='function',b=document.createElement('button');b.type='button';b.id='swapBtn';
+  b.textContent=is2d?'Trocar para o 3D (cômodo que gira)':'Trocar para o 2D (cena parada, tela cheia)';
+  b.onclick=()=>{location.href=is2d?'../a/':'../b/'};br.after(b);
+})();
 </script>
 </body>
 </html>

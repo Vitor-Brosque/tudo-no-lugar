@@ -8,7 +8,7 @@ def rep(x,y,n=1):
     assert a.count(x)==n,(a.count(x),x[:90])
     a=a.replace(x,y)
 rep("<title>Tudo no Lugar (3D com modelos de artistas)</title>","<title>Tudo no Lugar (2D)</title>")
-rep("const KEY='tudo-no-lugar-a-v1';","const KEY='tudo-no-lugar-b-v2';")
+# o progresso é o mesmo da versão 3D (mesma chave de gravação)
 rep("const PACK={r:['models/rest/','.gltf'],f:['models/furn/','.gltf'],k:['models/kenney/','.glb']}","const PACK={r:['../a/models/rest/','.gltf'],f:['../a/models/furn/','.gltf'],k:['../a/models/kenney/','.glb']}")
 # sem móvel na frente tampando a vista: a câmera não gira
 a,n=re.subn(r",\s*\['(?:r/fridge_B|r/oven|k/bookcase\w+)'[^\]]*\]","",a);assert n==6,n
