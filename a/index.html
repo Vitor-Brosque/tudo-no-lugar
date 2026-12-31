@@ -268,10 +268,10 @@ const KF={
 /* Medida real de cada objeto, em metros (a maior dimensão). A cadeira do cenário tem 0,9 m e mede 0,98 no jogo,
    então 1 unidade do jogo vale cerca de 0,92 m. Os móveis usam essa escala direto.
    Os objetos seguem a mesma ordem de tamanho da vida real, mas com a diferença comprimida: em escala exata um tomate
-   teria 4 pontos de tela no celular e ninguém conseguiria tocar. O maior objeto (almofada, caixote) fica em 87% da altura da cadeira; o menor (tomate, cebola) em 40%. */
+   teria 4 pontos de tela no celular e ninguém conseguiria tocar. Os objetos são o destaque: o maior (almofada, caixote) fica com a altura da cadeira; o menor (tomate, cebola) com metade. */
 const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura:.2,queijo:.18,tomate:.09,alface:.2,cebola:.09,batata:.1,carne:.25,pao:.12,pote:.16,molho:.2,tabua:.4,tampa:.25,papel:.28,caixote:.5,
  almofada:.5,livros:.28,livro:.24,cacto:.3,retrato:.22,quadro:.3,abajur:.5,banquinho:.45,urso:.4,caixa:.5,planta:.3,radio:.3};
-const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.max(.4,1.29*Math.pow(REAL[k],.6)));
+const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.max(.48,1.55*Math.pow(REAL[k],.6)));
 const RK=[
  ['prato','tigela','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote'],
  ['almofada','livros','livro','cacto','retrato','quadro','abajur','caixa','planta','radio'],
@@ -359,8 +359,21 @@ function bmat(o,dim){
   const p={vertexColors:true,gradientMap:grad()};
   if(o)['emissive','emissiveIntensity','transparent','opacity','side'].forEach(f=>{if(o[f]!=null)p[f]=o[f]});
   if(p.emissive)p.emissive=lin(p.emissive);if(dim)p.color=lin('#b9b3c6');
-  return BMAT[k]=new T.MeshToonMaterial(p);
+  return BMAT[k]=mute(new T.MeshToonMaterial(p));
 }
+/* O cenário fica em segundo plano: menos cor, mais claro e com contorno fino. Só os objetos ficam com cor cheia e contorno escuro. */
+function mute(m){
+  m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n float l_=dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb=mix(vec3(l_),gl_FragColor.rgb,.38);gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(1.,.965,.905),.4);')};
+  m.customProgramCacheKey=()=>'cenario';return m;
+}
+let OLS;
+function olmS(){
+  if(!OLS){OLS=new T.MeshBasicMaterial({color:lin('#c3ae9e'),side:T.BackSide});
+    OLS.onBeforeCompile=sh=>{sh.vertexShader='attribute vec3 onormal;\n'+sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+onormal*0.013;')};OLS.customProgramCacheKey=()=>'contorno-cenario'}
+  return OLS;
+}
+const SCEN=new Map();
+function scen(mat){if(!SCEN.has(mat))SCEN.set(mat,mute(new T.MeshToonMaterial({map:mat.map||null,color:mat.color.clone(),gradientMap:grad()})));return SCEN.get(mat)}
 function olm(){
   if(!OLM){OLM=new T.MeshBasicMaterial({color:lin('#3f2618'),side:T.BackSide});
     OLM.onBeforeCompile=sh=>{sh.vertexShader='attribute vec3 onormal;\n'+sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+onormal*0.03;')}}
@@ -393,7 +406,7 @@ function bake(root,shift){
     g.setAttribute('position',new T.BufferAttribute(cat(b.p),3));g.setAttribute('normal',new T.BufferAttribute(cat(b.n),3));g.setAttribute('color',new T.BufferAttribute(cat(b.c),3));
     const m=new T.Mesh(g,bmat(b.o));m.userData.bo=b.o||null;m.castShadow=!(b.o&&b.o.transparent);m.receiveShadow=true;out.add(m);
     if(!(b.o&&b.o.transparent)&&!b.no){g.setAttribute('onormal',new T.BufferAttribute(smoothN(g.attributes.position.array,g.attributes.normal.array),3));
-      const ol=new T.Mesh(g,olm());ol.userData.ol=true;ol.raycast=()=>{};m.add(ol)}
+      const ol=new T.Mesh(g,olmS());ol.userData.ol=true;ol.raycast=()=>{};m.add(ol)}
   });
   root.traverse(o=>o.isMesh&&o.geometry.dispose());
   return out;
@@ -691,7 +704,7 @@ const screenTex=(key,kind)=>tex(key,512,288,(x,w,h)=>{
   }
 });
 function pl(geo,t,x,y,z,rx,ry,basic){
-  const m=new T.Mesh(geo,basic?new T.MeshBasicMaterial({map:t}):new T.MeshToonMaterial({map:t,gradientMap:grad()}));
+  const m=new T.Mesh(geo,basic?new T.MeshBasicMaterial({map:t}):mute(new T.MeshToonMaterial({map:t,gradientMap:grad()})));
   m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,0);m.receiveShadow=true;m.userData.np=true;return m;
 }
 
@@ -859,11 +872,12 @@ function newRoom(ri){
     const rec=GLM[f[0]],o=f[4]||{};if(!rec||!rec.t)return;
     const m=rec.t.clone(),b=rec.box,s=o.h?o.h/b.size.y:FSC*(o.s||1),w=new T.Group();
     m.scale.multiplyScalar(s);m.position.set(-b.center.x*s,-b.min.y*s,-b.center.z*s);w.add(m);w.position.set(f[1],o.flat?.012:(o.y||0),f[2]);w.rotation.y=f[3]||0;g.add(w);
+    w.traverse(c=>{if(c.isMesh)c.material=c.userData.ol?olmS():scen(c.material)});
     if(!o.flat)w.traverse(c=>{if(c.isMesh&&!c.userData.ol)R.gm.push(c)});
   });
   if(ri===0)DEC.window(wraw[1],-1.9,null);if(ri===1)DEC.window(wraw[0],.3,'#ff9fb5');if(ri===2)DEC.window(wraw[1],.6,'#b48cf0');
   DEC.door(wraw[2],1.6);
-  GARL[ri].forEach(a=>garland(wraw[a[0]],a[1],a[2]));if(CLOUDS[ri])cloud(wraw[CLOUDS[ri][0]],CLOUDS[ri][1],CLOUDS[ri][2]);cat.apply(null,[R].concat(CATPOS[ri]));
+  cat.apply(null,[R].concat(CATPOS[ri]));
   const sb=bake(st);g.add(sb);sb.children.forEach(m=>R.occ.push(m));R.solid=sb.children.concat(R.cat?R.cat.children.filter(m=>!m.userData.ol):[],R.gm);R.gm.forEach(m=>R.occ.push(m));if(R.cat)R.cat.children.forEach(m=>R.occ.push(m));
   [[0,-1],[-1,0],[0,1],[1,0]].forEach(([nx,nz],i)=>{
     const src=wraw[i],b=bake(src);b.position.copy(src.position);b.rotation.copy(src.rotation);
