@@ -88,7 +88,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 .foot button{border:0;background:none;text-decoration:underline;padding:8px 0;color:var(--ink-soft)}
 
 /* ---------- Jogo ---------- */
-#play{padding:8px 10px 10px;gap:7px;background:radial-gradient(120% 70% at 50% 62%,#fffaf2 0,#fde6ee 55%,#d4e9f7 100%)}
+#play{padding:8px 10px 10px;gap:7px;background:radial-gradient(120% 70% at 50% 62%,#fff6e0 0,#ffe9c2 60%,#ffd9a0 100%)}
 .top{display:flex;align-items:center;gap:8px}
 .icon{border:0;background:var(--card);width:38px;height:38px;border-radius:13px;box-shadow:0 3px 0 var(--line);font-size:16px;flex:none;padding:0;font-family:var(--display);font-weight:700}
 .top .name{flex:1;min-width:0;font-family:var(--display);font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -139,7 +139,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 #stage::before{content:"";position:absolute;left:8%;right:8%;bottom:6%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(31,42,68,.2),transparent)}
 .cf{position:absolute;top:-14px;width:9px;height:13px;border-radius:2px;z-index:890;pointer-events:none;animation:fall 1.9s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;filter:saturate(1.2) contrast(1.07)}
 #tip{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(31,42,68,.88);color:#fff;border-radius:14px;padding:9px 12px;font-size:14px;text-align:center;pointer-events:none;transition:opacity .4s}
 #tip.off{opacity:0}
 
@@ -323,7 +323,7 @@ const GL={roughness:.22},MT={roughness:.32,metalness:.65},FL={flatShading:true},
 const BMAT={};
 let GRAD,OLM;
 function grad(){
-  if(!GRAD){GRAD=new T.DataTexture(new Uint8Array([118,118,118,255,196,196,196,255,255,255,255,255]),3,1,T.RGBAFormat);GRAD.minFilter=GRAD.magFilter=T.NearestFilter;GRAD.needsUpdate=true}
+  if(!GRAD){GRAD=new T.DataTexture(new Uint8Array([98,98,98,255,178,178,178,255,255,255,255,255]),3,1,T.RGBAFormat);GRAD.minFilter=GRAD.magFilter=T.NearestFilter;GRAD.needsUpdate=true}
   return GRAD;
 }
 function bmat(o,dim){
@@ -334,7 +334,7 @@ function bmat(o,dim){
   return BMAT[k]=new T.MeshToonMaterial(p);
 }
 function olm(){
-  if(!OLM){OLM=new T.MeshBasicMaterial({color:lin('#5b3b2a'),side:T.BackSide});
+  if(!OLM){OLM=new T.MeshBasicMaterial({color:lin('#3f2618'),side:T.BackSide});
     OLM.onBeforeCompile=sh=>{sh.vertexShader='attribute vec3 onormal;\n'+sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+onormal*0.03;')}}
   return OLM;
 }
@@ -354,7 +354,7 @@ function bake(root,shift){
     g.applyMatrix4(mat.multiplyMatrices(inv,o.matrixWorld));
     const n=g.attributes.position.count,col=new Float32Array(n*3),c=o.userData.c.clone();
     if(shift&&!o.userData.nv){const h=c.getHSL({});if(h.s>.3&&!(h.h>.04&&h.h<.12&&h.l<.5))c.offsetHSL(shift,0,0)}
-    {const h=c.getHSL({});if(h.l>.1)c.setHSL(h.h,h.s*.93,h.l+(1-h.l)*.1)}
+    {const h=c.getHSL({});if(h.s>.08&&h.l>.1)c.setHSL(h.h,Math.min(1,h.s*1.12),h.l)}
     for(let i=0;i<n;i++){col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
     const b=B[k]||(B[k]={o:o.userData.o,no:!!o.userData.no,p:[],n:[],c:[],len:0});
     b.p.push(g.attributes.position.array);b.n.push(g.attributes.normal.array);b.c.push(col);b.len+=n*3;g.dispose();
@@ -630,8 +630,8 @@ function pl(geo,t,x,y,z,rx,ry,basic){
 /* ================= Motor 3D ================= */
 const E={yaw:.78,pitch:.72,zoom:1,tx:0,tz:0,fit:20,dirty:true,tweens:[],room:null};
 function addLights(scene,shadow){
-  scene.add(new T.HemisphereLight(0xfff6ea,0xe6cdb8,.5));
-  const d=new T.DirectionalLight(0xfff0d8,.62);d.position.set(4.5,10,5.5);
+  scene.add(new T.HemisphereLight(0xfff6ea,0xe6cdb8,.4));
+  const d=new T.DirectionalLight(0xfff0d8,.78);d.position.set(4.5,10,5.5);
   if(shadow){d.castShadow=true;const s=innerWidth>700?2048:1024;d.shadow.mapSize.set(s,s);const c=d.shadow.camera;c.left=c.bottom=-7;c.right=c.top=7;c.near=1;c.far=24;d.shadow.bias=-.0012;d.shadow.normalBias=.02;d.shadow.radius=4}
   scene.add(d);
   const f=new T.DirectionalLight(0xdfe8ff,.14);f.position.set(-6,5,-4);scene.add(f);
@@ -646,7 +646,10 @@ function initGL(){
   if(!T)return false;
   try{
     E.R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true});
-    E.pr=Math.min(devicePixelRatio||1,2);E.R.setPixelRatio(E.pr);E.R.shadowMap.enabled=true;E.R.shadowMap.type=T.PCFSoftShadowMap;E.R.shadowMap.autoUpdate=false;E.R.outputEncoding=T.sRGBEncoding;
+    E.prMax=Math.min(devicePixelRatio||1,3);
+    {const cores=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||4;let saved=0;try{saved=+localStorage.getItem('tnl-nitidez')||0}catch(e){}
+     E.pr=saved?Math.min(saved,E.prMax):(cores>=6&&mem>=4?E.prMax:Math.min(E.prMax,2))}
+    E.R.setPixelRatio(E.pr);E.R.shadowMap.enabled=true;E.R.shadowMap.type=T.PCFSoftShadowMap;E.R.shadowMap.autoUpdate=false;E.R.outputEncoding=T.sRGBEncoding;
     E.scene=new T.Scene();addLights(E.scene,true);
     E.cam=new T.OrthographicCamera(-1,1,1,-1,22,60);
     E.tR=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});E.tR.outputEncoding=T.sRGBEncoding;
@@ -1178,7 +1181,7 @@ function finalize(){
   cards.forEach((c,i)=>{const b=mkBox(G.queue,i);G.boxes[i]=b;c.box=b;paintCard(i);c.el.classList.remove('enter');void c.el.offsetWidth;c.el.classList.add('enter')});
   renderNext();G.t0=Date.now();G.paused=0;G.last=Date.now();snd(700,.12,'triangle');tick();G.moved=false;refreshLocks();
   /* Aparelho lento: se a queda rodou abaixo de ~33 quadros por segundo, baixa a nitidez para ganhar velocidade. */
-  if(G.fn>20&&G.ft/G.fn>.036&&E.pr>1.5){E.pr=1.5;E.R.setPixelRatio(1.5);resizeGL()}
+  if(G.fn>20&&G.ft/G.fn>.034&&E.pr>1.25){E.pr=Math.max(1.25,E.pr-.5);E.R.setPixelRatio(E.pr);try{localStorage.setItem('tnl-nitidez',E.pr)}catch(e){}resizeGL()}
 }
 /* Joga a fase de forma simples, sem ver o futuro. Se essa jogada chega ao fim sem lotar a prateleira, a fase tem solução. */
 function solvableNow(q0){

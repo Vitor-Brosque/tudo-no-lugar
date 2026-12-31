@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Versão B do teste: cena desenhada em 2D, com ilustrações Fluent Emoji (Microsoft, licença MIT). */
-:root{color-scheme:light;--ink:#1f2a44;--ink-soft:#5a6785;--paper:#fdf0f3;--card:#fff;--mint:#58c2a4;--sun:#ffc93c;--sun-deep:#e0a400;--coral:#ff6f7d;--line:rgba(31,42,68,.12);
+:root{color-scheme:light;--ink:#1f2a44;--ink-soft:#5a6785;--paper:#fff1d6;--card:#fff;--mint:#58c2a4;--sun:#ffc93c;--sun-deep:#e0a400;--coral:#ff6f7d;--line:rgba(31,42,68,.12);
   --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
@@ -88,13 +88,13 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 /* a cena: parede em cima, chão embaixo, móveis e objetos por cima */
 #scene{flex:1;min-height:0;position:relative;border-radius:22px;overflow:hidden;touch-action:none;background:var(--floor,#e6c49f)}
 #scene .wall{position:absolute;left:0;right:0;top:0;height:34%;background:var(--wall,#f7cdd8)}
-#scene .wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9%;background:rgba(255,255,255,.75)}
+#scene .wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9%;background:#fff8ea;border-top:3px solid rgba(63,38,24,.35);border-bottom:3px solid rgba(63,38,24,.35)}
 #scene .floorfx{position:absolute;left:0;right:0;top:34%;bottom:0;background:var(--pattern,none);opacity:.5}
 #scene .rug{position:absolute;border-radius:50%;background:var(--rug,#fff3d6);box-shadow:inset 0 0 0 10px rgba(255,255,255,.5)}
 #scene .table{position:absolute;border-radius:18px 18px 10px 10px;background:#c99a6c;box-shadow:0 14px 0 #a87a50,0 22px 14px rgba(0,0,0,.15)}
-#scene img.f{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
-#scene img.it{position:absolute;pointer-events:none;transition:filter .25s,transform .2s;will-change:transform;filter:drop-shadow(0 3px 2px rgba(60,30,20,.25))}
-#scene img.it.lk{filter:brightness(.9) saturate(.62)}
+#scene img.f{position:absolute;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 0 .8px #3f2618) drop-shadow(0 4px 3px rgba(60,30,20,.25))}
+#scene img.it{position:absolute;pointer-events:none;transition:filter .25s,transform .2s;will-change:transform;filter:drop-shadow(0 0 .7px #3f2618) drop-shadow(0 0 .7px #3f2618) drop-shadow(0 3px 2px rgba(60,30,20,.32))}
+#scene img.it.lk{filter:drop-shadow(0 0 .7px #3f2618) brightness(.78)}
 #scene img.it.in{animation:fallin .55s cubic-bezier(.3,1.3,.5,1) backwards}
 @keyframes fallin{from{transform:translate(-50%,-340%) rotate(40deg);opacity:0}}
 #scene img.it.shake{animation:shake .32s}
@@ -171,27 +171,27 @@ const K={
 /* Cômodo: cores, móveis (arquivo, x, y da base, largura em % da cena), enfeites desenhados, e objetos que pertencem a ele.
    zonas = onde as coisas se juntam (x, y, raio), em % da cena. */
 const ROOMS=[
- {name:'Quarto',wall:'#f9cfe0',floor:'#e8c9a4',pattern:'repeating-linear-gradient(90deg,rgba(150,95,50,.35) 0 2px,transparent 2px 46px)',rug:[58,74,56,26,'#fff1f5'],
+ {name:'Quarto',wall:'#ffb9cf',floor:'#e9b97f',pattern:'repeating-linear-gradient(90deg,rgba(150,95,50,.35) 0 2px,transparent 2px 46px)',rug:[58,74,56,26,'#fff1f5'],
   furn:[['window',74,26,24],['bed',27,58,52],['chair',84,60,26],['basket',10,78,22],['cat',30,44,13]],
   zones:[[27,50,12],[58,74,20],[84,70,10],[18,86,14],[70,90,16],[45,58,10]],
   kinds:['teddy','soccer','basketball','yoyo','kite','puzzle','dolls','balloon','gift','book','clock','socks','sandal','shoe','tshirt','jeans','cap','backpack']},
- {name:'Cozinha',wall:'#fde6a6',floor:'#dfeaf0',pattern:'repeating-conic-gradient(rgba(120,170,200,.45) 0 25%,transparent 0 50%) 0 0/64px 64px',table:[50,66,52,20],
+ {name:'Cozinha',wall:'#ffd772',floor:'#e6f1f6',pattern:'repeating-conic-gradient(rgba(120,170,200,.45) 0 25%,transparent 0 50%) 0 0/64px 64px',table:[50,66,52,20],
   furn:[['window',26,26,26],['chair',14,74,24],['chair',88,74,24],['basket',84,48,20],['cat',70,44,12]],
   zones:[[50,62,18],[50,86,22],[18,88,12],[84,90,12],[84,54,8],[30,50,10]],
   kinds:['teacup','coffee','teapot','plate','pan','pot','bowl','carrot','cheese','apple','banana','burger','donut','cupcake','cookie','croissant','bread','honey','jar','salt','milk']},
- {name:'Banheiro',wall:'#c4e6f5',floor:'#f1f6f8',pattern:'repeating-linear-gradient(0deg,rgba(120,160,190,.4) 0 2px,transparent 2px 40px),repeating-linear-gradient(90deg,rgba(120,160,190,.4) 0 2px,transparent 2px 40px)',rug:[60,82,44,18,'#ffd9e1'],
+ {name:'Banheiro',wall:'#9fd8f2',floor:'#f4f9fb',pattern:'repeating-linear-gradient(0deg,rgba(120,160,190,.4) 0 2px,transparent 2px 40px),repeating-linear-gradient(90deg,rgba(120,160,190,.4) 0 2px,transparent 2px 40px)',rug:[60,82,44,18,'#ffd9e1'],
   furn:[['mirror',70,26,18],['shower',16,34,22],['bathtub',30,62,54],['toilet',84,62,24],['basket',12,84,22],['cat',62,50,12]],
   zones:[[30,54,14],[60,82,18],[84,72,10],[14,88,10],[44,70,12],[78,90,12]],
   kinds:['soap','sponge','toothbrush','paper','lotion','razor','duck','bubbles','socks','tshirt','candle']},
- {name:'Sala',wall:'#dcd4f4',floor:'#dcb88f',pattern:'repeating-linear-gradient(90deg,rgba(130,80,40,.3) 0 2px,transparent 2px 52px)',rug:[52,80,62,26,'#f6ead6'],
+ {name:'Sala',wall:'#c3b4f2',floor:'#dfae78',pattern:'repeating-linear-gradient(90deg,rgba(130,80,40,.3) 0 2px,transparent 2px 52px)',rug:[52,80,62,26,'#f6ead6'],
   furn:[['window',22,26,24],['door',88,36,22],['couch',40,60,62],['chair',88,72,24],['cat',30,45,12]],
   zones:[[36,52,14],[52,80,22],[86,82,10],[14,88,12],[66,62,10],[52,94,18]],
   kinds:['gamepad','joystick','camera','radio','candle','picture','plant','yarn','bulb','flashlight','phone','guitar','books','glasses']},
- {name:'Escritório',wall:'#cfe3d1',floor:'#cdb49c',pattern:'repeating-linear-gradient(90deg,rgba(110,80,60,.3) 0 2px,transparent 2px 46px)',table:[42,64,58,18],
+ {name:'Escritório',wall:'#a9d9ae',floor:'#d3ae88',pattern:'repeating-linear-gradient(90deg,rgba(110,80,60,.3) 0 2px,transparent 2px 46px)',table:[42,64,58,18],
   furn:[['window',78,26,24],['desktop',42,50,26],['chair',84,76,26],['filebox',12,70,22],['bin',12,92,18],['cat',70,50,12]],
   zones:[[42,60,20],[42,86,22],[84,88,12],[14,80,10],[66,60,10],[70,94,14]],
   kinds:['pencil','notebook','clip','pin','scissors','ruler','abacus','laptop','keyboard','mouse','disk','briefcase','envelope','books']},
- {name:'Jardim',wall:'#bfe6f7',floor:'#9bd485',pattern:'radial-gradient(rgba(255,255,255,.55) 2px,transparent 3px) 0 0/38px 38px',rug:[60,80,48,20,'#8fd3f0'],
+ {name:'Jardim',wall:'#9fdcf7',floor:'#7fce62',pattern:'radial-gradient(rgba(255,255,255,.55) 2px,transparent 3px) 0 0/38px 38px',rug:[60,80,48,20,'#8fd3f0'],
   furn:[['tree',16,52,40],['fountain',82,50,28],['basket',88,88,20],['cat',40,48,12]],
   zones:[[60,80,18],[20,70,14],[82,64,10],[40,92,18],[84,92,10],[50,56,12]],
   kinds:['tulip','sunflower','cactus','mushroom','seedling','herb','butterfly','ladybug','snail','bee','bucket','strawberry','tomato','rock','wood','feather']}
@@ -212,7 +212,7 @@ let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add(
 
 /* ================= Fases ================= */
 function journeyLevel(room,j){
-  const first=room===0&&j===0;let n=3*Math.round((24+room*7+j*5)/3)+(j===7?10:0);if(first)n=9;
+  const first=room===0&&j===0;let n=3*Math.round((30+room*8+j*5)/3)+(j===7?10:0);if(first)n=12;
   return {id:room+'-'+j,mode:'journey',room,j,n,cats:first?3:Math.min(10,4+(room>>1)+(j>>1)),sizes:room===0&&j<3?[3]:room>=3?[4,5,6]:[3,4,5],active:(room>=2||j===7)?2:3,slots:5,seed:1000+room*100+j,name:ROOMS[room].name+' '+(j+1)+(j===7?' · difícil':'')};
 }
 function zenLevel(){const seed=Math.floor(Math.random()*1e9),r=rng(seed);return {id:'zen',mode:'zen',room:Math.floor(r()*6),n:54+3*Math.floor(r()*8),cats:8,sizes:[3,4,5],active:3,slots:6,seed,name:'Sem pressa'}}
@@ -267,7 +267,7 @@ function startLevel(L){
   const items=list.map((k,i)=>{
     const z0=r()<.5?home[k]:pick(room.zones,r),a=r()*6.283,d=Math.sqrt(r())*z0[2]*1.9;
     const x=clamp(z0[0]+Math.cos(a)*d*1.15,7,93),y=clamp(z0[1]+Math.sin(a)*d*.8,42,97);
-    const w=13.5*K[k][1]*(.92+r()*.16),it={kind:k,x,y,w,z:Math.round(y*10)+Math.floor(r()*14)+100,rot:Math.round((r()-.5)*44),state:'scene'};
+    const w=16.5*K[k][1]*(.92+r()*.16),it={kind:k,x,y,w,z:Math.round(y*10)+Math.floor(r()*14)+100,rot:Math.round((r()-.5)*44),state:'scene'};
     const e=add('img','it in',{left:x+'%',top:y+'%',width:w+'%',zIndex:it.z,transform:'translate(-50%,-80%) rotate('+it.rot+'deg)',animationDelay:(i*14)+'ms'});
     e.src=img(k);e.alt=K[k][0];it.el=e;return it;
   });
