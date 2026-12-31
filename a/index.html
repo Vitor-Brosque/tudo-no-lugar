@@ -606,7 +606,7 @@ const VARS={meia:[0,.3,.55,.75],chinelo:[0,.25,.6],prato:[0,.3],escova:[0,.3],qu
 const proto=(k,v,m)=>{
   const files=KF[k];m=(m||0)%files.length;const key=k+'|'+m;
   if(!PROTO[key]){
-    const rec=GLM[files[m]],root=rec.t.clone(),b=rec.box,s=TS[k]/Math.max(b.size.x,b.size.y,b.size.z),w=new T.Group();
+    const rec=GLM[files[m]],root=rec.t.clone(),b=rec.box,s=TS[k]*1.38/Math.max(b.size.x,b.size.y,b.size.z),w=new T.Group();   // objetos grandes em relação aos móveis, como nos jogos de referência
     root.scale.multiplyScalar(s);root.position.set(-b.center.x*s,-b.min.y*s,-b.center.z*s);w.add(root);PROTO[key]=w;
     const bb=new T.Box3().setFromObject(w);HGT[k]=bb.max.y;DIM[key]={s:bb.getSize(new T.Vector3()),c:bb.getCenter(new T.Vector3())};
   }
