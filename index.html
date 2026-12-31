@@ -1127,7 +1127,8 @@ function renderHome(){
 
 /* ================= Partida ================= */
 let G=null,timer=null,cards=[];
-const mkBox=(q,i)=>q.length?Object.assign({count:0,shown:0,pending:[],idx:i},q.shift()):null;
+/* A caixa nova nunca pede o mesmo objeto de outra caixa que já está aberta. */
+const mkBox=(q,i)=>{if(!q.length)return null;let j=q.findIndex(b=>!(G&&G.boxes.some((x,k)=>x&&k!==i&&x.cat===b.cat)));if(j<0)j=0;return Object.assign({count:0,shown:0,pending:[],idx:i},q.splice(j,1)[0])};
 function startLevel(L){
   if(!E.R){toast('Este navegador não abriu o 3D. Tente atualizar a página.');return}
   closeModal();endScene();
