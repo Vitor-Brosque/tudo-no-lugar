@@ -269,7 +269,7 @@ const PLURAL={fone:'Fones',estojo:'Estojos de violão',videogame:'Videogames',es
  sorvete:'Sorvetes',pote:'Potes',cogumelo:'Cogumelos',planta:'Vasos',pato:'Patos',sabonete:'Sabonetes',papel:'Papéis',flor:'Flores',lapis:'Lápis',cacto:'Cactos',
  foguete:'Foguetes',toalha:'Toalhas',perfume:'Perfumes',tigela:'Tigelas',panela:'Panelas',tomate:'Tomates',alface:'Alfaces',cebola:'Cebolas',batata:'Batatas',carne:'Carnes',pao:'Pães',molho:'Molhos',tabua:'Tábuas',tampa:'Tampas',caixote:'Caixotes',livros:'Pilhas de livros',retrato:'Porta-retratos',banquinho:'Banquinhos',caixa:'Caixas',radio:'Rádios',meia:'Meias',chinelo:'Chinelos',frigideira:'Frigideiras',prato:'Pratos',cenoura:'Cenouras',queijo:'Queijos',
  escova:'Escovas',esponja:'Esponjas',controle:'Controles',quadro:'Quadros',novelo:'Novelos',caderno:'Cadernos',grampeador:'Grampeadores',calculadora:'Calculadoras',regador:'Regadores',bota:'Botas'};
-Object.assign(NAMES,{fone:'fone',estojo:'estojo de violão',videogame:'videogame',espelho:'espelho',capacete:'capacete',picles:'picles',nave:'nave',batom:'batom',esmalte:'esmalte',perfume:'perfume',pincel:'pincel',paleta:'paleta',po:'pó compacto',necessaire:'nécessaire',creme:'creme',violao:'violão',camera:'câmera',guardachuva:'guarda-chuva',garrafa:'garrafa',pelucia:'pelúcia',cubo:'cubo mágico',patins:'patins',flor:'flor',gibi:'gibi',taco:'taco',bau:'caixa fechada',notebook:'notebook',monitor:'monitor',caixasom:'caixa de som',televisao:'televisão',luminaria:'luminária',lixeira:'lixeira',travesseiro:'travesseiro',cafeteira:'cafeteira',torradeira:'torradeira',liquidificador:'liquidificador',faca:'faca',escorredor:'escorredor',refeicao:'refeição',microondas:'micro-ondas',teclado:'teclado',mouse:'mouse'});
+Object.assign(NAMES,{fone:'fone',estojo:'estojo de violão',videogame:'videogame',espelho:'espelho',capacete:'capacete',picles:'picles',nave:'nave',batom:'batom',esmalte:'esmalte',perfume:'perfume',pincel:'pincel',paleta:'paleta',po:'pó compacto',necessaire:'nécessaire',creme:'creme',violao:'violão',camera:'câmera',guardachuva:'guarda-chuva',garrafa:'garrafa',pelucia:'pelúcia',cubo:'cubo mágico',patins:'patins',flor:'flor',gibi:'gibi',taco:'taco',gato:'o gato (toque nele que ele sai)',chave:'chave',broto:'broto',bau:'caixa fechada',notebook:'notebook',monitor:'monitor',caixasom:'caixa de som',televisao:'televisão',luminaria:'luminária',lixeira:'lixeira',travesseiro:'travesseiro',cafeteira:'cafeteira',torradeira:'torradeira',liquidificador:'liquidificador',faca:'faca',escorredor:'escorredor',refeicao:'refeição',microondas:'micro-ondas',teclado:'teclado',mouse:'mouse'});
 Object.keys(PLURAL).forEach(k=>{if(!NAMES[k])NAMES[k]=PLURAL[k].toLowerCase()});
 Object.assign(PLURAL,{prato:'Pratos e tigelas',livros:'Livros',retrato:'Porta-retratos'});Object.assign(NAMES,{prato:'prato',livros:'livro',retrato:'porta-retrato'});
 Object.assign(PLURAL,{laranja:'Laranjas',cxlaranja:'Caixas de laranja',sucolaranja:'Sucos de laranja',laranjeira:'Laranjeiras',trator:'Tratores',botina:'Botas',chapeupalha:'Chapéus de palha',vestido:'Vestidos',vinil:'Discos',pulseira:'Pulseiras da amizade',microfone:'Microfones',melancia:'Melancias',sabre:'Sabres de luz',malaviagem:'Malas',globo:'Globos',passaporte:'Passaportes',lirio:'Lírios'});
@@ -292,7 +292,7 @@ const KF={
  retrato:['c/quadro1','c/quadro2','c/quadro3','c/quadro4','c/quadro5','c/quadro6'],quadro:['f/pictureframe_small_A','f/pictureframe_small_B','f/pictureframe_small_C','f/pictureframe_medium'],abajur:['f/lamp_table','c/abajur2','c/abajur3'],
  banquinho:['f/chair_stool','f/chair_stool_wood'],urso:['k/bear'],caixa:['k/cardboardBoxClosed','k/cardboardBoxOpen'],planta:['k/plantSmall1','k/plantSmall2','k/plantSmall3','k/pottedPlant'],radio:['k/radio'],bau:['m/comicbox_closed'],
  violao:['m/guitar_A','m/guitar_B'],camera:['m/instantcamera','c/camera_dslr','c/camera_filma'],guardachuva:['m/umbrella_blue','c/guarda_fechado','c/guarda_estampado'],garrafa:['c/garrafa1','c/garrafa2','c/garrafa3','c/garrafa4','c/garrafa5','c/garrafa6'],
- pelucia:['m/chicken_plushie_A','c/pel_gato','c/pel_coelho'],cubo:['m/puzzlecube_complete'],patins:['m/rollerskate_A','m/rollerskate_B'],flor:['m/flax_flower_A','m/flax_flower_B'],gibi:['c/gibi1','c/gibi2','c/gibi3','c/gibi4','c/gibi5','c/gibi6'],taco:['m/taco'],jujuba:['c/jujuba'],bombom:['c/bombom'],confeito:['c/confeito'],
+ pelucia:['m/chicken_plushie_A','c/pel_gato','c/pel_coelho'],cubo:['m/puzzlecube_complete'],patins:['m/rollerskate_A','m/rollerskate_B'],flor:['m/flax_flower_A','m/flax_flower_B'],gibi:['c/gibi1','c/gibi2','c/gibi3','c/gibi4','c/gibi5','c/gibi6'],taco:['m/taco'],chave:['c/chave'],broto:['c/broto'],jujuba:['c/jujuba'],bombom:['c/bombom'],confeito:['c/confeito'],
  cesto:['c/cesto'],regador:['c/regador'],balde:['c/balde'],placa:['c/placa'],garfo:['c/garfo'],colher:['c/colher'],despertador:['c/despertador1','c/desp_digital','c/desp_retro'],chinelo:['c/chinelo1','c/chin_pantufa','c/chin_slide'],vela:['c/vela1','c/vela_pote','c/vela_castical','c/vela_rechaud'],controle:['c/controle'],xicara:['c/xicara1','c/xicara_caneca','c/xicara_copo'],
  laranja:['c/laranja','c/laranja2','c/laranja3'],cxlaranja:['c/cxlaranja'],sucolaranja:['c/sucolaranja'],laranjeira:['c/laranjeira'],trator:['c/trator1','c/trator2','c/trator3'],botina:['c/botina','c/botina2','c/botina3'],chapeupalha:['c/chapeupalha'],vestido:['c/vestido1','c/vestido2','c/vestido3','c/vestido4'],
  vinil:['c/vinil1','c/vinil2','c/vinil3','c/vinil4','c/vinil5','c/vinil6','c/vinil7','c/vinil8','c/vinil9','c/vinil10','c/vinil11'],pulseira:['c/pulseira'],microfone:['c/microfone'],melancia:['c/melancia'],sabre:['c/sabre1','c/sabre2','c/sabre3','c/sabre4'],malaviagem:['c/mala1','c/mala_vintage','c/mala_mochila','c/mala_bolsa'],globo:['c/globo'],passaporte:['c/passaporte'],lirio:['c/lirio'],
@@ -309,7 +309,7 @@ const KF={
    No Camarim tudo é miúdo (batom, esmalte), então o cômodo inteiro é visto 1,6 vez maior: a proporção entre os objetos dele se mantém. */
 const RSC=[1,1,1,1.6,1.1,1.1];
 const REAL={prato:.26,tigela:.2,frigideira:.42,panela:.32,hamburguer:.13,cenoura:.18,queijo:.16,tomate:.09,alface:.18,cebola:.09,batata:.1,carne:.22,pao:.12,pote:.15,molho:.2,tabua:.38,tampa:.24,papel:.28,caixote:.42,
- almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.4,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,jujuba:.2,bombom:.12,confeito:.2,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
+ almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.4,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,chave:.3,broto:.22,jujuba:.2,bombom:.12,confeito:.2,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.85,Math.max(.34,.26+1.15*REAL[k])));
 const RK=[
  ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles','laranja','sucolaranja','garfo','colher','jujuba','bombom','confeito'],
@@ -865,6 +865,10 @@ Object.assign(CODE,{
  bombom:()=>cGR(cSP(.3,'#ff5aa0',0,.3,0,0,0,0,1.2,.85,1),cCY(.02,.17,.24,'#ff8fc0',.47,.3,0,0,0,R2),cCY(.02,.17,.24,'#ff8fc0',-.47,.3,0,0,0,-R2),cTO(.27,.025,'#d9a441',0,.3,0,0,R2,0),cSP(.06,'#ffe1ec',.1,.5,.1)),
  confeito:()=>cGR(saquinho('#f4c20d','#7a4a24',x=>{x.fillStyle='#fff3c4';x.fillRect(0,0,256,256);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#7a4a24';x.font='900 40px system-ui,sans-serif';x.fillText('CONFEITOS',128,44,240);[['#e2475c',60,120],['#3f7fbf',128,104],['#58c2a4',196,124],['#ff8a1f',92,180],['#7a4a24',164,184],['#ffd23f',128,150]].forEach(c=>{x.fillStyle=c[0];x.beginPath();x.ellipse(c[1],c[2],26,20,0,0,7);x.fill()})}),[['#e2475c',-.2,.3],['#3f7fbf',.02,.38],['#58c2a4',.22,.3],['#ff8a1f',-.06,.52],['#7a4a24',.16,.5]].map(c=>cSP(.07,c[0],c[1],.05,c[2],0,0,0,1,.6,1)))
 });
+Object.assign(CODE,{
+ chave:()=>cGR(cTO(.16,.045,'#e8b930',0,.78,0),cCY(.045,.045,.6,'#e8b930',0,.36,0),cBX(.16,.07,.06,'#e8b930',.09,.12,0),cBX(.12,.07,.06,'#e8b930',.07,.26,0)),
+ broto:()=>cGR(cLA([[0,0],[.22,0],[.28,.26],[0,.26]],'#c2703d'),cCY(.25,.25,.02,'#5a3a1a',0,.26,0),cCY(.022,.022,.22,'#4fb04a',0,.37,0),cSP(.11,'#4fb04a',.09,.5,0,0,0,-.5,1,.35,.6),cSP(.11,'#6fd07f',-.09,.5,0,0,0,.5,1,.35,.6))
+});
 function loadModel(key){
   if(GLM[key])return GLM[key].p;
   if(key[0]==='c'){const rc=GLM[key]={};let obj;try{obj=CODE[key.slice(2)]()}catch(e){console.warn('modelo com erro',key,e);obj=cGR(cBX(.5,.5,.5,'#ffb3c4',0,.25,0))}rc.t=prep(obj,'c:'+key);const b=new T.Box3().setFromObject(rc.t);rc.box={min:b.min,max:b.max,size:b.getSize(new T.Vector3()),center:b.getCenter(new T.Vector3())};rc.p=Promise.resolve(rc);return rc.p}
@@ -875,7 +879,7 @@ function loadModel(key){
 }
 const ROOMLOAD={};
 function loadRoom(ri){
-  if(!ROOMLOAD[ri]){const keys=new Set(FURN[ri].map(f=>f[0]));RK[ri].forEach(k=>KF[k].forEach(f=>keys.add(f)));keys.add('m/comicbox_closed');ROOMLOAD[ri]=Promise.all([...keys].map(loadModel))}
+  if(!ROOMLOAD[ri]){const keys=new Set(FURN[ri].map(f=>f[0]));RK[ri].forEach(k=>KF[k].forEach(f=>keys.add(f)));keys.add('m/comicbox_closed');keys.add('c/chave');keys.add('c/broto');if(!KF.regador.every(f=>keys.has(f)))KF.regador.forEach(f=>keys.add(f));ROOMLOAD[ri]=Promise.all([...keys].map(loadModel))}
   return ROOMLOAD[ri];
 }
 const PROTO={};
@@ -1021,7 +1025,7 @@ function loop(now){
   if(!G||!$('play').classList.contains('on'))return;
   const dt=Math.min(.05,(now-(E.lt||now))/1000);E.lt=now;
   if(G.world){
-    const live=G.items.filter(it=>it.body&&(it.state==='scene'||it.state==='bau'));
+    const live=G.items.filter(it=>it.body&&(it.state==='scene'||it.state==='bau'||it.state==='chave'||it.state==='broto'));
     if(live.some(it=>it.body.sleepState!==2)){
       G.world.step(1/60,dt,3);
       live.forEach(it=>{const p=it.body.position;if(p.y<-4){p.set(0,3,0);it.body.velocity.set(0,0,0)}it.g.position.copy(p);it.g.quaternion.copy(it.body.quaternion)});
@@ -1100,7 +1104,7 @@ function cat(R,x,y,z,ry){
     [[.56,.9,0],[.53,.9,.075],[.53,.9,-.075]].map(p=>cBX(.1,.022,.03,D,p[0],p[1],p[2],0,0,-.5)),
     [[.3,.13,L],[.3,-.13,C],[-.3,.13,C],[-.3,-.13,C]].map(p=>[cCY(.07,.06,.34,C,p[0],.18,p[1]),cSP(.078,p[2]===L?'#f3efe6':C,p[0]+.02,.05,p[1],0,0,0,1.2,.7,1)]),
     [[-.46,.55],[-.54,.68],[-.585,.82],[-.575,.96],[-.5,1.06],[-.4,1.09]].map((p,k)=>cSP(.07,k%2?D:C,p[0],p[1],0)),cSP(.06,D,-.32,1.07,0));
-  prep(o,'c:gato');o.position.set(x,y,z);o.rotation.y=ry;R.g.add(o);R.cat=o;
+  prep(o,'c:gato');o.children.forEach(m=>{m.userData.gato=1});o.position.set(x,y,z);o.rotation.y=ry;R.g.add(o);R.cat=o;
 }
 const SOUTHX=[-1.3,-1.3,1.5,-1.3,-1.3,1.5],HIDC=['#e8c9a0','#dfe6ec','#9fc5d8','#b98360','#8fa3b8',''];
 const GARL=[[[0,-3.4,.3],[1,-3.4,3.4]],[[1,-3.4,3.4]],[[1,-3.4,3.4]],[[1,-3.4,3.4]],[[0,-3.4,1.6]],[]];
@@ -1393,10 +1397,12 @@ function covers(a,b){
   const cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2,mx=(a.x1-a.x0)*.08,mz=(a.z1-a.z0)*.08,A=(a.x1-a.x0)*(a.z1-a.z0),B=(b.x1-b.x0)*(b.z1-b.z0);
   return cx>a.x0+mx&&cx<a.x1-mx&&cz>a.z0+mz&&cz<a.z1-mz&&(ox*oz>.25*A||ox*oz>.6*B);
 }
+const GATOB={kind:'gato'},nearCat=it=>{const q=G&&G.R.gatoAt;return !!q&&!!it.body&&Math.hypot(it.body.position.x-q.x,it.body.position.z-q.z)<.85};
 function blockers(it){
   if(!G)return [];
   if(it.cont)return G.R.cont.open?[]:doorBlock();
   if(!it.body)return [];
+  if(nearCat(it))return [GATOB];
   const a=boxOf(it);
   return G.items.filter(o=>o!==it&&o.state==='scene'&&o.body&&covers(a,boxOf(o)));
 }
@@ -1412,7 +1418,7 @@ function setLock(it,lk){if(!!it.lk===lk)return;it.lk=lk;it.meshes.forEach(m=>{if
 /* Objeto travado fica apagado; clareia quando libera. Roda sempre que a cena para de se mexer. */
 function refreshLocks(){
   const live=G.items.filter(it=>it.state==='scene'&&it.body),bx=new Map(live.map(it=>[it,boxOf(it)]));
-  live.forEach(it=>{const a=bx.get(it);setLock(it,live.some(o=>o!==it&&covers(a,bx.get(o))))});
+  live.forEach(it=>{const a=bx.get(it);setLock(it,nearCat(it)||live.some(o=>o!==it&&covers(a,bx.get(o))))});
 }
 const blocked=it=>blockers(it).length>0;
 function wakeNear(it,pop){
@@ -1440,8 +1446,12 @@ function journeyLevel(room,j){
   const n=first?24:Math.min(96,3*Math.round((33+d*7)/3));
   const tip=g===0?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles. Arraste para girar.':g===1?'Se nenhuma caixa pede o objeto, ele vai para a prateleira. Se ela lotar, a fase acaba.':g===2?'Objeto embaixo de outro fica preso. Tire o de cima primeiro.':g===4?'Travou? Use as ajudas aqui embaixo: desfazer, ímã, achar e espaço.':g===7?'Agora tem objeto escondido atrás dos móveis. Gire o cômodo para achar.':g===13?'O móvel com o sinal amarelo guarda objetos. Toque nele para abrir.':g===16?'Caixa com cadeado só abre quando outra caixa encher.':g===20?'Objeto embrulhado: o primeiro toque desembrulha, o segundo guarda.':g===24?'Agora dá para ver as duas próximas caixas, ali à direita.':'';
   const nc=ROOMCATS[room].length,cats=Math.min(nc,first?5:5+Math.floor(d)),nn=Math.min(n,3*Math.round(cats*8/3));
-  return {id:room+'-'+j,mode:'journey',room,j,n:nn,cats,sizes:d<1.5?[3]:d<5?[3,3,4]:[3,4,4],active:hard&&g>5?2:3,slots:5,pile,hide,baus,tip,
+  const LV={id:room+'-'+j,mode:'journey',room,j,n:nn,cats,sizes:d<1.5?[3]:d<5?[3,3,4]:[3,4,4],active:hard&&g>5?2:3,slots:5,pile,hide,baus,tip,
     cont:false,seed:1000+room*100+j,lock:g>=16,cover:g>=20?.14:0,fila:g>=24,name:(room===5?['Pederneiras','Três Marias','Águas de Sta. Bárbara'][j>>2]+' '+(j%4+1):ROOMS[room].name+' '+(j+1))+(hard?' · difícil':'')};
+  LV.gato=g>=26;LV.chave=g>=32;LV.regar=room===5&&j>=1;
+  if(j===PER_ROOM-1)Object.assign(LV,{bonus:true,limit:80,pile:1,hide:0,baus:0,lock:false,cover:0,gato:false,chave:false,regar:false,active:3,tip:'Fase bônus: feche o máximo de caixas antes de o tempo acabar. Não dá para perder.',name:ROOMS[room].name+' · bônus'});
+  else if(!LV.tip)LV.tip=g===26?'O gato deitou em cima de alguns objetos. Toque nele para ele mudar de lugar.':g===32?'Móvel trancado: ache a chave dourada pelo cômodo e toque nela.':g===61?'Toque no regador com o sinal amarelo: os brotos viram laranjas e laranjeiras.':'';
+  return LV;
 }
 function secretLevel(room){
   const n=45+room*4;
@@ -1453,7 +1463,7 @@ function dailyLevel(){
 }
 function zenLevel(){
   const seed=Math.floor(Math.random()*1e9),r=rng(seed);
-  return {id:'zen',mode:'zen',room:new URLSearchParams(location.search).has('room')?+new URLSearchParams(location.search).get('room')%ROOMS.length:Math.floor(r()*ROOMS.length),n:48+3*Math.floor(r()*8),kinds:8,active:3,slots:6,pile:2,hide:.15,baus:1,lock:true,cover:.1,fila:true,cont:false,seed,name:'Sem pressa'};
+  return {id:'zen',mode:'zen',room:new URLSearchParams(location.search).has('room')?+new URLSearchParams(location.search).get('room')%ROOMS.length:Math.floor(r()*ROOMS.length),n:48+3*Math.floor(r()*8),kinds:8,active:3,slots:6,pile:2,hide:.15,baus:1,lock:true,cover:.1,fila:true,gato:true,chave:true,cont:false,seed,name:'Sem pressa'};
 }
 const doneCount=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)if(S.levels[room+'-'+j])c++;return c};
 const roomStars=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)c+=S.levels[room+'-'+j]||0;return c};
@@ -1521,6 +1531,7 @@ function startLevelNow(L){
   for(let tot=0,i=0;tot<L.n;i++){const need=pick(L.sizes||[3,3,4],r),cat=cats[i%cats.length];kq.push({cat,need});tot+=need;for(let k=0;k<need;k++)list.push(pick(CATS[cat].kinds.filter(k=>ROOMS[L.room].kinds.includes(k)),r))}
   list=shuffled(list,r);
   const nb=C?(L.baus||0):0,inner=list.splice(0,nb*3);
+  const RG=['laranja','laranjeira','cxlaranja','cesto'],sem=[];if(C&&L.regar)for(let q=list.length-1;q>=0&&sem.length<3;q--)if(RG.includes(list[q]))sem.push(list.splice(q,1)[0]);
   let items,world=null;
   if(C){
     world=makeWorld(R);
@@ -1549,6 +1560,14 @@ function startLevelNow(L){
       ch.inner=inner.slice(b*3,b*3+3).map(k=>{const g0=new T.Group();return {kind:k,state:'hidden',g:g0,m:g0,hit:{userData:{}},meshes:[],sc:1,body:null}});
       items.push(ch);ch.inner.forEach(h=>items.push(h));
     }
+    const cel=n=>open[(n*11+3)%open.length],solta=(kind,n)=>{const c=cel(n);return spawnPhys(kind,clamp(c.x,-2.8,2.8),2.5,clamp(c.z,-2.8,2.8),r,world)};
+    /* móvel trancado: a chave dourada fica solta pelo cômodo */
+    if(L.chave){const tr=items.find(q=>q.state==='bau'&&q.furn);if(tr){tr.needKey=true;const k=solta('chave',5);k.state='chave';k.alvo=tr;items.push(k)}}
+    /* regar: os brotos só viram laranja e laranjeira depois de tocar no regador com o sinal */
+    if(sem.length){const tr=solta('regador',1);tr.state='bau';tr.g.add(bauMark(tr));tr.inner=[];
+      tr.regar=sem.map((kd,n)=>{const b=solta('broto',n+2),g0=new T.Group();b.state='broto';b.h={kind:kd,state:'hidden',g:g0,m:g0,hit:{userData:{}},meshes:[],sc:1,body:null};items.push(b,b.h);return b});items.push(tr)}
+    /* o gato deita em cima de um monte; o que estiver embaixo dele fica preso */
+    R.gatoAt=null;if(L.gato&&R.cat){const c=cel(7);R.cat.position.set(c.x,c.h,c.z);R.gatoAt={x:c.x,z:c.z}}
   }else{const spots=makeSpots(R,list.length,L.cont,r,0);items=list.map((k,i)=>spawn(k,spots[i],r))}
   if(L.cover)items.forEach(it=>{if(it.state==='scene'&&it.body&&r()<L.cover)cover(it)});
   items.forEach(it=>E.scene.add(it.g));E.sd=true;
@@ -1611,7 +1630,8 @@ function starsNow(){return nota().patas}
 function tick(){
   if(!G||G.over||G.pauseAt||!G.ready)return;
   const m=$('meter'),L=G.L,fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-  if(L.mode==='secret'){
+  if(L.bonus){const lf=Math.max(0,L.limit-elapsed());m.textContent='Bônus '+fmt(lf);m.classList.toggle('hot',lf<15);if(lf<=0)return win()}
+  else if(L.mode==='secret'){
     const left=Math.max(0,L.limit-elapsed());m.textContent=fmt(left);m.classList.toggle('hot',left<20);
     if(left<=0)return lose('time');
   }else if(L.mode==='zen'){m.textContent=S.coins+' moedas';m.classList.remove('hot')}
@@ -1702,7 +1722,7 @@ function unlockAll(skip){G.boxes.forEach((b,k)=>{if(!b||!b.locked||k===skip)retu
   renderShelf();if(b.count===b.need)completeBox(k)})}
 function completeBox(i){
   const b=G.boxes[i],nb=mkBox(G.queue,i);
-  b.next=nb;G.boxes[i]=nb;renderNext();
+  b.next=nb;G.boxes[i]=nb;renderNext();G.closed=(G.closed||0)+1;
   unlockAll(i);
   if(!nb)return;
   if(G.L.lock&&Math.random()<.4&&G.boxes.some((x,k)=>x&&k!==i&&!x.locked&&x.count<x.need))nb.locked=true;
@@ -1717,7 +1737,7 @@ function checkEnd(){
   if(G.over)return;
   if(G.boxes.every(b=>!b)&&!G.queue.length)return win();
   if(G.temp.length>=G.slots){
-    if(G.L.mode==='zen'){giveBack(3);toast('Prateleira cheia: devolvi 3 objetos ao cômodo');return}
+    if(G.L.mode==='zen'||G.L.bonus){giveBack(3);toast('Prateleira cheia: devolvi 3 objetos ao cômodo');return}
     lose('full');
   }
 }
@@ -1832,6 +1852,12 @@ function bauMark(ch){
 }
 function openBau(ch){
   if(ch.state!=='bau')return;
+  if(ch.needKey){snd(160,.12,'square',.04);toast('Está trancado. Ache a chave dourada pelo cômodo e toque nela.');return}
+  if(ch.regar){const r=Math.random;ch.state='gone';snd(520,.14,'triangle');if(ch.body)G.world.removeBody(ch.body);ch.body=null;tween(300,q=>{ch.g.scale.setScalar(Math.max(.01,1-q))},()=>{E.scene.remove(ch.g)},true);
+    ch.regar.forEach(b=>{const p=b.g.position.clone();if(b.body)G.world.removeBody(b.body);b.body=null;b.state='gone';E.scene.remove(b.g);
+      const it=spawnPhys(b.h.kind,p.x,p.y+.15,p.z,r,G.world);it.body.velocity.set(0,2.2,0);const ix=G.items.indexOf(b.h);if(ix>=0)G.items[ix]=it;else G.items.push(it);E.scene.add(it.g);
+      tween(420,(e,q)=>{it.m.scale.setScalar(it.sc*(.25+.75*q))},()=>{it.m.scale.setScalar(it.sc)},true)});
+    E.sd=true;E.dirty=true;G.last=Date.now();return}
   if(ch.furn){const c=ch.furn,r=Math.random;ch.state='gone';snd(392,.12,'triangle');if(c.mark){c.w.remove(c.mark);c.mark=null}
     c.w.traverse(o=>{if(o.isMesh&&!o.userData.ol&&o.userData.om)o.material=scen(o.userData.om,true)});
     const dx=-Math.sign(c.x||.01),dz=-Math.sign(c.z||.01);
@@ -1845,12 +1871,24 @@ function openBau(ch){
     const ix=G.items.indexOf(h);if(ix>=0)G.items[ix]=it;else G.items.push(it);E.scene.add(it.g)});
   E.sd=true;E.dirty=true;G.last=Date.now();
 }
+function moveCat(){
+  const R=G.R,q=R.gatoAt,cat=R.cat;if(!q||cat.userData.pulo)return;
+  const cs=colliders(R).open.filter(c=>Math.hypot(c.x-q.x,c.z-q.z)>2.2);if(!cs.length)return;
+  const c=cs[Math.floor(Math.random()*cs.length)],x0=cat.position.x,y0=cat.position.y,z0=cat.position.z;
+  cat.userData.pulo=1;R.gatoAt=null;snd(660,.1,'triangle');buzz();cat.rotation.y=Math.atan2(-(c.z-z0),c.x-x0);refreshLocks();G.last=Date.now();
+  tween(560,(e,p)=>{cat.position.set(x0+(c.x-x0)*p,y0+(c.h-y0)*p+Math.sin(p*Math.PI)*1.3,z0+(c.z-z0)*p);E.sd=true;E.dirty=true},()=>{
+    cat.position.set(c.x,c.h,c.z);cat.userData.pulo=0;R.gatoAt={x:c.x,z:c.z};
+    G.items.forEach(o=>{if(o.body&&o.state==='scene'){const dx=o.body.position.x-c.x,dz=o.body.position.z-c.z,d=Math.hypot(dx,dz);if(d<1.1){o.body.wakeUp();o.body.velocity.set(dx/(d+.1)*2.4,2.6,dz/(d+.1)*2.4)}}});
+    refreshLocks();setTimeout(()=>G&&!G.over&&refreshLocks(),1000);E.sd=true},true);
+}
+function useKey(k){const ch=k.alvo;k.state='gone';if(k.body)G.world.removeBody(k.body);k.body=null;snd(880,.12,'triangle');buzz();G.last=Date.now();
+  tween(320,q=>{k.g.scale.setScalar(Math.max(.01,1-q));E.dirty=true},()=>{E.scene.remove(k.g);if(ch){ch.needKey=false;openBau(ch)}},true)}
 function tapAt(cx,cy){
   if(!G||G.over)return;
   const r=$('gl').getBoundingClientRect();
   E.ray.setFromCamera({x:(cx-r.left)/r.width*2-1,y:-(cy-r.top)/r.height*2+1},E.cam);
   /* Primeiro o desenho exato do objeto; a esfera de toque (mais folgada) só vale se o toque não acertou nenhum desenho. */
-  const live=G.items.filter(it=>it.state==='scene'||it.state==='bau'),solid=G.R.occ.filter(o=>o.visible&&o.parent.visible);
+  const live=G.items.filter(it=>it.state==='scene'||it.state==='bau'||it.state==='chave'),solid=G.R.occ.filter(o=>o.visible&&o.parent.visible);
   let hit=E.ray.intersectObjects(solid.concat(...live.map(it=>it.meshes)),false)[0];
   if(!hit||!hit.object.userData.item){
     const soft=E.ray.intersectObjects(live.map(it=>it.hit),false)[0];
@@ -1858,7 +1896,8 @@ function tapAt(cx,cy){
   }
   if(!hit)return;
   const u=hit.object.userData;
-  if(u.item){if(u.item.state==='bau')openBau(u.item);else if(u.item.cont&&!G.R.cont.open)openCont(G.R.cont);else takeItem(u.item)}
+  if(u.gato&&G.R.gatoAt){moveCat();return}
+  if(u.item){if(u.item.state==='chave')useKey(u.item);else if(u.item.state==='bau')openBau(u.item);else if(u.item.cont&&!G.R.cont.open)openCont(G.R.cont);else takeItem(u.item)}
   else if(u.door)openCont(u.door);
 }
 
@@ -1867,8 +1906,8 @@ function tapAt(cx,cy){
 function gatoFoto(){try{const c=G.R.cat.clone();c.position.set(-.04,-.02,0);c.rotation.set(0,-.3,0);c.scale.setScalar(.86);E.tScene.add(c);E.tR.setClearColor(0,0);E.tR.setSize(360,360,false);E.tR.render(E.tScene,E.tCam);const u=E.tR.domElement.toDataURL();E.tScene.remove(c);return u}catch(e){return ''}}
 function win(){
   G.over=true;clearInterval(timer);
-  const L=G.L,NT=nota(),tempo=elapsed(),stars=L.mode==='secret'||L.mode==='zen'?3:NT.patas;
-  let coins=10+stars*5;if(L.mode==='secret')coins*=3;if(L.mode==='daily')coins+=15;
+  const L=G.L,NT=nota(),tempo=elapsed(),stars=L.mode==='secret'||L.mode==='zen'||L.bonus?3:NT.patas;
+  let coins=L.bonus?8+(G.closed||0)*4:10+stars*5;if(L.mode==='secret')coins*=3;if(L.mode==='daily')coins+=15;
   S.coins+=coins;
   if(L.mode==='zen')S.zen++;
   else if(L.mode==='daily')S.daily[today()]=Math.max(S.daily[today()]||0,stars);
@@ -1892,7 +1931,7 @@ function win(){
     modal('<h3>'+(L.mode==='secret'?'Segredo arrumado!':'Tudo no lugar!')+'</h3>'+
     '<div class="gatoimg m'+stars+'"><img alt="" src="'+gatoFoto()+'">'+(stars===3?'<i>♥</i><i>♥</i><i>♥</i>':stars===2?'<i>♪</i><i>♪</i>':'<i>!</i>')+'</div><p><b>'+['O gatinho levou um susto com a bagunça.','O gatinho gostou. Dá para caprichar mais!','O gatinho está ronronando de orgulho!'][stars-1]+'</b></p>'+
     '<div class="placar"><span>Tempo<b>'+Math.floor(tempo/60)+':'+String(Math.floor(tempo%60)).padStart(2,'0')+'</b></span><span>Erros<b>'+(G.err||0)+'</b></span><span>Ajudas<b>'+(G.help||0)+'</b></span><span>Nota<b class="nt">'+NT.g+'</b></span></div>'+
-    '<p>Você ganhou '+coins+' moedas'+(L.mode==='secret'?', um ímã e duas lupas':'')+'.</p>',
+    (L.bonus?'<p><b>Fase bônus: '+(G.closed||0)+' caixas fechadas.</b></p>':'')+'<p>Você ganhou '+coins+' moedas'+(L.mode==='secret'?', um ímã e duas lupas':'')+'.</p>',
     [next&&[L.mode==='zen'?'Outro cômodo':'Próxima fase',()=>startLevel(next),1],['Ver a casa',goHome,!next]]);
   },2900);
 }
@@ -2013,7 +2052,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312023';
+const VERSAO='202612312027';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
