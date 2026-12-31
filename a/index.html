@@ -281,7 +281,7 @@ const KF={
    teria 4 pontos de tela no celular e ninguém conseguiria tocar. Os objetos são o destaque: o maior (almofada, caixote) fica com a altura da cadeira; o menor (tomate, cebola) com metade. */
 const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura:.2,queijo:.18,tomate:.09,alface:.2,cebola:.09,batata:.1,carne:.25,pao:.12,pote:.16,molho:.2,tabua:.4,tampa:.25,papel:.28,caixote:.4,
  almofada:.3,livros:.22,livro:.17,cacto:.2,retrato:.17,quadro:.22,abajur:.24,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.3,cafeteira:.24,torradeira:.2,liquidificador:.24,faca:.22,escorredor:.36,refeicao:.26,microondas:.36,mouse:.14};
-const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.max(.6,1.9*Math.pow(REAL[k],.6)));
+const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.82,Math.max(.52,.45+.8*REAL[k])));
 const RK=[
  ['prato','tigela','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','cafeteira','torradeira','liquidificador','faca','escorredor','refeicao','microondas'],
  ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio','notebook','teclado','monitor','caixasom','televisao','luminaria','lixeira','travesseiro','mouse'],
@@ -385,6 +385,13 @@ function olmS(){
 const SCEN=new Map();
 const SCENP=new Map();
 function scen(mat,pale){const M=pale?SCENP:SCEN;if(!M.has(mat))M.set(mat,mute(new T.MeshToonMaterial({map:mat.map||null,color:mat.color.clone(),gradientMap:grad()}),pale));return M.get(mat)}
+const OLW={};
+function olmW(s){
+  const t=Math.max(.004,Math.round(.024/s*400)/400),k='o'+t;
+  if(!OLW[k]){const m=new T.MeshBasicMaterial({color:lin('#3f2618'),side:T.BackSide});
+    m.onBeforeCompile=sh=>{sh.vertexShader='attribute vec3 onormal;\n'+sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+onormal*'+t.toFixed(4)+';')};m.customProgramCacheKey=()=>'contorno-'+k;OLW[k]=m}
+  return OLW[k];
+}
 function olm(){
   if(!OLM){OLM=new T.MeshBasicMaterial({color:lin('#3f2618'),side:T.BackSide});
     OLM.onBeforeCompile=sh=>{sh.vertexShader='attribute vec3 onormal;\n'+sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+onormal*0.03;')}}
@@ -650,7 +657,7 @@ const VARS={meia:[0,.3,.55,.75],chinelo:[0,.25,.6],prato:[0,.3],escova:[0,.3],qu
 const proto=(k,v,m)=>{
   const files=KF[k];m=(m||0)%files.length;const key=k+'|'+m;
   if(!PROTO[key]){
-    const rec=GLM[files[m]],root=rec.t.clone(),b=rec.box,s=TS[k]/Math.max(b.size.x,b.size.y,b.size.z),w=new T.Group();
+    const rec=GLM[files[m]],root=rec.t.clone(),b=rec.box,s=TS[k]/Math.max(b.size.x,b.size.y,b.size.z),w=new T.Group();root.traverse(o=>{if(o.isMesh&&o.userData.ol)o.material=olmW(s)});
     root.scale.multiplyScalar(s);root.position.set(-b.center.x*s,-b.min.y*s,-b.center.z*s);w.add(root);PROTO[key]=w;
     const bb=new T.Box3().setFromObject(w);HGT[k]=bb.max.y;DIM[key]={s:bb.getSize(new T.Vector3()),c:bb.getCenter(new T.Vector3())};
   }
@@ -1684,7 +1691,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311757';
+const VERSAO='202612311800';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
