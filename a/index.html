@@ -252,7 +252,7 @@ const NAMES={tigela:'tigela',panela:'panela',tomate:'tomate',alface:'alface',ceb
  lapis:'lápis',cacto:'cacto',foguete:'foguete',toalha:'toalha',perfume:'perfume',meia:'meia',chinelo:'chinelo',frigideira:'frigideira',prato:'prato',cenoura:'cenoura',queijo:'queijo',
  escova:'escova de dente',esponja:'esponja',controle:'controle remoto',quadro:'porta-retrato',novelo:'novelo',caderno:'caderno',grampeador:'grampeador',calculadora:'calculadora',regador:'regador',bota:'bota'};
 /* Cada caixa pede UM tipo de objeto (em qualquer cor). Nada de categoria larga: um objeto nunca cabe em duas caixas. */
-const PLURAL={urso:'Ursos',almofada:'Almofadas',livro:'Livros soltos',chapeu:'Chapéus',relogio:'Relógios',abajur:'Abajures',presente:'Presentes',bola:'Bolas',carrinho:'Veículos',
+const PLURAL={notebook:'Notebooks',teclado:'Teclados',monitor:'Monitores',caixasom:'Caixas de som',televisao:'Televisões',luminaria:'Luminárias',lixeira:'Lixeiras',travesseiro:'Travesseiros',cafeteira:'Cafeteiras',torradeira:'Torradeiras',liquidificador:'Liquidificadores',urso:'Ursos',almofada:'Almofadas',livro:'Livros soltos',chapeu:'Chapéus',relogio:'Relógios',abajur:'Abajures',presente:'Presentes',bola:'Bolas',carrinho:'Veículos',
  robo:'Robôs',camera:'Câmeras',vela:'Velas',caneca:'Copos e canecas',maca:'Maçãs',rosquinha:'Rosquinhas',cupcake:'Cupcakes',hamburguer:'Hambúrgueres',bule:'Bules',garrafa:'Garrafas',
  sorvete:'Sorvetes',pote:'Potes',cogumelo:'Cogumelos',planta:'Vasos',pato:'Patos',sabonete:'Sabonetes',papel:'Papéis',flor:'Flores',lapis:'Lápis',cacto:'Cactos',
  foguete:'Foguetes',toalha:'Toalhas',perfume:'Perfumes',tigela:'Tigelas',panela:'Panelas',tomate:'Tomates',alface:'Alfaces',cebola:'Cebolas',batata:'Batatas',carne:'Carnes',pao:'Pães',molho:'Molhos',tabua:'Tábuas',tampa:'Tampas',caixote:'Caixotes',livros:'Pilhas de livros',retrato:'Porta-retratos',banquinho:'Banquinhos',caixa:'Caixas',radio:'Rádios',meia:'Meias',chinelo:'Chinelos',frigideira:'Frigideiras',prato:'Pratos',cenoura:'Cenouras',queijo:'Queijos',
@@ -270,19 +270,21 @@ const KF={
  tampa:['r/lid_A','r/lid_B'],papel:['r/papertowel'],caixote:['r/crate_carrots','r/crate_tomatoes','r/crate_cheese','r/crate_buns','r/crate_lettuce','r/crate_onions'],
  almofada:['f/pillow_A','f/pillow_B'],livros:['f/book_set'],livro:['f/book_single'],cacto:['f/cactus_medium_A','f/cactus_medium_B','f/cactus_small_A','f/cactus_small_B'],
  retrato:['f/pictureframe_standing_A','f/pictureframe_standing_B'],quadro:['f/pictureframe_small_A','f/pictureframe_small_B','f/pictureframe_small_C','f/pictureframe_medium'],abajur:['f/lamp_table'],
- banquinho:['f/chair_stool','f/chair_stool_wood'],urso:['k/bear'],caixa:['k/cardboardBoxClosed','k/cardboardBoxOpen'],planta:['k/plantSmall1','k/plantSmall2','k/plantSmall3','k/pottedPlant'],radio:['k/radio']
+ banquinho:['f/chair_stool','f/chair_stool_wood'],urso:['k/bear'],caixa:['k/cardboardBoxClosed','k/cardboardBoxOpen'],planta:['k/plantSmall1','k/plantSmall2','k/plantSmall3','k/pottedPlant'],radio:['k/radio'],
+ notebook:['k/laptop'],teclado:['k/computerKeyboard'],monitor:['k/computerScreen'],caixasom:['k/speaker','k/speakerSmall'],televisao:['k/televisionVintage','k/televisionModern'],
+ luminaria:['k/lampRoundTable','k/lampSquareTable'],lixeira:['k/trashcan'],travesseiro:['k/pillowLong','k/pillowBlueLong'],cafeteira:['k/kitchenCoffeeMachine'],torradeira:['k/toaster'],liquidificador:['k/kitchenBlender']
 };
 /* Medida real de cada objeto, em metros (a maior dimensão). A cadeira do cenário tem 0,9 m e mede 0,98 no jogo,
    então 1 unidade do jogo vale cerca de 0,92 m. Os móveis usam essa escala direto.
    Os objetos seguem a mesma ordem de tamanho da vida real, mas com a diferença comprimida: em escala exata um tomate
    teria 4 pontos de tela no celular e ninguém conseguiria tocar. Os objetos são o destaque: o maior (almofada, caixote) fica com a altura da cadeira; o menor (tomate, cebola) com metade. */
 const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura:.2,queijo:.18,tomate:.09,alface:.2,cebola:.09,batata:.1,carne:.25,pao:.12,pote:.16,molho:.2,tabua:.4,tampa:.25,papel:.28,caixote:.4,
- almofada:.3,livros:.22,livro:.17,cacto:.2,retrato:.17,quadro:.22,abajur:.24,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2};
+ almofada:.3,livros:.22,livro:.17,cacto:.2,retrato:.17,quadro:.22,abajur:.24,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.3,cafeteira:.24,torradeira:.2,liquidificador:.24};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.max(.6,1.9*Math.pow(REAL[k],.6)));
 const RK=[
- ['prato','tigela','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote'],
- ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio'],
- ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio']];
+ ['prato','tigela','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','cafeteira','torradeira','liquidificador'],
+ ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio','notebook','teclado','monitor','caixasom','televisao','luminaria','lixeira','travesseiro'],
+ ['almofada','livros','livro','cacto','retrato','quadro','abajur','planta','radio','notebook','teclado','monitor','caixasom','televisao','luminaria','lixeira','travesseiro']];
 ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 /* Móveis de cada cômodo: [arquivo, x, z, giro, opções]. Carregados antes de a fase começar. */
 const FURN=[
@@ -1175,8 +1177,8 @@ function zenLevel(){
 }
 const doneCount=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)if(S.levels[room+'-'+j])c++;return c};
 const roomStars=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)c+=S.levels[room+'-'+j]||0;return c};
-const roomOpen=room=>room===0||doneCount(room-1)>=6;
-const levelOpen=(room,j)=>roomOpen(room)&&(j===0||!!S.levels[room+'-'+(j-1)]);
+const roomOpen=room=>true;
+const levelOpen=(room,j)=>true;
 const totalStars=()=>Object.values(S.levels).reduce((a,b)=>a+b,0);
 function nextJourney(){
   for(let room=0;room<ROOMS.length;room++)for(let j=0;j<PER_ROOM;j++)
@@ -1663,7 +1665,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311755';
+const VERSAO='202612311754';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
