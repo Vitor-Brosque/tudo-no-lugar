@@ -240,14 +240,34 @@ const ROOMS=[
 const NAMES={urso:'urso',almofada:'almofada',livro:'livro',chapeu:'chapéu',relogio:'despertador',abajur:'abajur',presente:'presente',bola:'bola',
  carrinho:'carrinho',robo:'robô',camera:'câmera',vela:'vela',caneca:'caneca',maca:'maçã',rosquinha:'rosquinha',cupcake:'cupcake',hamburguer:'hambúrguer',
  bule:'bule',garrafa:'garrafa',sorvete:'sorvete',pote:'pote',cogumelo:'cogumelo',planta:'planta',pato:'pato',sabonete:'sabonete',papel:'papel',flor:'flor',
- lapis:'lápis',cacto:'cacto',foguete:'foguete',toalha:'toalha',perfume:'perfume'};
+ lapis:'lápis',cacto:'cacto',foguete:'foguete',toalha:'toalha',perfume:'perfume',meia:'meia',chinelo:'chinelo',frigideira:'frigideira',prato:'prato',cenoura:'cenoura',queijo:'queijo',
+ escova:'escova de dente',esponja:'esponja',controle:'controle remoto',quadro:'porta-retrato',novelo:'novelo',caderno:'caderno',grampeador:'grampeador',calculadora:'calculadora',regador:'regador',bota:'bota'};
 /* Cada caixa pede UM tipo de objeto (em qualquer cor). Nada de categoria larga: um objeto nunca cabe em duas caixas. */
 const PLURAL={urso:'Pelúcias',almofada:'Almofadas',livro:'Livros',chapeu:'Chapéus',relogio:'Relógios',abajur:'Abajures',presente:'Presentes',bola:'Bolas',carrinho:'Veículos',
  robo:'Robôs',camera:'Câmeras',vela:'Velas',caneca:'Copos e canecas',maca:'Maçãs',rosquinha:'Rosquinhas',cupcake:'Cupcakes',hamburguer:'Hambúrgueres',bule:'Bules',garrafa:'Garrafas',
  sorvete:'Sorvetes',pote:'Potes',cogumelo:'Cogumelos',planta:'Folhagens',pato:'Patos',sabonete:'Sabonetes',papel:'Papéis',flor:'Flores',lapis:'Lápis',cacto:'Cactos',
- foguete:'Foguetes',toalha:'Toalhas',perfume:'Perfumes'};
+ foguete:'Foguetes',toalha:'Toalhas',perfume:'Perfumes',meia:'Meias',chinelo:'Chinelos',frigideira:'Frigideiras',prato:'Pratos',cenoura:'Cenouras',queijo:'Queijos',
+ escova:'Escovas',esponja:'Esponjas',controle:'Controles',quadro:'Retratos',novelo:'Novelos',caderno:'Cadernos',grampeador:'Grampeadores',calculadora:'Calculadoras',regador:'Regadores',bota:'Botas'};
 const CATS={},CATOF={};Object.keys(PLURAL).forEach(k=>{CATS[k]={name:PLURAL[k],kinds:[k]};CATOF[k]=k});
+/* O que existe em cada cômodo: objetos que fazem sentido naquele lugar, com pouca repetição entre cômodos. */
+const RK=[
+ ['urso','almofada','meia','chinelo','livro','relogio','abajur','presente','bola','carrinho','robo'],
+ ['caneca','frigideira','prato','bule','cenoura','queijo','maca','hamburguer','rosquinha','cupcake','pote'],
+ ['pato','sabonete','papel','toalha','perfume','escova','esponja','garrafa','vela'],
+ ['almofada','controle','quadro','novelo','livro','planta','vela','camera','abajur','flor'],
+ ['lapis','caderno','grampeador','calculadora','livro','caneca','camera','relogio','cacto','foguete'],
+ ['regador','bota','flor','cacto','cogumelo','planta','bola','maca','pato','chapeu','sorvete']];
+ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 const ROOMCATS=ROOMS.map(r=>r.kinds);
+/* Perto de que móvel cada objeto costuma ficar (x,z): almofada na cama, panela na bancada, lápis na mesa. */
+const ANCH=[
+ {almofada:[-2.35,-1.4],urso:[-2.35,-1.2],meia:[-1.0,-.7],chinelo:[-.9,-.2],bola:[.9,1],carrinho:[.9,1.2],robo:[.6,.8],livro:[-.6,-2.2],relogio:[-.7,-2.3],abajur:[-.5,-2.0],presente:[1.5,-1.6]},
+ {frigideira:[-1.35,-3.0],bule:[-1.6,-3.0],pote:[-.9,-3.0],caneca:[-1.7,1.2],prato:[-1.7,1.2],cupcake:[-1.6,1.3],rosquinha:[-1.8,1.1],hamburguer:[-1.7,1.0],cenoura:[2.2,-1.5],queijo:[2.0,-1.3],maca:[1.6,-1.6]},
+ {pato:[-2.7,-1.85],esponja:[-2.7,-1.4],sabonete:[-2.7,-2.4],escova:[.9,-2.4],perfume:[1.1,-2.4],garrafa:[.6,-2.3],vela:[1.3,-2.3],toalha:[2.3,-1.9],papel:[2.2,.7]},
+ {almofada:[-2.6,-.6],novelo:[-2.6,-.2],controle:[-2.5,-1.0],vela:[-.5,.4],livro:[-.5,.5],flor:[-.4,.3],quadro:[-.6,.4],camera:[-.3,.9],planta:[2.2,2.2],abajur:[2.2,-2.2]},
+ {lapis:[-1.6,-2.7],caderno:[-1.4,-2.7],grampeador:[-1.9,-2.7],calculadora:[-1.1,-2.7],caneca:[-2.1,-2.7],foguete:[.6,.9],camera:[.8,1.1],livro:[-2.4,1.3],relogio:[-2.4,1.0],cacto:[2.2,2.2]},
+ {flor:[-2.9,1.2],cogumelo:[-2.6,.6],regador:[-2.4,1.6],pato:[.6,1.2],bola:[.8,1.4],maca:[-1.8,-1.8],bota:[1.7,-1.6],chapeu:[1.4,-1.5],planta:[2.1,-1.5],cacto:[2.4,-.6],sorvete:[2.2,1.6]}];
+
 const PER_ROOM=8,BOOST_PRICE=30,REVIVE_PRICE=40,HALF=3.5;
 
 /* ================= Progresso salvo ================= */
@@ -451,6 +471,25 @@ function face(x,y,z,s,r){
 const FACES={caneca:[0,.29,.27,1.15,.265],maca:[0,.37,.4,1.45,.4],cupcake:[0,.18,.285,1.1,.28],cogumelo:[0,.5,.39,1.2,.42],cacto:[0,.64,.2,.95,.2],bule:[0,.29,.36,1.35,.36],sorvete:[0,.55,.222,1.0,.222],
   hamburguer:[0,.46,.39,1.3,.4],garrafa:[0,.31,.225,.95,.225],sabonete:[0,.18,.2,.9,0],vela:[0,.36,.18,.85,.18],presente:[0,.3,.355,1.45,0],almofada:[0,.17,.425,1.3,0],planta:[0,.21,.275,1.1,.27],
   flor:[0,.18,.2,.85,.2],perfume:[0,.3,.15,.9,0],abajur:[0,.67,.3,1.15,.3],rosquinha:[0,.16,.43,1.0,.43],pote:[0,.3,.3,1.0,.3],papel:[.0,.34,.235,1.0,0]};
+/* Objetos próprios de cada cômodo (quarto, cozinha, banheiro, sala, escritório, jardim). */
+Object.assign(MODELS,{
+ meia:()=>grp(cy(.16,.16,.46,'#ff6f7d',0,.2,0),bx(.5,.24,.3,'#ff6f7d',.12,0,0,.11),cy(.175,.175,.12,'#fff',0,.6,0),cy(.165,.165,.06,'#fff',0,.42,0),cy(.165,.165,.06,'#fff',0,.3,0),sp(.13,'#fff',.34,.12,0,1,.85,1.1)),
+ chinelo:()=>{const one=x=>grp(bx(.34,.08,.76,'#ffb3c4',x,0,0,.04),sp(.19,'#ff8fae',x,.1,.18,1,.7,1.15),sp(.022,'#3a2a22',x-.07,.19,.36),sp(.022,'#3a2a22',x+.07,.19,.36),sp(.05,'#fff',x-.1,.24,.14,1,1.6,.6),sp(.05,'#fff',x+.1,.24,.14,1,1.6,.6));return grp(one(-.2),one(.2))},
+ frigideira:()=>grp(cy(.4,.34,.1,'#3d3a44',0,0,0),cy(.35,.35,.02,'#5a5563',0,.09,0),bx(.5,.05,.1,'#8d6e53',.62,.04,0,.02),sp(.22,'#fffdf8',-.02,.1,0,1,.14,.9),sp(.08,'#ffc93c',.02,.125,.02,1,.6,1)),
+ prato:()=>grp(la([[0,0],[.25,0],[.46,.06],[.48,.09],[.25,.04],[0,.04]],'#fffdf5'),to(.44,.016,'#4aa3df',0,.075,0),sp(.1,'#e2574c',-.1,.1,.02,1,.6,1),sp(.055,'#58c26a',.1,.085,.1),sp(.055,'#58c26a',.16,.085,-.02),sp(.055,'#58c26a',.06,.085,-.02),bx(.22,.05,.14,'#e3a765',0,.05,-.16,.02)),
+ cenoura:()=>grp(cy(.14,.03,.55,'#ff8a3c',0,0,0,10),lf('#58c26a',0,.54,0,.26,0,1.3),lf('#6fd07f',0,.54,0,.22,2.1,1.0),lf('#4fb060',0,.54,0,.22,4.2,1.0),face(0,.4,.115,.75,.115)),
+ queijo:()=>{const w=mk(new T.CylinderGeometry(.42,.42,.3,3),'#ffc93c',0,.15,0);w.rotation.y=Math.PI;return grp(w,sp(.05,'#e0a400',-.1,.3,-.05,1,.3,1),sp(.04,'#e0a400',.08,.3,.05,1,.3,1),sp(.035,'#e0a400',0,.3,-.2,1,.3,1),face(0,.16,.21,.8,0))},
+ escova:()=>grp(cy(.2,.16,.36,'#a9d8f5',0,0,0),rot(cy(.025,.025,.6,'#ff6f7d',.05,.2,0,6),0,0,-.25),bx(.07,.14,.06,'#fff',.2,.74,0,.02),rot(cy(.025,.025,.55,'#58c2a4',-.05,.2,.04,6),0,0,.2),bx(.07,.14,.06,'#fff',-.17,.7,.04,.02),face(0,.18,.185,.75,.185)),
+ esponja:()=>grp(bx(.6,.26,.4,'#ffd66b',0,0,0,.08),bx(.6,.1,.4,'#58c26a',0,.24,0,.04),sp(.03,'#e0a400',-.2,.2,.2),sp(.025,'#e0a400',.22,.08,.2),sp(.08,'#fff',.2,.4,.05,1,1,1,BUB),sp(.05,'#fff',.05,.38,-.08,1,1,1,BUB),face(0,.14,.2,.8,0)),
+ controle:()=>grp(bx(.3,.1,.8,'#3d3a44',0,0,0,.05),sp(.05,'#e2574c',0,.1,-.28,1,.4,1),cy(.08,.08,.02,'#8a93a8',0,.1,-.08,12),...[0,1,2,3,4,5].map(i=>sp(.03,i%3?'#c9ced9':'#58c2a4',-.07+(i%2)*.14,.1,.1+Math.floor(i/2)*.1,1,.4,1))),
+ quadro:()=>grp(rot(bx(.6,.7,.08,'#ffc93c',0,.02,0,.03),-.14),rot(bx(.44,.54,.02,'#bfe9fb',0,.1,.05,.01),-.14),sp(.07,'#ffb02e',.1,.48,-.01,1,1,.3),sp(.2,'#6fd07f',-.04,.2,.03,1,.6,.15),rot(bx(.1,.42,.26,'#e0a400',0,0,-.2,.02),.3)),
+ novelo:()=>grp(sp(.36,'#ff8fae',0,.36,0),to(.355,.03,'#ff6f95',0,.36,0),rot(to(.355,.03,'#ff6f95',0,.36,0,false),0,.6),rot(to(.355,.03,'#ff6f95',0,.36,0,false),0,-.7),to(.12,.025,'#ff8fae',.38,.03,.1),face(0,.36,.36,1.1,.36)),
+ caderno:()=>grp(bx(.6,.08,.8,'#4aa3df',0,0,0,.03),bx(.56,.05,.76,'#fffaf0',.02,.02,0,.01),bx(.6,.02,.8,'#4aa3df',0,.07,0,.008),bx(.3,.012,.18,'#fff',.02,.09,-.14,.004),...[0,1,2,3,4,5].map(i=>sp(.03,'#c9ced9',-.3,.09,-.3+i*.12)),rot(cy(.03,.03,.5,'#ffc93c',.14,.12,-.2,6),R2)),
+ grampeador:()=>grp(bx(.26,.08,.8,'#3d3a44',0,0,0,.03),rot(bx(.24,.14,.74,'#e2574c',0,.13,-.02,.06),-.1),sp(.07,'#8a93a8',0,.12,-.36),bx(.2,.02,.3,'#c9ced9',0,.085,.2,.008)),
+ calculadora:()=>{const g=grp(bx(.5,.1,.7,'#5a5563',0,0,0,.04),bx(.4,.02,.16,'#b6e6c0',0,.1,-.22,.008));for(let i=0;i<3;i++)for(let j=0;j<4;j++)g.add(bx(.09,.03,.09,i===2&&j===3?'#ff6f7d':'#fff',-.13+i*.13,.1,-.06+j*.11,.01));return g},
+ regador:()=>grp(cy(.26,.3,.42,'#58c2a4',0,0,0),rot(cy(.04,.06,.5,'#58c2a4',.22,.18,0,8),0,0,-.9),sp(.09,'#3f9a83',.62,.5,0,.5,1,1),to(.2,.035,'#3f9a83',-.3,.3,0,false),cy(.27,.27,.03,'#3f9a83',0,.42,0),face(0,.22,.285,.9,.28)),
+ bota:()=>grp(cy(.18,.17,.5,'#ffc93c',0,.14,0),bx(.34,.2,.56,'#ffc93c',0,0,.1,.09),bx(.36,.05,.6,'#e0a400',0,0,.1,.02),to(.18,.03,'#e0a400',0,.64,0),sp(.04,'#fff',.1,.4,.16,1,1.5,.4))
+});
 /* Outros moldes do mesmo objeto (não só outra cor): cada item sorteia um. */
 const WH=(x,z)=>grp(rot(cy(.14,.14,.12,'#2b2b33',x,.14,z-.06,20),R2),rot(cy(.07,.07,.14,'#e8e8ee',x,.14,z-.07,14),R2));
 const ALT={
@@ -492,7 +531,7 @@ const ALT={
  toalha:[()=>grp(bx(.8,.14,.6,'#7fd0c0',0,0,0,.06),bx(.78,.14,.58,'#fffdf5',0,.14,0,.06),bx(.76,.14,.56,'#ffb3c4',0,.28,0,.06))]
 };
 /* Tamanho de cada tipo em relação ao cenário (1 = médio). Antes tudo saía quase do mesmo tamanho e grande demais. */
-const KS={lapis:.68,sabonete:.68,perfume:.7,rosquinha:.7,cupcake:.72,maca:.68,cogumelo:.76,vela:.76,caneca:.7,papel:.74,relogio:.8,camera:.8,pote:.82,garrafa:.84,bule:.86,hamburguer:.8,
+const KS={meia:.8,chinelo:.8,frigideira:.95,prato:.85,cenoura:.78,queijo:.72,escova:.75,esponja:.7,controle:.7,quadro:.85,novelo:.8,caderno:.85,grampeador:.72,calculadora:.72,regador:1,bota:.95,lapis:.68,sabonete:.68,perfume:.7,rosquinha:.7,cupcake:.72,maca:.68,cogumelo:.76,vela:.76,caneca:.7,papel:.74,relogio:.8,camera:.8,pote:.82,garrafa:.84,bule:.86,hamburguer:.8,
   sorvete:.84,pato:.84,livro:.9,flor:.94,cacto:.94,chapeu:.95,toalha:.95,bola:1,robo:1,carrinho:1,foguete:1.04,presente:1.05,urso:1.12,planta:1.12,almofada:1.14,abajur:1.18};
 const moldCount=k=>3+(ALT[k]||[]).length;
 function buildModel(k,m){
@@ -504,7 +543,7 @@ function buildModel(k,m){
 }
 const PROTO={};
 const HGT={},DIM={};
-const VARS={caneca:[0,.28,.55,.8],almofada:[0,.3,.5,.85],livro:[0,.18,.45],presente:[0,.3,.62],carrinho:[0,.33,.6],abajur:[0,.25,.6],relogio:[0,.3,.55],garrafa:[0,.3,.62],
+const VARS={meia:[0,.3,.55,.75],chinelo:[0,.25,.6],prato:[0,.3],escova:[0,.3],quadro:[0,.2,.55],novelo:[0,.2,.5,.7],caderno:[0,.25,.5,.8],grampeador:[0,.35,.6],regador:[0,.3,.7],bota:[0,.3,.55],caneca:[0,.28,.55,.8],almofada:[0,.3,.5,.85],livro:[0,.18,.45],presente:[0,.3,.62],carrinho:[0,.33,.6],abajur:[0,.25,.6],relogio:[0,.3,.55],garrafa:[0,.3,.62],
   bule:[0,.4],cupcake:[0,.3,.55],sabonete:[0,.25,.6],foguete:[0,.45],robo:[0,.35],toalha:[0,.3,.6],perfume:[0,.2,.55],vela:[0],chapeu:[0,.55],bola:[0,.3],
   sorvete:[0,.3],rosquinha:[0,.25,.5],cogumelo:[0,.6],pote:[0,.3],flor:[0,.45],camera:[0]};
 const proto=(k,v,m)=>{m=m||0;const key=k+'|'+(v||0)+'|'+m,dk=k+'|'+m;if(!PROTO[key]){PROTO[key]=bake(buildModel(k,m),v||0);if(!DIM[dk]){const b=new T.Box3().setFromObject(PROTO[key]);HGT[k]=b.max.y;DIM[dk]={s:b.getSize(new T.Vector3()),c:b.getCenter(new T.Vector3())}}}return PROTO[key]};
@@ -911,13 +950,13 @@ function spawn(kind,spot,r){
 const ROUND={bola:1,maca:1},HF={};
 function colliders(R){
   if(HF[R.ri])return HF[R.ri];
-  const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0),o=new T.Vector3(),s=.4,N=18,out=[],H=[];
+  const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0),o=new T.Vector3(),s=.4,N=18,out=[],H=[],FREE={};
   R.g.updateMatrixWorld(true);
   for(let i=0;i<N;i++){H.push([]);for(let j=0;j<N;j++){o.set(-3.4+i*s,9,-3.4+j*s);ray.set(o,down);const h=ray.intersectObjects(R.solid,false)[0];H[i].push(h?Math.round(Math.max(0,h.point.y)*10)/10:0)}}
   for(let j=0;j<N;j++){let i=0;while(i<N){const h=H[i][j];let k=i;while(k+1<N&&H[k+1][j]===h)k++;if(h>.05)out.push({x:-3.4+(i+k)/2*s,z:-3.4+j*s,w:(k-i+1)*s,h,d:s});i=k+1}}
   /* Onde os objetos podem cair: só em lugar baixo e longe de móvel alto, para nada parar em cima do guarda-roupa ou da cabeceira. */
-  const open=[];for(let i=1;i<N-1;i++)for(let j=1;j<N-1;j++){let ok=H[i][j]<.9;for(let a=-1;a<=1&&ok;a++)for(let b=-1;b<=1;b++)if(H[i+a][j+b]>=1.2)ok=false;if(ok)open.push({x:-3.4+i*s,z:-3.4+j*s})}
-  return HF[R.ri]={boxes:out,open};
+  const open=[];for(let i=1;i<N-1;i++)for(let j=1;j<N-1;j++){let ok=H[i][j]<1.05;for(let a=-1;a<=1&&ok;a++)for(let b=-1;b<=1;b++)if(H[i+a][j+b]>=1.2)ok=false;if(ok){open.push({x:-3.4+i*s,z:-3.4+j*s});FREE[i+','+j]=1}}
+  return HF[R.ri]={boxes:out,open,free:(x,z)=>!!FREE[Math.round((x+3.4)/s)+','+Math.round((z+3.4)/s)]};
 }
 function stBox(w,x,y,z,hx,hy,hz){const b=new C.Body({mass:0});b.addShape(new C.Box(new C.Vec3(hx,hy,hz)));b.position.set(x,y,z);w.addBody(b);return b}
 function makeWorld(R){
@@ -1004,21 +1043,21 @@ function roomShot(ri){
 /* ================= Fases ================= */
 function journeyLevel(room,j){
   const first=room===0&&j===0;
-  let n=3*Math.round((14+room*5+j*3.5)/3)+(j===7?8:0);if(first)n=9;
+  let n=3*Math.round((18+room*6+j*4)/3)+(j===7?10:0);if(first)n=9;
   return {id:room+'-'+j,mode:'journey',room,j,n,spread:1-Math.min(.55,room*.08+j*.02+(j===7?.1:0)),cats:first?3:Math.min(9,4+(room>>1)+(j>>1)),sizes:room===0&&j<3?[3]:room>=3?[4,5,6]:[3,4,5],kinds:first?3:Math.min(11,4+(room>>1)+(j>>1)+(room>2?1:0)),active:(room>=2||j===7)?2:3,slots:5,stack:room===0?(j<2?0:.14):Math.min(.34,.14+room*.04+(j===7?.06:0)),
     cont:room>0||j>=3,seed:1000+room*100+j,name:ROOMS[room].name+' '+(j+1)+(j===7?' · difícil':'')};
 }
 function secretLevel(room){
-  const n=36+room*3;
+  const n=45+room*4;
   return {id:room+'-s',mode:'secret',room,n,kinds:8+(room>>1),active:2,slots:5,stack:.3,cont:true,seed:5000+room,limit:Math.round(n*3.2+25),name:ROOMS[room].secret};
 }
 function dailyLevel(){
   const d=today(),seed=Number(d.replace(/-/g,'')),r=rng(seed);
-  return {id:'d-'+d,mode:'daily',room:Math.floor(r()*6),n:42,kinds:9,active:2,slots:5,stack:.28,cont:true,seed,name:'Desafio do dia'};
+  return {id:'d-'+d,mode:'daily',room:Math.floor(r()*6),n:54,kinds:9,active:2,slots:5,stack:.28,cont:true,seed,name:'Desafio do dia'};
 }
 function zenLevel(){
   const seed=Math.floor(Math.random()*1e9),r=rng(seed);
-  return {id:'zen',mode:'zen',room:Math.floor(r()*6),n:30+3*Math.floor(r()*7),kinds:8,active:3,slots:6,stack:.2,cont:true,seed,name:'Sem pressa'};
+  return {id:'zen',mode:'zen',room:Math.floor(r()*6),n:39+3*Math.floor(r()*8),kinds:8,active:3,slots:6,stack:.2,cont:true,seed,name:'Sem pressa'};
 }
 const doneCount=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)if(S.levels[room+'-'+j])c++;return c};
 const roomStars=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)c+=S.levels[room+'-'+j]||0;return c};
@@ -1083,10 +1122,13 @@ function startLevel(L){
   let items,world=null;
   if(C){
     world=makeWorld(R);
-    const rc=R.cont.rect,inCab=L.cont?shuffled(R.cont.spots,r).slice(0,Math.floor(list.length*.14)):[],all=shuffled(colliders(R).open.filter(c=>!(Math.abs(c.x-rc.x)<rc.w/2+.6&&Math.abs(c.z-rc.z)<rc.d/2+.6)),r),open=all.slice(0,Math.max(8,Math.ceil(all.length*(L.spread||.7))));
+    const rc=R.cont.rect,hf=colliders(R),inCab=L.cont?shuffled(R.cont.spots,r).slice(0,Math.floor(list.length*.14)):[],all=shuffled(colliders(R).open.filter(c=>!(Math.abs(c.x-rc.x)<rc.w/2+.6&&Math.abs(c.z-rc.z)<rc.d/2+.6)),r),open=all.slice(0,Math.max(8,Math.ceil(all.length*(L.spread||.7))));
     items=list.map((k,i)=>{
       if(i<inCab.length){const s=inCab[i];return spawn(k,{x:s.x,y:s.y,z:s.z,small:true,cont:true},r)}
-      const c=open[i%open.length];return spawnPhys(k,clamp(c.x+(r()-.5)*.3,-3,3),2.2+(i-inCab.length)*.17,clamp(c.z+(r()-.5)*.3,-3,3),r,world);
+      const a=ANCH[L.room][k],inRc=(x,z)=>Math.abs(x-rc.x)<rc.w/2+.6&&Math.abs(z-rc.z)<rc.d/2+.6;let x,z,ok=false;
+      if(a&&r()<.72)for(let t=0;t<6&&!ok;t++){x=a[0]+(r()-.5)*1.7;z=a[1]+(r()-.5)*1.7;ok=hf.free(x,z)&&!inRc(x,z)}
+      if(!ok){const c=open[i%open.length];x=c.x+(r()-.5)*.3;z=c.z+(r()-.5)*.3}
+      return spawnPhys(k,clamp(x,-3,3),2.2+(i-inCab.length)*.15,clamp(z,-3,3),r,world);
     });
   }else{const spots=makeSpots(R,list.length,L.cont,r,0);items=list.map((k,i)=>spawn(k,spots[i],r))}
   items.forEach(it=>E.scene.add(it.g));E.sd=true;
@@ -1098,7 +1140,7 @@ function startLevel(L){
   const tip=$('tip');
   tip.textContent=L.id==='0-0'?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles. Arraste para girar.':L.id==='0-2'?'Objeto embaixo de outro fica preso. Tire o de cima primeiro.':L.cont&&L.id==='0-3'?'Tem coisa guardada no armário. Toque na porta. Se tiver algo na frente, tire antes.':'';
   tip.classList.toggle('off',!tip.textContent);
-  E.zoom=1;E.tx=E.tz=0;E.pitch=.5;E.tweens=[];E.lt=0;
+  E.zoom=1.12;E.tx=E.tz=0;E.pitch=.5;E.tweens=[];E.lt=0;
   resizeGL();
   tween(1400,p=>{E.yaw=.78+1.5*(1-p);camUpdate()});
   clearInterval(timer);timer=setInterval(tick,250);
@@ -1312,10 +1354,10 @@ function useBoost(k){
     }else if(ptrs.size===2){
       const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
       if(pd){
-        E.zoom=clamp(E.zoom*d/pd,1,2.6);
+        E.zoom=clamp(E.zoom*d/pd,.85,2.6);
         const k=2*E.S/E.zoom/cv.clientHeight,mx=(mid.x-pm.x)*k,my=(mid.y-pm.y)*k/Math.sin(E.pitch);
         E.tx=clamp(E.tx-Math.cos(E.yaw)*mx-Math.sin(E.yaw)*my,-3,3);E.tz=clamp(E.tz+Math.sin(E.yaw)*mx-Math.cos(E.yaw)*my,-3,3);
-        if(E.zoom<=1.02){E.tx*=.8;E.tz*=.8}
+        if(E.zoom<=.9){E.tx*=.8;E.tz*=.8}
         camUpdate();
       }
       pd=d;pm=mid;
@@ -1326,7 +1368,7 @@ function useBoost(k){
     if(had&&e.type==='pointerup'&&ptrs.size===0&&moved<=8&&Date.now()-downT<600)tapAt(e.clientX,e.clientY);
   };
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  cv.addEventListener('wheel',e=>{if(!G)return;e.preventDefault();E.zoom=clamp(E.zoom*(e.deltaY<0?1.1:.9),1,2.6);if(E.zoom<=1.02)E.tx=E.tz=0;camUpdate()},{passive:false});
+  cv.addEventListener('wheel',e=>{if(!G)return;e.preventDefault();E.zoom=clamp(E.zoom*(e.deltaY<0?1.1:.9),.85,2.6);if(E.zoom<=.9)E.tx=E.tz=0;camUpdate()},{passive:false});
 })();
 function tapAt(cx,cy){
   if(!G||G.over)return;
