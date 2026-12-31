@@ -203,7 +203,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
     <h2>A casa</h2>
     <div id="rooms"></div>
     <div id="cloud" class="cloudline"></div>
-    <div class="foot"><button id="linkBtn">Meu link</button><button id="sndBtn">Som: ligado</button><button id="bakBtn">Guardar progresso</button><button id="recBtn">Recuperar progresso</button><button id="resetBtn">Apagar progresso</button></div>
+    <div class="foot"><button id="linkBtn">Meu link</button><button id="ricoBtn">Moedas infinitas: desligadas</button><button id="sndBtn">Som: ligado</button><button id="bakBtn">Guardar progresso</button><button id="recBtn">Recuperar progresso</button><button id="resetBtn">Apagar progresso</button></div>
   </section>
 
   <section id="play" class="screen">
@@ -263,7 +263,7 @@ const PLURAL={violao:'Violões',camera:'Câmeras',guardachuva:'Guarda-chuvas',ga
  sorvete:'Sorvetes',pote:'Potes',cogumelo:'Cogumelos',planta:'Vasos',pato:'Patos',sabonete:'Sabonetes',papel:'Papéis',flor:'Flores',lapis:'Lápis',cacto:'Cactos',
  foguete:'Foguetes',toalha:'Toalhas',perfume:'Perfumes',tigela:'Tigelas',panela:'Panelas',tomate:'Tomates',alface:'Alfaces',cebola:'Cebolas',batata:'Batatas',carne:'Carnes',pao:'Pães',molho:'Molhos',tabua:'Tábuas',tampa:'Tampas',caixote:'Caixotes',livros:'Pilhas de livros',retrato:'Porta-retratos',banquinho:'Banquinhos',caixa:'Caixas',radio:'Rádios',meia:'Meias',chinelo:'Chinelos',frigideira:'Frigideiras',prato:'Pratos',cenoura:'Cenouras',queijo:'Queijos',
  escova:'Escovas',esponja:'Esponjas',controle:'Controles',quadro:'Quadros',novelo:'Novelos',caderno:'Cadernos',grampeador:'Grampeadores',calculadora:'Calculadoras',regador:'Regadores',bota:'Botas'};
-Object.assign(NAMES,{violao:'violão',camera:'câmera',guardachuva:'guarda-chuva',garrafa:'garrafa',pelucia:'pelúcia',cubo:'cubo mágico',patins:'patins',flor:'flor',gibi:'gibi',taco:'taco',bau:'caixote roxo',notebook:'notebook',monitor:'monitor',caixasom:'caixa de som',televisao:'televisão',luminaria:'luminária',lixeira:'lixeira',travesseiro:'travesseiro',cafeteira:'cafeteira',torradeira:'torradeira',liquidificador:'liquidificador',faca:'faca',escorredor:'escorredor',refeicao:'refeição',microondas:'micro-ondas',teclado:'teclado',mouse:'mouse'});
+Object.assign(NAMES,{violao:'violão',camera:'câmera',guardachuva:'guarda-chuva',garrafa:'garrafa',pelucia:'pelúcia',cubo:'cubo mágico',patins:'patins',flor:'flor',gibi:'gibi',taco:'taco',bau:'caixa fechada',notebook:'notebook',monitor:'monitor',caixasom:'caixa de som',televisao:'televisão',luminaria:'luminária',lixeira:'lixeira',travesseiro:'travesseiro',cafeteira:'cafeteira',torradeira:'torradeira',liquidificador:'liquidificador',faca:'faca',escorredor:'escorredor',refeicao:'refeição',microondas:'micro-ondas',teclado:'teclado',mouse:'mouse'});
 Object.keys(PLURAL).forEach(k=>{if(!NAMES[k])NAMES[k]=PLURAL[k].toLowerCase()});
 Object.assign(PLURAL,{prato:'Pratos e tigelas',livros:'Livros',retrato:'Porta-retratos'});Object.assign(NAMES,{prato:'prato',livros:'livro',retrato:'porta-retrato'});
 const CATS={},CATOF={};Object.keys(PLURAL).forEach(k=>{CATS[k]={name:PLURAL[k],kinds:[k]};CATOF[k]=k});
@@ -279,7 +279,7 @@ const KF={
  tampa:['r/lid_A','r/lid_B','r/lid_large'],papel:['r/papertowel'],caixote:['r/crate_carrots','r/crate_tomatoes','r/crate_cheese','r/crate_buns','r/crate_lettuce','r/crate_onions','r/crate_ham','r/crate_potatoes','r/crate_steak','r/crate'],
  almofada:['f/pillow_A','f/pillow_B'],livros:['f/book_set','f/book_single'],livro:['f/book_single'],cacto:['f/cactus_medium_A','f/cactus_medium_B','f/cactus_small_A','f/cactus_small_B'],
  retrato:['f/pictureframe_standing_A','f/pictureframe_standing_B','f/pictureframe_small_A','f/pictureframe_small_B','f/pictureframe_small_C','f/pictureframe_medium'],quadro:['f/pictureframe_small_A','f/pictureframe_small_B','f/pictureframe_small_C','f/pictureframe_medium'],abajur:['f/lamp_table'],
- banquinho:['f/chair_stool','f/chair_stool_wood'],urso:['k/bear'],caixa:['k/cardboardBoxClosed','k/cardboardBoxOpen'],planta:['k/plantSmall1','k/plantSmall2','k/plantSmall3','k/pottedPlant'],radio:['k/radio'],bau:['r/crate'],
+ banquinho:['f/chair_stool','f/chair_stool_wood'],urso:['k/bear'],caixa:['k/cardboardBoxClosed','k/cardboardBoxOpen'],planta:['k/plantSmall1','k/plantSmall2','k/plantSmall3','k/pottedPlant'],radio:['k/radio'],bau:['m/comicbox_closed'],
  violao:['m/guitar_A','m/guitar_B'],camera:['m/instantcamera','m/instantcamera_green'],guardachuva:['m/umbrella_blue','m/umbrella_green','m/umbrella_pink','m/umbrella_yellow'],garrafa:['m/waterbottle_A','m/waterbottle_B'],
  pelucia:['m/chicken_plushie_A','m/chicken_plushie_B'],cubo:['m/puzzlecube_complete'],patins:['m/rollerskate_A','m/rollerskate_B'],flor:['m/flax_flower_A','m/flax_flower_B'],gibi:['m/comicbook_A','m/comicbooks_stacked'],taco:['m/taco'],
  notebook:['k/laptop'],teclado:['k/computerKeyboard'],monitor:['k/computerScreen'],caixasom:['k/speaker','k/speakerSmall'],televisao:['k/televisionVintage','k/televisionModern'],
@@ -655,7 +655,7 @@ function loadModel(key){
 }
 const ROOMLOAD={};
 function loadRoom(ri){
-  if(!ROOMLOAD[ri]){const keys=new Set(FURN[ri].map(f=>f[0]));RK[ri].forEach(k=>KF[k].forEach(f=>keys.add(f)));keys.add('r/crate');ROOMLOAD[ri]=Promise.all([...keys].map(loadModel))}
+  if(!ROOMLOAD[ri]){const keys=new Set(FURN[ri].map(f=>f[0]));RK[ri].forEach(k=>KF[k].forEach(f=>keys.add(f)));keys.add('m/comicbox_closed');ROOMLOAD[ri]=Promise.all([...keys].map(loadModel))}
   return ROOMLOAD[ri];
 }
 const PROTO={};
@@ -1196,13 +1196,13 @@ function roomShot(ri){
 /* ================= Fases ================= */
 /* Dificuldade contínua, como nos jogos de fases: não volta ao zero em cômodo novo. Sobe aos poucos e alterna
    (leve, média, puxada, alívio, difícil, respiro). Cada mecânica entra sozinha, numa fase que a apresenta:
-   fase 2 prateleira, fase 3 pilha (objeto preso), fase 5 ajudas, fase 8 objeto escondido atrás de móvel, fase 14 caixote roxo. */
+   fase 2 prateleira, fase 3 pilha (objeto preso), fase 5 ajudas, fase 8 objeto escondido atrás de móvel, fase 14 caixa fechada com sinal amarelo. */
 const SAW=[0,.7,1.4,.5,1.9,.3];
 function journeyLevel(room,j){
   const g=room*PER_ROOM+j,d=g*.2+SAW[g%6],hard=g%6===4,first=g===0;
   const pile=g<2?1:d<4?2:3,hide=g<7?0:Math.min(.3,.08+(d-2)*.03),baus=g<13?0:d<7?1:2;
   const n=first?24:3*Math.round((34+d*7)/3);
-  const tip=g===0?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles.':g===1?'Se nenhuma caixa pede o objeto, ele vai para a prateleira. Se ela lotar, a fase acaba.':g===2?'Objeto embaixo de outro fica preso. Tire o de cima primeiro.':g===4?'Travou? Use as ajudas aqui embaixo: desfazer, ímã, achar e espaço.':g===13?'O caixote roxo guarda objetos. Toque nele para abrir.':'';
+  const tip=g===0?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles.':g===1?'Se nenhuma caixa pede o objeto, ele vai para a prateleira. Se ela lotar, a fase acaba.':g===2?'Objeto embaixo de outro fica preso. Tire o de cima primeiro.':g===4?'Travou? Use as ajudas aqui embaixo: desfazer, ímã, achar e espaço.':g===13?'A caixa com o sinal amarelo guarda objetos. Toque nela para abrir.':'';
   return {id:room+'-'+j,mode:'journey',room,j,n,cats:first?5:Math.min(12,5+Math.floor(d)),sizes:d<1.5?[3]:d<5?[3,3,4]:[3,4,4],active:hard&&g>5?2:3,slots:5,pile,hide,baus,tip,
     cont:false,seed:1000+room*100+j,name:ROOMS[room].name+' '+(j+1)+(hard?' · difícil':'')};
 }
@@ -1305,7 +1305,7 @@ function startLevelNow(L){
     });
     for(let b=0;b<nb;b++){
       const c=open[(b*13+5)%open.length],ch=spawnPhys('bau',clamp(c.x,-2.6,2.6),2.4+b*.3,clamp(c.z,-2.6,2.6),r,world);ch.state='bau';
-      ch.m.traverse(o=>{if(o.isMesh&&o.userData.gl)o.material=hueMat(o.material,.72)});
+      ch.g.add(bauMark(ch));
       ch.inner=inner.slice(b*3,b*3+3).map(k=>{const g0=new T.Group();return {kind:k,state:'hidden',g:g0,m:g0,hit:{userData:{}},meshes:[],sc:1,body:null}});
       items.push(ch);ch.inner.forEach(h=>items.push(h));
     }
@@ -1506,7 +1506,7 @@ const BOOSTS={
     if(!src.length){toast('O ímã não achou esse tipo de objeto');return false}
     src.forEach((it,k)=>setTimeout(()=>G&&takeItem(it,true),k*110));setTimeout(()=>G&&!G.over&&checkEnd(),src.length*110+60);return true;
   },
-  hint(){if(!pointAt(true)){toast(G.items.some(it=>it.state==='hidden')?'Está dentro de um caixote roxo. Toque nele.':'Nada para achar agora');return false}return true},
+  hint(){if(!pointAt(true)){toast(G.items.some(it=>it.state==='hidden')?'Está dentro da caixa com o sinal amarelo. Toque nela.':'Nada para achar agora');return false}return true},
   slot(){if(G.slots>=7){toast('A prateleira já está no máximo');return false}G.slots++;renderShelf();return true}
 };
 function useBoost(k){
@@ -1551,6 +1551,18 @@ function useBoost(k){
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('wheel',e=>{e.preventDefault();if(!G||!camFree())return;E.zoom=clamp(E.zoom*(e.deltaY<0?1.1:.9),.85,2.6);if(E.zoom<=.9)E.tx=E.tz=0;camUpdate()},{passive:false});
 })();
+/* Sinal de "toque aqui": um balão amarelo com interrogação, sempre visível, pulando em cima da caixa fechada. */
+let BAUTEX=null;
+function bauMark(ch){
+  if(!BAUTEX){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+    x.fillStyle='#3f2618';x.beginPath();x.arc(64,58,56,0,7);x.fill();x.beginPath();x.moveTo(44,104);x.lineTo(64,128);x.lineTo(84,104);x.fill();
+    x.fillStyle='#ffc93c';x.beginPath();x.arc(64,58,47,0,7);x.fill();x.fillStyle='#3f2618';x.font='900 74px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('?',64,62);
+    BAUTEX=new T.CanvasTexture(c)}
+  const s=new T.Sprite(new T.SpriteMaterial({map:BAUTEX,depthTest:false,transparent:true}));s.renderOrder=9;s.scale.setScalar(.62);s.raycast=()=>{};
+  const y0=.95;s.position.set(0,y0,0);
+  const t=setInterval(()=>{if(!G||ch.state!=='bau'){clearInterval(t);return}s.position.y=y0+Math.abs(Math.sin(performance.now()/330))*.16;E.dirty=true},50);
+  return s;
+}
 function openBau(ch){
   if(ch.state!=='bau')return;ch.state='gone';snd(392,.12,'triangle');
   const p=ch.g.position.clone(),r=Math.random,g=G;if(ch.body)G.world.removeBody(ch.body);ch.body=null;
@@ -1724,7 +1736,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311847';
+const VERSAO='202612311850';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
@@ -1748,9 +1760,14 @@ function camPreset(){const v=view2d();E.yaw=v.yaw;E.pitch=v.pitch;E.zoom=v.zoom;
   b.onclick=()=>{location.href=is2d?'../a/':'../b/'};br.after(b);
 })();
 
-/* Moedas infinitas: 5 toques seguidos no saldo da tela inicial ligam e desligam, só neste aparelho. */
-(function(){const p=$('hCoins').parentNode;let n=0,t=0;p.onclick=()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;if(n<5)return;n=0;
-  const on=!rico();try{localStorage.setItem('tnl-rico',on?'1':'0')}catch(e){}if(!on)S.coins=60;save();$('hCoins').textContent=S.coins;toast(on?'Moedas infinitas ligadas neste aparelho.':'Moedas infinitas desligadas.')}})();
+/* Moedas infinitas: botão no rodapé da tela inicial (ou 5 toques seguidos no saldo). Vale só neste aparelho. */
+(function(){
+  const show=()=>{if(rico())S.coins=999999;$('hCoins').textContent=rico()?'∞':S.coins;$('ricoBtn').textContent='Moedas infinitas: '+(rico()?'ligadas':'desligadas')};
+  const flip=()=>{const on=!rico();try{localStorage.setItem('tnl-rico',on?'1':'0')}catch(e){}if(!on)S.coins=60;save();show();toast(on?'Moedas infinitas ligadas neste aparelho.':'Moedas infinitas desligadas.')};
+  $('ricoBtn').onclick=flip;
+  const p=$('hCoins').parentNode;let n=0,t=0;p.onclick=()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;if(n>=5){n=0;flip()}};
+  show();setInterval(()=>{if(rico()&&$('home').classList.contains('on')&&$('hCoins').textContent!=='∞')show()},600);
+})();
 /* Corregedoria: abre com ?galeria=1. Mostra todos os objetos e moldes; toque marca os reprovados e monta a lista para enviar. */
 if(new URLSearchParams(location.search).has('galeria')&&E.R)Promise.all([0,1,2].map(loadRoom)).then(()=>{
   const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99;background:#fff7e8;overflow:auto;padding:10px;font:700 12px system-ui;color:#1f2a44';
