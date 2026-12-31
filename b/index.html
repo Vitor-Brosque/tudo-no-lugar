@@ -94,7 +94,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 #scene .table{position:absolute;border-radius:18px 18px 10px 10px;background:#c99a6c;box-shadow:0 14px 0 #a87a50,0 22px 14px rgba(0,0,0,.15)}
 #scene img.f{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
 #scene img.it{position:absolute;pointer-events:none;transition:filter .25s,transform .2s;will-change:transform;filter:drop-shadow(0 3px 2px rgba(60,30,20,.25))}
-#scene img.it.lk{filter:brightness(.74) saturate(.55)}
+#scene img.it.lk{filter:brightness(.9) saturate(.62)}
 #scene img.it.in{animation:fallin .55s cubic-bezier(.3,1.3,.5,1) backwards}
 @keyframes fallin{from{transform:translate(-50%,-340%) rotate(40deg);opacity:0}}
 #scene img.it.shake{animation:shake .32s}
@@ -245,7 +245,7 @@ const mkBox=(q,i)=>q.length?Object.assign({count:0,shown:0,pending:[],idx:i},q.s
 const live=()=>G.items.filter(it=>it.state==='scene');
 /* Em pixels: quem está por cima cobre quem está embaixo quando os centros ficam perto. */
 function px(it){const r=$('scene').getBoundingClientRect();return {x:it.x/100*r.width,y:(it.y/100)*r.height-it.w/100*r.width*.4,s:it.w/100*r.width}}
-function covers(a,b){const p=px(a),q=px(b);return b.z>a.z&&Math.hypot(p.x-q.x,p.y-q.y)<.44*(p.s+q.s)/2*1.25}
+function covers(a,b){const p=px(a),q=px(b);return b.z>a.z&&Math.hypot(p.x-q.x,p.y-q.y)<.36*(p.s+q.s)/2}
 const blockers=it=>live().filter(o=>o!==it&&covers(it,o));
 function refreshLocks(){const L=live();L.forEach(it=>it.el.classList.toggle('lk',L.some(o=>o!==it&&covers(it,o))))}
 function startLevel(L){
@@ -264,7 +264,7 @@ function startLevel(L){
   /* cada tipo de objeto tem uma zona de preferência no cômodo: as coisas se juntam em montes, como numa bagunça de verdade */
   const home={};cats.forEach(k=>home[k]=pick(room.zones,r));
   const items=list.map((k,i)=>{
-    const z0=r()<.68?home[k]:pick(room.zones,r),a=r()*6.283,d=Math.sqrt(r())*z0[2];
+    const z0=r()<.5?home[k]:pick(room.zones,r),a=r()*6.283,d=Math.sqrt(r())*z0[2]*1.9;
     const x=clamp(z0[0]+Math.cos(a)*d*1.15,7,93),y=clamp(z0[1]+Math.sin(a)*d*.8,42,97);
     const w=13.5*K[k][1]*(.92+r()*.16),it={kind:k,x,y,w,z:Math.round(y*10)+Math.floor(r()*14)+100,rot:Math.round((r()-.5)*44),state:'scene'};
     const e=add('img','it in',{left:x+'%',top:y+'%',width:w+'%',zIndex:it.z,transform:'translate(-50%,-80%) rotate('+it.rot+'deg)',animationDelay:(i*14)+'ms'});
