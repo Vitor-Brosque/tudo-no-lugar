@@ -746,8 +746,8 @@ const CODE={
 };
 /* Objetos com identidade: cada pote, molho, garrafa, gibi e prato diz o que é (rótulo com figura e nome, capa, estampa). */
 const EMO='system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-function rotulo(bg,emo,txt,ink){return cTex(x=>{x.fillStyle=bg;x.fillRect(0,0,256,256);x.fillStyle=ink||'#3f2618';x.fillRect(0,0,256,10);x.fillRect(0,246,256,10);x.textAlign='center';x.textBaseline='middle';
-  [64,192].forEach(cx=>{x.font='104px '+EMO;x.fillText(emo,cx,104);x.fillStyle=ink||'#3f2618';x.font='900 36px system-ui,sans-serif';x.fillText(txt,cx,206,118)})})}
+function rotulo(bg,emo,txt,ink){const t=cTex(x=>{x.fillStyle=bg;x.fillRect(0,0,256,256);x.fillStyle=ink||'#3f2618';x.fillRect(0,0,256,12);x.fillRect(0,244,256,12);x.textAlign='center';x.textBaseline='middle';
+  x.save();x.translate(128,0);x.scale(.7,1);x.font='150px '+EMO;x.fillText(emo,0,108);x.fillStyle=ink||'#3f2618';x.font='900 50px system-ui,sans-serif';x.fillText(txt,0,208,330);x.restore()});t.repeat.set(4,1);return t}
 function pote(r,h,cont,lid,bg,emo,txt){return cGR(cCY(r,r*.94,h,cont,0,h/2,0),cMap(cCY(r+.012,r+.012,h*.56,'#fff',0,h*.46,0),rotulo(bg,emo,txt)),cCY(r*.86,r*.9,.1,lid,0,h+.05,0),cCY(r*.5,r*.5,.04,lid,0,h+.12,0))}
 function molho(body,cap,bg,emo,txt,r){r=r||.17;return cGR(cCY(r,r*1.1,.56,body,0,.28,0),cMap(cCY(r*1.1+.01,r*1.1+.01,.3,'#fff',0,.26,0),rotulo(bg,emo,txt)),cCY(.07,r,.2,body,0,.66,0),cCY(.075,.075,.1,cap,0,.81,0),cCY(.03,.05,.07,cap,0,.89,0))}
 function garrafa(liq,cap,bg,emo,txt){return cGR(cCY(.18,.18,.56,liq,0,.28,0),cMap(cCY(.19,.19,.28,'#fff',0,.3,0),rotulo(bg,emo,txt)),cCY(.07,.18,.18,liq,0,.65,0),cCY(.07,.07,.12,liq,0,.8,0),cCY(.085,.085,.07,cap,0,.89,0))}
@@ -1887,7 +1887,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311949';
+const VERSAO='202612311951';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
