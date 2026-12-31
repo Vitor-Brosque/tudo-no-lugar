@@ -1423,6 +1423,8 @@ addEventListener('resize',()=>G&&E.R&&resizeGL());
 const CLOUD=/^(vitor-brosque\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname)?'https://homelab.tail9a2f92.ts.net:10000':null;
 const ID_OK=/^[a-z0-9-]{4,40}$/;
 let PID=null,cloudT=null;
+/* Pedido com limite de 9 segundos, para a tela não ficar esperando para sempre se a nuvem estiver fora. */
+function cfetch(url,o){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);return fetch(url,Object.assign({signal:c.signal},o||{})).finally(()=>clearTimeout(t))}
 function playerId(){
   const h=(location.hash||'').slice(1).toLowerCase();let id=ID_OK.test(h)?h:null;
   if(!id){try{id=localStorage.getItem('tnl-id')}catch(e){}}
@@ -1435,13 +1437,13 @@ const score=d=>{const l=d.levels||{};return Object.keys(l).length*100+Object.val
 function cloudMsg(t){const e=$('cloud');if(e)e.textContent=t}
 function cloudPush(now){
   if(!CLOUD||!PID)return;clearTimeout(cloudT);
-  cloudT=setTimeout(()=>{fetch(CLOUD+'/s/'+PID,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(S),keepalive:true})
+  cloudT=setTimeout(()=>{cfetch(CLOUD+'/s/'+PID,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(S),keepalive:true})
     .then(r=>cloudMsg(r.ok?'Progresso guardado na nuvem':'A nuvem recusou o salvamento. Está guardado neste aparelho.'),()=>cloudMsg('Sem contato com a nuvem. Está guardado neste aparelho.'))},now?0:1200);
 }
 function cloudPull(){
   if(!CLOUD){$('linkBtn').style.display='none';return}
   PID=playerId();cloudMsg('Buscando seu progresso…');
-  fetch(CLOUD+'/s/'+PID).then(r=>r.status===404?null:r.ok?r.json():Promise.reject()).then(d=>{
+  cfetch(CLOUD+'/s/'+PID).then(r=>r.status===404?null:r.ok?r.json():Promise.reject()).then(d=>{
     if(d&&d.v===1&&d.levels&&(score(d)>score(S)||(score(d)===score(S)&&(d.t||0)>(S.t||0)))){
       const f=fresh(),so=S.sound;delete d.salvo_em;S=Object.assign(f,d,{boost:Object.assign(f.boost,d.boost||{})});S.sound=so;saveLocal();
       if($('home').classList.contains('on'))renderHome();cloudMsg('Progresso recuperado da nuvem');
