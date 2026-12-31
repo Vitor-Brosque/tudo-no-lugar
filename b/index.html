@@ -625,8 +625,9 @@ function hueTex(tex,h){
 function hueMat(mat,h){
   const base=mat.userData.base||mat,key=base.uuid+'|'+h;if(HUEM.has(key))return HUEM.get(key);
   let m;
-  try{m=base.clone();m.userData={};if(base.map)m.map=hueTex(base.map,h);else{const o={};m.color.getHSL(o);if(o.s>=.12)m.color.setHSL((o.h+h)%1,o.s,o.l)}
-    const dim=m.clone();dim.userData={};dim.color.multiply(lin('#cfc4bb'));m.userData.dim=dim;dim.userData.base=m}
+  try{m=new T.MeshToonMaterial({map:base.map?hueTex(base.map,h):null,color:base.color.clone(),gradientMap:grad()});
+    if(!base.map){const o={};m.color.getHSL(o);if(o.s>=.12)m.color.setHSL((o.h+h)%1,o.s,o.l)}
+    const dim=new T.MeshToonMaterial({map:m.map,color:m.color.clone(),gradientMap:grad()});dim.color.multiply(lin('#cfc4bb'));m.userData.dim=dim;dim.userData.base=m}
   catch(e){m=base}
   HUEM.set(key,m);return m;
 }
@@ -1718,7 +1719,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311829';
+const VERSAO='202612311831';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
