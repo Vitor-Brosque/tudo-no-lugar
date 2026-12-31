@@ -274,8 +274,8 @@ const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.max(.27,.8625*Math.pow(REAL[k],.6)));
 const RK=[
  ['prato','tigela','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote'],
- ['almofada','livros','livro','cacto','retrato','quadro','abajur','banquinho','urso','caixa','planta','radio'],
- ['almofada','livros','livro','cacto','retrato','quadro','abajur','banquinho','urso','caixa','planta','radio']];
+ ['almofada','livros','livro','cacto','retrato','quadro','abajur','caixa','planta','radio'],
+ ['almofada','livros','livro','cacto','retrato','quadro','abajur','caixa','planta','radio']];
 ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 /* Móveis de cada cômodo: [arquivo, x, z, giro, opções]. Carregados antes de a fase começar. */
 const FURN=[
@@ -573,7 +573,7 @@ function buildModel(k,m){
 const PACK={r:['models/rest/','.gltf'],f:['models/furn/','.gltf'],k:['models/kenney/','.glb']},GLM={},TOON={},FSC=.78;   // 1 unidade do modelo do KayKit vira 0,78 no jogo: cadeira com 0,98 de altura
 function toonFor(src,pack){
   const key=src.map?'tex:'+pack:'cor:'+src.color.getHexString();
-  if(!TOON[key]){const base=new T.MeshToonMaterial({map:src.map||null,color:src.map?0xffffff:src.color.clone(),gradientMap:grad()}),dim=base.clone();dim.color.multiply(lin('#b9b3c6'));base.userData.dim=dim;dim.userData.base=base;TOON[key]=base}
+  if(!TOON[key]){const base=new T.MeshToonMaterial({map:src.map||null,color:src.map?0xffffff:src.color.clone(),gradientMap:grad()}),dim=base.clone();dim.color.multiply(lin('#d2cddc'));base.userData.dim=dim;dim.userData.base=base;TOON[key]=base}
   else if(src.map&&src.map!==TOON[key].map)src.map.dispose();
   return TOON[key];
 }
