@@ -938,7 +938,7 @@ function makeSpots(R,n,useCont,r,stack){
 }
 const HITGEO=T?new T.SphereGeometry(.52,10,8):null,HITMAT=T?new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}):null;
 function spawn(kind,spot,r){
-  const v=pick(VARS[kind]||[0],r),md=Math.floor(r()*moldCount(kind)),g=new T.Group(),m=proto(kind,v,md).clone(),sc=(spot.small?.82:1.1)*(KS[kind]||1)*(.95+r()*.1);
+  const v=pick(VARS[kind]||[0],r),md=Math.floor(r()*moldCount(kind)),g=new T.Group(),m=proto(kind,v,md).clone(),sc=(spot.small?.82:1.1)*(.25+.8*(KS[kind]||1))*(.95+r()*.1);
   m.traverse(o=>{if(o.isMesh)o.userData.shared=true});
   m.scale.setScalar(sc);m.rotation.y=spot.cont?r()*.8-.4:r()*6.28;g.add(m);
   const hit=new T.Mesh(HITGEO,HITMAT);hit.userData.shared=true;hit.position.y=.44*sc;hit.scale.setScalar(sc);g.add(hit);
@@ -969,7 +969,7 @@ function makeWorld(R){
   return w;
 }
 function spawnPhys(kind,x,y,z,r,world){
-  const v=pick(VARS[kind]||[0],r),md=Math.floor(r()*moldCount(kind)),g=new T.Group(),m=proto(kind,v,md).clone(),sc=(KS[kind]||1)*(.94+r()*.12),d=DIM[kind+'|'+md];
+  const v=pick(VARS[kind]||[0],r),md=Math.floor(r()*moldCount(kind)),g=new T.Group(),m=proto(kind,v,md).clone(),sc=(.25+.8*(KS[kind]||1))*(.94+r()*.12),d=DIM[kind+'|'+md];
   m.traverse(o=>{if(o.isMesh)o.userData.shared=true});
   m.scale.setScalar(sc);m.position.set(-d.c.x*sc,-d.c.y*sc,-d.c.z*sc);g.add(m);
   const hit=new T.Mesh(HITGEO,HITMAT);hit.userData.shared=true;hit.scale.setScalar(Math.max(sc*1.05,.84));g.add(hit);
@@ -1043,7 +1043,7 @@ function roomShot(ri){
 /* ================= Fases ================= */
 function journeyLevel(room,j){
   const first=room===0&&j===0;
-  let n=3*Math.round((18+room*6+j*4)/3)+(j===7?10:0);if(first)n=9;
+  let n=3*Math.round((22+room*7+j*4.5)/3)+(j===7?10:0);if(first)n=9;
   return {id:room+'-'+j,mode:'journey',room,j,n,spread:1-Math.min(.55,room*.08+j*.02+(j===7?.1:0)),cats:first?3:Math.min(9,4+(room>>1)+(j>>1)),sizes:room===0&&j<3?[3]:room>=3?[4,5,6]:[3,4,5],kinds:first?3:Math.min(11,4+(room>>1)+(j>>1)+(room>2?1:0)),active:(room>=2||j===7)?2:3,slots:5,stack:room===0?(j<2?0:.14):Math.min(.34,.14+room*.04+(j===7?.06:0)),
     cont:room>0||j>=3,seed:1000+room*100+j,name:ROOMS[room].name+' '+(j+1)+(j===7?' · difícil':'')};
 }
@@ -1053,11 +1053,11 @@ function secretLevel(room){
 }
 function dailyLevel(){
   const d=today(),seed=Number(d.replace(/-/g,'')),r=rng(seed);
-  return {id:'d-'+d,mode:'daily',room:Math.floor(r()*6),n:54,kinds:9,active:2,slots:5,stack:.28,cont:true,seed,name:'Desafio do dia'};
+  return {id:'d-'+d,mode:'daily',room:Math.floor(r()*6),n:63,kinds:9,active:2,slots:5,stack:.28,cont:true,seed,name:'Desafio do dia'};
 }
 function zenLevel(){
   const seed=Math.floor(Math.random()*1e9),r=rng(seed);
-  return {id:'zen',mode:'zen',room:Math.floor(r()*6),n:39+3*Math.floor(r()*8),kinds:8,active:3,slots:6,stack:.2,cont:true,seed,name:'Sem pressa'};
+  return {id:'zen',mode:'zen',room:Math.floor(r()*6),n:48+3*Math.floor(r()*8),kinds:8,active:3,slots:6,stack:.2,cont:true,seed,name:'Sem pressa'};
 }
 const doneCount=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)if(S.levels[room+'-'+j])c++;return c};
 const roomStars=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)c+=S.levels[room+'-'+j]||0;return c};
