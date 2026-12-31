@@ -614,11 +614,11 @@ function toonFor(src,pack){
   return TOON[key];
 }
 /* Variação de cor: o mesmo modelo do artista com a cor girada. Só em objeto fabricado (louça, almofada, livro...), nunca em comida ou planta. */
-const HUEK={prato:1,tigela:1,panela:1,frigideira:1,tampa:1,pote:1,almofada:1,travesseiro:1,livro:1,livros:1,abajur:1,luminaria:1,retrato:1,quadro:1,lixeira:1,caixasom:1,radio:1,notebook:1,televisao:1,cafeteira:1,torradeira:1,liquidificador:1},HUES=[0,0,.3,.55,.8],HUEM=new Map();
+const HUEK={prato:1,tigela:1,panela:1,frigideira:1,tampa:1,pote:1,almofada:1,travesseiro:1,livro:1,livros:1,abajur:1,luminaria:1,retrato:1,quadro:1,lixeira:1,caixasom:1,radio:1,notebook:1,televisao:1,cafeteira:1,torradeira:1,liquidificador:1},HUES=[0,0,.3,.55],HUEM=new Map();
 function hueTex(tex,h){
   const im=tex.image,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
   const d=x.getImageData(0,0,c.width,c.height),p=d.data,col=new T.Color(),o={};
-  for(let i=0;i<p.length;i+=4){col.setRGB(p[i]/255,p[i+1]/255,p[i+2]/255);col.getHSL(o);if(o.s<.12)continue;col.setHSL((o.h+h)%1,o.s,o.l);p[i]=col.r*255;p[i+1]=col.g*255;p[i+2]=col.b*255}
+  for(let i=0;i<p.length;i+=4){col.setRGB(p[i]/255,p[i+1]/255,p[i+2]/255);col.getHSL(o);if(o.s<.12)continue;col.setHSL((o.h+h)%1,o.s*.72,o.l);p[i]=col.r*255;p[i+1]=col.g*255;p[i+2]=col.b*255}
   x.putImageData(d,0,0);const t=tex.clone();t.image=c;t.needsUpdate=true;return t;
 }
 function hueMat(mat,h){
@@ -1718,7 +1718,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612311831';
+const VERSAO='202612311834';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
