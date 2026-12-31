@@ -268,10 +268,10 @@ const KF={
 /* Medida real de cada objeto, em metros (a maior dimensão). A cadeira do cenário tem 0,9 m e mede 0,98 no jogo,
    então 1 unidade do jogo vale cerca de 0,92 m. Os móveis usam essa escala direto.
    Os objetos seguem a mesma ordem de tamanho da vida real, mas com a diferença comprimida: em escala exata um tomate
-   teria 4 pontos de tela no celular e ninguém conseguiria tocar. Nenhum objeto passa de 60% da altura da cadeira. */
+   teria 4 pontos de tela no celular e ninguém conseguiria tocar. O maior objeto (almofada, caixote) fica em 87% da altura da cadeira; o menor (tomate, cebola) em 40%. */
 const REAL={prato:.26,tigela:.2,frigideira:.45,panela:.34,hamburguer:.13,cenoura:.2,queijo:.18,tomate:.09,alface:.2,cebola:.09,batata:.1,carne:.25,pao:.12,pote:.16,molho:.2,tabua:.4,tampa:.25,papel:.28,caixote:.5,
  almofada:.5,livros:.28,livro:.24,cacto:.3,retrato:.22,quadro:.3,abajur:.5,banquinho:.45,urso:.4,caixa:.5,planta:.3,radio:.3};
-const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.max(.27,.8625*Math.pow(REAL[k],.6)));
+const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.max(.4,1.29*Math.pow(REAL[k],.6)));
 const RK=[
  ['prato','tigela','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote'],
  ['almofada','livros','livro','cacto','retrato','quadro','abajur','caixa','planta','radio'],
@@ -760,7 +760,7 @@ function loop(now){
 const THUMB={};
 function thumb(k,v,md){
   const key=k+'|'+(v||0)+'|'+(md||0);if(THUMB[key])return THUMB[key];
-  const m=proto(k,v,md).clone();E.tScene.add(m);E.tR.setClearColor(0,0);E.tR.setSize(160,160,false);E.tR.render(E.tScene,E.tCam);
+  const m=proto(k,v,md).clone(),dd=DIM[k+'|'+((md||0)%moldCount(k))],f=1.05/Math.max(dd.s.x,dd.s.y,dd.s.z);m.scale.multiplyScalar(f);m.position.set(-dd.c.x*f,.46-dd.c.y*f,-dd.c.z*f);E.tScene.add(m);E.tR.setClearColor(0,0);E.tR.setSize(160,160,false);E.tR.render(E.tScene,E.tCam);
   THUMB[key]=E.tR.domElement.toDataURL();E.tScene.remove(m);return THUMB[key];
 }
 
