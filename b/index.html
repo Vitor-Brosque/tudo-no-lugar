@@ -50,8 +50,8 @@ img{max-width:100%;-webkit-user-drag:none}
 #tip{bottom:calc(92px + env(safe-area-inset-bottom))!important}
 .top .name,.top .meter{text-shadow:0 1px 0 #fff8,0 0 6px #fff}
 .bx.pick{outline:4px solid #ffc93c;outline-offset:2px}
-.st s,.big s,.node em s{filter:grayscale(1);opacity:.3;text-decoration:none}.gatoimg{position:relative;width:170px;height:150px;margin:0 auto}.gatoimg img{width:170px;height:170px;margin-top:-14px;animation:gpulo .9s ease-in-out infinite}.gatoimg.m2 img{animation:gbal 1.6s ease-in-out infinite}.gatoimg.m1 img{animation:gtre .5s linear infinite}
-.gatoimg i{position:absolute;font:900 30px var(--display);font-style:normal;color:#e2475c;animation:gsobe 1.6s ease-out infinite}.gatoimg i:nth-child(2){left:8px;top:30px}.gatoimg i:nth-child(3){right:10px;top:10px;animation-delay:.5s}.gatoimg i:nth-child(4){left:74px;top:-6px;animation-delay:1s}.gatoimg.m2 i{color:#3f7fbf}.gatoimg.m1 i{color:#ff8a1f;font-size:44px;right:20px;top:0}
+.st s,.big s,.node em s{filter:grayscale(1);opacity:.3;text-decoration:none}.gatoimg{position:relative;width:230px;height:200px;margin:0 auto}.gatoimg img{width:230px;height:230px;margin-top:-18px;animation:gpulo .9s ease-in-out infinite}.gatoimg.m2 img{animation:gbal 1.6s ease-in-out infinite}.gatoimg.m1 img{animation:gtre .5s linear infinite}
+.gatoimg i{position:absolute;font:900 30px var(--display);font-style:normal;color:#e2475c;animation:gsobe 1.6s ease-out infinite}.gatoimg i:nth-child(2){left:8px;top:30px}.gatoimg i:nth-child(3){right:10px;top:10px;animation-delay:.5s}.gatoimg i:nth-child(4){left:104px;top:-6px;animation-delay:1s}.gatoimg.m2 i{color:#3f7fbf}.gatoimg.m1 i{color:#ff8a1f;font-size:44px;right:20px;top:0}
 @keyframes gpulo{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}@keyframes gbal{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes gtre{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}@keyframes gsobe{0%{opacity:0;transform:translateY(10px)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
 .bx .cad{display:none}.bx.lock .cad{display:block;position:absolute;inset:0;z-index:2;border-radius:inherit;background:rgba(31,42,68,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3' fill='none' stroke='%23ffc93c' stroke-width='2.4'/%3E%3Crect x='5' y='10' width='14' height='11' rx='2.5' fill='%23ffc93c'/%3E%3Ccircle cx='12' cy='15.5' r='1.8' fill='%231f2a44'/%3E%3C/svg%3E") center/44% no-repeat}
 #next img+img{margin-top:-6px;opacity:.75}
@@ -1865,7 +1865,7 @@ function tapAt(cx,cy){
 
 /* ----- fim de fase ----- */
 /* Retrato do gato do jogo (o cinza malhado), tirado do próprio cômodo, para a tela de fim de fase. */
-function gatoFoto(){try{const c=G.R.cat.clone();c.position.set(.02,.0,0);c.rotation.set(0,-.95,0);c.scale.setScalar(.8);E.tScene.add(c);E.tR.setClearColor(0,0);E.tR.setSize(360,360,false);E.tR.render(E.tScene,E.tCam);const u=E.tR.domElement.toDataURL();E.tScene.remove(c);return u}catch(e){return ''}}
+function gatoFoto(){try{const c=G.R.cat.clone();c.position.set(-.04,-.02,0);c.rotation.set(0,-.3,0);c.scale.setScalar(.86);E.tScene.add(c);E.tR.setClearColor(0,0);E.tR.setSize(360,360,false);E.tR.render(E.tScene,E.tCam);const u=E.tR.domElement.toDataURL();E.tScene.remove(c);return u}catch(e){return ''}}
 function win(){
   G.over=true;clearInterval(timer);
   const L=G.L,NT=nota(),tempo=elapsed(),stars=L.mode==='secret'||L.mode==='zen'?3:NT.patas;
@@ -2014,7 +2014,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312021';
+const VERSAO='202612312023';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
