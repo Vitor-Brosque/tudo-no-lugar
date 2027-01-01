@@ -1512,7 +1512,13 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.to
 const feitas=ri=>{let c=0;for(let j=0;j<PER_ROOM;j++)if(S.levels[ri+'-'+j])c++;return c},feitasTot=()=>ROOMS.reduce((s,_,i)=>s+feitas(i),0);
 const ACESS=[['bolinha','Bolinha',40],['ratinho','Ratinho de pano',55],['novelo','Novelo de lã',70],['laco','Laço rosa',85],['pote','Pote de ração',100],['peixinho','Peixinho',115],['almofada','Almofada',130],['caminha','Caminha',150],['planta','Vaso de lírio',170],['arranhador','Arranhador',200],['fonte','Fonte de água',240],['casinha','Casinha',300]];
 /* Recados de quando um cômodo fecha. O Vitor pode trocar estes textos pelos dele. */
-const RECADOS={0:'Cozinha brilhando. O gatinho já está pedindo o jantar.',1:'Quarto arrumado. Cama feita é convite para soneca de gato.',2:'Sala pronta para receber visita, com o passaporte na gaveta.',3:'Camarim impecável. Cada batom no seu lugar.',4:'Estúdio afinado. Os discos estão em ordem na estante.',5:'Laranjal em ordem, de Pederneiras a Águas de Santa Bárbara.',fim:'Você arrumou a casa inteira. O pomar está cheio e o trator azul já pode passar.'};
+const RECADOS={0:'Cozinha arrumada! Agora só falta você escolher o que a gente vai jantar. A louça fica comigo.',
+ 1:'Quarto em ordem. O gatinho já tomou o seu lado da cama, mas eu guardo um cantinho para você.',
+ 2:'Sala pronta. Passaporte na gaveta e mala na porta: a próxima viagem a gente escolhe junto.',
+ 3:'Camarim impecável. Você fica linda com qualquer batom daqui, e sem nenhum também.',
+ 4:'Estúdio afinado. Põe o seu disco preferido para tocar, que eu escuto com você quantas vezes quiser.',
+ 5:'Laranjal em ordem, de Pederneiras a Águas de Santa Bárbara. Tem muito orgulho da sua família plantado aqui.',
+ fim:'Você arrumou a casa inteira. Fiz este jogo pensando em você em cada objeto. Obrigado por ser o meu lugar preferido. Com amor, Vitor.'};
 const recTit=k=>k==='fim'?'A casa inteira está no lugar':'Cômodo arrumado: '+ROOMS[k].name;
 const DISCOS=[['#d9b65a','Fearless','fearless','#fff7df'],['#7d4fa8','Speak Now','speaknow','#f3e6ff'],['#d8c3a5','Red','red','#b3261e'],['#e9e2d0','1989','e1989','#1f3a5f'],['#d8d8d8','reputation','reputation','#111111'],['#f5a9c8','Lover','lover','#7d4fa8'],['#b9bcb6','folklore','folklore','#2e302b'],['#b8793f','evermore','evermore','#3f2412'],['#1c2447','Midnights','midnights','#dfe6ff'],['#f2a7bd','Fine Line','fineline','#1f3f8f'],['#e9dcc0',"Harry's House",'house','#3a5a40'],['#ffe1ea','Tudo no Lugar','casa','#c2185b']],DISCOURL={};CAPAS.casa=x=>{x.beginPath();x.moveTo(128,178);x.bezierCurveTo(30,112,66,34,128,84);x.bezierCurveTo(190,34,226,112,128,178);x.fill()};
 function discoURL(i){if(!DISCOURL[i]){const d=DISCOS[i];DISCOURL[i]=capa(d[0],d[1],CAPAS[d[2]],d[3]).image.toDataURL('image/jpeg',.85)}return DISCOURL[i]}
@@ -1543,7 +1549,7 @@ function pomar(tot){
   {const cheio=tot>=72,bx=cheio?300:40,by=400,cz=c=>cheio?c:'#b9b3a6';x.fillStyle='#c9b48a';x.fillRect(0,372,W,58);if(!cheio){x.fillStyle='#6f6a5c';x.font='600 23px '+(getComputedStyle(document.documentElement).getPropertyValue('--display')||'sans-serif');x.textAlign='center';x.fillText('O trator azul chega quando o pomar encher',W/2+55,409);x.textAlign='left'}x.fillStyle=cz('#1f4fd8');x.fillRect(bx,by-46,86,30);x.fillRect(bx+46,by-78,44,36);x.fillStyle=cz('#bfe0ff');x.fillRect(bx+54,by-72,28,22);x.fillStyle=cz('#22262e');x.beginPath();x.arc(bx+70,by-10,24,0,7);x.fill();x.beginPath();x.arc(bx+14,by-4,15,0,7);x.fill();x.fillStyle=cz('#ffd23f');x.beginPath();x.arc(bx+70,by-10,9,0,7);x.fill();x.beginPath();x.arc(bx+14,by-4,6,0,7);x.fill();x.fillStyle=cz('#3d3f46');x.fillRect(bx+8,by-66,6,22)}
   return c;
 }
-function verRecado(k){modal('<h3>'+recTit(k)+'</h3><div class="recado">'+RECADOS[k]+'</div>',[['Fechar',closeModal,1]])}
+function verRecado(k){modal('<h3>'+recTit(k)+'</h3><div class="recado">'+RECADOS[k]+(k==='fim'?'':'<br><small>Vitor</small>')+'</div>',[['Fechar',closeModal,1]])}
 function renderExtras(){
   const box=$('extras');if(!box)return;box.textContent='';S.gato=S.gato||{};S.rec=S.rec||{};const tot=feitasTot();
   const card=(t,s)=>{const c=document.createElement('div');c.className='roomcard';c.innerHTML='<div class="roomtop"><div><strong>'+t+'</strong><small>'+s+'</small></div></div>';box.appendChild(c);return c};
@@ -2027,7 +2033,7 @@ function win(){
     modal('<h3>'+(L.mode==='secret'?'Segredo arrumado!':'Tudo no lugar!')+'</h3>'+
     '<div class="gatoimg m'+stars+'"><img alt="" src="'+gatoFoto()+'">'+(stars===3?'<i>♥</i><i>♥</i><i>♥</i>':stars===2?'<i>♪</i><i>♪</i>':'<i>♪</i>')+'</div><p><b>'+pick([['Deu trabalho, mas ficou tudo no lugar.','O gatinho ajudou do jeito dele. Ficou arrumado!','O gatinho ficou de olho e aprovou.'],['O gatinho gostou!','Ficou um capricho.','O gatinho já escolheu onde deitar.','Cheirinho de casa arrumada.'],['O gatinho está ronronando de orgulho!','Impecável. O gatinho nem acredita.','Nenhum fio fora do lugar!','O gatinho quer morar aqui.','Arrumação de revista!']][stars-1],Math.random)+'</b></p>'+
     '<div class="placar"><span>Erros<b>'+(G.err||0)+'</b></span><span>Nota<b class="nt">'+NT.g+'</b></span></div>'+
-    (L.bonus?'<p><b>Fase bônus: '+bcx+' caixas fechadas dentro do tempo.</b></p>':'')+(recK!=null?'<div class="recado"><b>'+recTit(recK)+'</b>'+RECADOS[recK]+'</div>':'')+'<p>Você ganhou '+coins+' moedas'+(L.mode==='secret'?', um ímã e duas lupas':'')+'.</p>'+(recK!=null?'<p><small>Presente do cômodo fechado: +1 de cada ajuda.</small></p>':'')+(L.mode==='journey'?'<p><small>'+ROOMS[L.room].name+': '+feitas(L.room)+' de '+PER_ROOM+' fases · saldo '+(rico()?'∞':S.coins)+' moedas</small></p>':''),
+    (L.bonus?'<p><b>Fase bônus: '+bcx+' caixas fechadas dentro do tempo.</b></p>':'')+(recK!=null?'<div class="recado"><b>'+recTit(recK)+'</b>'+RECADOS[recK]+(recK==='fim'?'':'<br><small>Vitor</small>')+'</div>':'')+'<p>Você ganhou '+coins+' moedas'+(L.mode==='secret'?', um ímã e duas lupas':'')+'.</p>'+(recK!=null?'<p><small>Presente do cômodo fechado: +1 de cada ajuda.</small></p>':'')+(L.mode==='journey'?'<p><small>'+ROOMS[L.room].name+': '+feitas(L.room)+' de '+PER_ROOM+' fases · saldo '+(rico()?'∞':S.coins)+' moedas</small></p>':''),
     [next&&[L.mode==='zen'?'Outro cômodo':'Próxima fase',()=>startLevel(next),1],['Ver a casa',goHome,!next]]);
   };setTimeout(fim,2900);setTimeout(()=>{if(!feito&&G===g)document.addEventListener('click',fim)},500);
 }
@@ -2153,7 +2159,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312150';
+const VERSAO='202612312243';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
