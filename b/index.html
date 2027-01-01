@@ -258,7 +258,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701012019';
+const VERSAO='202701012028';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -935,7 +935,7 @@ function loadModel(key){
 const ROOMLOAD={};
 function loadRoom(ri){
   /* Se algum modelo falhou da outra vez (internet ruim), esquece a falha e tenta carregar de novo. */
-  if(ROOMLOAD[ri]&&ROOMLOAD[ri].ruim)ROOMLOAD[ri]=null;
+  if(ROOMLOAD[ri]&&ROOMLOAD[ri].ruim){ROOMLOAD[ri]=null;Object.keys(PROTO).forEach(k=>delete PROTO[k]);Object.keys(THUMB).forEach(k=>delete THUMB[k])}
   if(!ROOMLOAD[ri]){const keys=new Set(FURN[ri].map(f=>f[0]));RK[ri].forEach(k=>KF[k].forEach(f=>keys.add(f)));keys.add('m/comicbox_closed');keys.add('c/chave');keys.add('c/broto');['presV','presA','presAm','presVd'].forEach(k=>keys.add('c/'+k));if(!KF.regador.every(f=>keys.has(f)))KF.regador.forEach(f=>keys.add(f));const p=ROOMLOAD[ri]=Promise.all([...keys].map(k=>{if(GLM[k]&&GLM[k].falhou)delete GLM[k];return loadModel(k)}));p.then(rs=>{p.ruim=rs.some(r=>r&&r.falhou)})}
   return ROOMLOAD[ri];
 }
@@ -1720,7 +1720,7 @@ function startLevel(L){
   cadAnota(L,0);
   if(PERD[L.id]&&L.active<3)L=Object.assign({},L,{active:3});
   if(!E.R){toast('Este navegador não abriu o 3D. Tente atualizar a página.');return}
-  closeModal();toast('Carregando o cômodo…');loadRoom(L.room).then(()=>startLevelNow(L));
+  closeModal();toast('Carregando o cômodo…');loadRoom(L.room).then(()=>{startLevelNow(L);if(ROOMLOAD[L.room]&&ROOMLOAD[L.room].ruim)setTimeout(()=>toast('A internet falhou e alguns objetos viraram cubos rosa. Saia da fase e entre de novo para carregar.',7000),1500)});
 }
 function startLevelNow(L){
   if(!E.R){toast('Este navegador não abriu o 3D. Tente atualizar a página.');return}
