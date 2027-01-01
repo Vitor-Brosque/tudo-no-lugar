@@ -103,6 +103,10 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 .node.hard::after{content:'';position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--coral)}
 .node.bonus::after{content:'★';position:absolute;top:1px;right:4px;font-size:11px;color:var(--sun-deep)}.node.bonus.done::after{color:#fff}
 #resetBtn{flex-basis:100%;text-align:center;margin-top:8px;color:#b8434f!important}.foot button{min-height:44px}
+#shelf.alivio{animation:alivio .55s}@keyframes alivio{30%{background:#3fae7c}}
+.ring{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(31,42,68,.25);pointer-events:none;z-index:480;animation:ring .32s ease-out forwards}@keyframes ring{from{transform:scale(.3);opacity:.9}to{transform:scale(1);opacity:0}}
+.spk{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;z-index:510;animation:spk .42s ease-out forwards}@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+#app.calmo .cf,#app.calmo .spk,#app.calmo .ring{display:none}#app.calmo .bx.bump,#app.calmo #shelf.alivio{animation:none}
 #shelf.quase{animation:quase 1s infinite}@keyframes quase{50%{background:#b8434f}}
 .bx.bump{animation:bump .22s}@keyframes bump{50%{transform:translateY(4px) scale(1.05)}}
 .secret{border:2px dashed var(--ink-soft);border-radius:14px;background:none;padding:9px 12px;text-align:left;font-size:14px;
@@ -254,7 +258,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701011955';
+const VERSAO='202701012003';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -1551,6 +1555,11 @@ const RECADOS={0:'Cozinha arrumada! Agora só falta você escolher o que a gente
  4:'Estúdio afinado. Põe o seu disco preferido para tocar, que eu escuto com você quantas vezes quiser.',
  5:'Laranjal em ordem, de Pederneiras a Águas de Santa Bárbara. Tem muito orgulho da sua família plantado aqui.',
  fim:'Você arrumou a casa inteira. Fiz este jogo pensando em você em cada objeto. Obrigado por ser o meu lugar preferido.'};
+/* Envelopes de papel do Vitor. Aqui entra SÓ a frase que ele escreveu por fora de cada envelope, na ordem (até 12).
+   Enquanto a lista estiver vazia, nada disto aparece no jogo. Texto que não seja dele não entra aqui. */
+const ENVELOPES=[];
+const envAbertos=tot=>Math.min(ENVELOPES.length,Math.floor((tot+3)/6)),escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const envHTML=i=>'<div class="recado"><b>✉ Envelope '+(i+1)+'</b>“'+escH(ENVELOPES[i])+'”<br><small>Pode abrir o envelope '+(i+1)+'.</small></div>';
 const recTit=k=>k==='fim'?'A casa inteira está no lugar':'Cômodo arrumado: '+ROOMS[k].name;
 const DISCOS=[['#d9b65a','Fearless','fearless','#fff7df'],['#7d4fa8','Speak Now','speaknow','#f3e6ff'],['#d8c3a5','Red','red','#b3261e'],['#e9e2d0','1989','e1989','#1f3a5f'],['#d8d8d8','reputation','reputation','#111111'],['#f5a9c8','Lover','lover','#7d4fa8'],['#b9bcb6','folklore','folklore','#2e302b'],['#b8793f','evermore','evermore','#3f2412'],['#1c2447','Midnights','midnights','#dfe6ff'],['#f2a7bd','Fine Line','fineline','#1f3f8f'],['#e9dcc0',"Harry's House",'house','#3a5a40'],['#ffe1ea','Tudo no Lugar','casa','#c2185b']],DISCOURL={};CAPAS.casa=x=>{x.beginPath();x.moveTo(128,178);x.bezierCurveTo(30,112,66,34,128,84);x.bezierCurveTo(190,34,226,112,128,178);x.fill()};
 function discoURL(i){if(!DISCOURL[i]){const d=DISCOS[i];DISCOURL[i]=capa(d[0],d[1],CAPAS[d[2]],d[3]).image.toDataURL('image/jpeg',.85)}return DISCOURL[i]}
@@ -1595,6 +1604,8 @@ function renderExtras(){
   DISCOS.forEach((d,i)=>{let e;if(i<nd){e=document.createElement('img');e.alt=d[1];try{e.src=discoURL(i)}catch(_){}e.onclick=()=>modal('<h3>'+d[1]+'</h3><img alt="" src="'+discoURL(i)+'" style="width:100%;border-radius:14px">',[['Fechar',closeModal,1]])}else{e=document.createElement('span');e.textContent=i===nd?'faltam '+((i+1)*6-tot)+' fases':'?'}dg.appendChild(e)});dc.appendChild(dg);
   const ks=[0,1,2,3,4,5,'fim'],nr=ks.filter(k=>S.rec[k]).length,rc=card('Caixinha de recados',nr+' de 7. Cada cômodo fechado abre um.'),rb=document.createElement('div');rb.className='xbuy';
   ks.forEach(k=>{const b=document.createElement('button'),nm=k==='fim'?'a casa toda':ROOMS[k].name,ab=!!S.rec[k];b.className=ab?'tem':'';b.textContent=ab?'✉ '+(k==='fim'?'A casa inteira':nm):'✉ feche '+(k==='fim'?nm:['a','o','a','o','o','o'][k]+' '+nm);b.disabled=!ab;if(!ab)b.style.opacity=.6;b.onclick=()=>verRecado(k);rb.appendChild(b)});rc.appendChild(rb);
+  if(ENVELOPES.length){const ne=envAbertos(tot),ec=card('Envelopes',ne+' de '+ENVELOPES.length+'. Um a cada 6 fases, começando na fase 3.'),eb=document.createElement('div');eb.className='xbuy';
+    ENVELOPES.forEach((_,i)=>{const b=document.createElement('button'),ab=i<ne;b.className=ab?'tem':'';b.textContent='✉ '+(i+1)+(ab?'':' · fase '+(i*6+3));b.disabled=!ab;if(!ab)b.style.opacity=.6;b.onclick=()=>modal('<h3>Envelope '+(i+1)+'</h3>'+envHTML(i),[['Fechar',closeModal,1]]);eb.appendChild(b)});ec.appendChild(eb)}
 }
 function renderHome(){
   show('home');
@@ -1826,6 +1837,7 @@ function renderNext(){
 }
 function renderShelf(){
   const s=$('shelf');s.textContent='';
+  {const n=G.temp.length;if((G.shN||0)>=3&&n<=G.shN-2&&!G.over){s.classList.remove('alivio');void s.offsetWidth;s.classList.add('alivio')}G.shN=n}
   for(let i=0;i<G.slots;i++){const d=document.createElement('div'),it=G.temp[i];
     if(it&&it.vis){const im=document.createElement('img');im.src=thumb(it.kind,it.v,it.md);im.alt=NAMES[it.kind];d.appendChild(im)}
     s.appendChild(d)}
@@ -1838,7 +1850,10 @@ const center=el=>{const a=$('app').getBoundingClientRect(),r=el.getBoundingClien
 function fly(from,toEl,src,cb){
   const im=document.createElement('img');im.className='fly';im.src=src;im.alt='';
   im.style.transform='translate('+from.x+'px,'+from.y+'px) scale(1.35)';$('app').appendChild(im);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const t=center(toEl);im.style.transform='translate('+t.x+'px,'+t.y+'px) scale(.8)'}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const t=center(toEl),fim='translate('+t.x+'px,'+t.y+'px) scale(.8)';
+    if(im.animate&&!calmo()){im.style.transition='none';const alto=Math.min(from.y,t.y)-Math.min(46,24+Math.abs(from.x-t.x)*.12);
+      im.animate([{transform:'translate('+from.x+'px,'+from.y+'px) scale(1.35)'},{transform:'translate('+(from.x+t.x)/2+'px,'+alto+'px) scale(1.15)',offset:.45},{transform:fim}],{duration:360,easing:'ease-in-out',fill:'forwards'})}
+    else im.style.transform=fim}));
   const g=G;setTimeout(()=>{im.remove();if(G===g)cb()},390);
 }
 function sendToBox(b,it,from){
@@ -1848,8 +1863,9 @@ function sendToBox(b,it,from){
   });
   if(cards[b.idx].box===b)run();else b.pending.push(run);
 }
+function faiscas(el){if(calmo())return;const p=center(el);for(let i=0;i<8;i++){const s=document.createElement('i'),a=i/8*6.283+.4;s.className='spk';s.style.left=p.x+'px';s.style.top=p.y+'px';s.style.background=['#ffc93c','#58c2a4','#ff6f7d','#4aa3df'][i%4];s.style.setProperty('--dx',Math.cos(a)*46+'px');s.style.setProperty('--dy',Math.sin(a)*38+'px');$('app').appendChild(s);setTimeout(()=>s.remove(),460)}}
 function closeCard(b){
-  const c=cards[b.idx],g=G;c.el.classList.remove('bump');c.el.classList.add('closing');[784,988,1175].forEach((f,k)=>setTimeout(()=>snd(f,.16,'triangle'),k*70));
+  const c=cards[b.idx],g=G;c.el.classList.remove('bump');c.el.classList.add('closing');faiscas(c.el);[784,988,1175].forEach((f,k)=>setTimeout(()=>snd(f,.16,'triangle'),k*70));
   setTimeout(()=>{
     if(G!==g)return;
     c.box=b.next||null;c.el.classList.remove('closing');paintCard(b.idx);
@@ -1864,6 +1880,10 @@ function screenOf(it){
   return {x:r.left-a.left+(v.x+1)/2*r.width,y:r.top-a.top+(1-v.y)/2*r.height};
 }
 const roomFor=cat=>G.boxes.findIndex(b=>b&&!b.locked&&b.cat===cat&&b.count<b.need);
+/* "Menos festa": desliga confete, faíscas e o voo em arco. Liga sozinho se o aparelho pede menos movimento. */
+function calmo(){try{const v=localStorage.getItem('tnl-calmo');return v?v==='1':matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+function calmoAplica(){$('app').classList.toggle('calmo',calmo())}
+calmoAplica();
 function buzz(){try{if(navigator.vibrate)navigator.vibrate(8);else if($('hapt'))$('hapt').click()}catch(e){}}
 let COVM=null;
 function covMat(){if(!COVM){COVM=new T.MeshToonMaterial({color:lin('#dcc39a'),gradientMap:grad()});const d=new T.MeshToonMaterial({color:lin('#b8a384'),gradientMap:grad()});COVM.userData.dim=d;d.userData.base=COVM}return COVM}
@@ -1897,7 +1917,7 @@ function takeItem(it,forced){
   else{
     if(!forced&&G.items.some(q=>q!==it&&q.state==='scene'&&!q.cover&&!q.esc&&!blocked(q)&&roomFor(CATOF[q.kind])>=0))G.err=(G.err||0)+1;
     if(G.temp.length+1>=G.slots-1)setTimeout(()=>G&&!G.over&&unlockAll(-1),50);
-    G.temp.push(it);it.state='temp';it.vis=false;renderShelf();snd(220,.12,'triangle',.06);if(!S.viuPrat){S.viuPrat=1;toast('Nenhuma caixa pediu esse: ele espera na prateleira. Se ela lotar, a fase acaba.',6000)}
+    G.temp.push(it);it.state='temp';it.vis=false;G.pico=Math.max(G.pico||0,G.temp.length);renderShelf();snd(220,.12,'triangle',.06);if(!S.viuPrat){S.viuPrat=1;toast('Nenhuma caixa pediu esse: ele espera na prateleira. Se ela lotar, a fase acaba.',6000)}
     fly(from,$('shelf').children[Math.min(G.temp.length,G.slots)-1],thumb(it.kind,it.v,it.md),()=>{it.vis=true;renderShelf()});
   }
   if(parDele&&parDele.state==='scene')takeItem(parDele,true);
@@ -2000,6 +2020,9 @@ function useBoost(k){
     ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(ptrs.size===1){moved=0;downT=Date.now()}else{moved=99;pd=0}
   });
+  cv.addEventListener('pointerdown',e=>{if(ptrs.size===1)aperta(e.clientX,e.clientY);else solta2()});
+  cv.addEventListener('pointermove',()=>{if(APERT&&moved>8)solta2()});
+  cv.addEventListener('pointerup',solta2);cv.addEventListener('pointercancel',solta2);
   cv.addEventListener('pointermove',e=>{
     const p=ptrs.get(e.pointerId);if(!p||!G)return;
     const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
@@ -2070,6 +2093,20 @@ function moveCat(){
 }
 function useKey(k){const ch=k.alvo;k.state='gone';if(k.body)G.world.removeBody(k.body);k.body=null;snd(880,.12,'triangle');buzz();G.last=Date.now();
   tween(320,q=>{k.g.scale.setScalar(Math.max(.01,1-q));E.dirty=true},()=>{E.scene.remove(k.g);if(ch){ch.needKey=false;openBau(ch)}},true)}
+function anelToque(cx,cy){const a=$('app').getBoundingClientRect(),e=document.createElement('i');e.className='ring';e.style.left=(cx-a.left)+'px';e.style.top=(cy-a.top)+'px';$('app').appendChild(e);setTimeout(()=>e.remove(),340)}
+/* O que está debaixo do dedo (mesma conta do toque). */
+function hitAt(cx,cy){
+  const r=$('gl').getBoundingClientRect();
+  E.ray.setFromCamera({x:(cx-r.left)/r.width*2-1,y:-(cy-r.top)/r.height*2+1},E.cam);
+  const live=G.items.filter(it=>it.state==='scene'||it.state==='bau'||it.state==='chave'),solid=G.R.occ.filter(o=>o.visible&&o.parent.visible);
+  let hit=E.ray.intersectObjects(solid.concat(...live.map(it=>it.meshes)),false)[0];
+  if(!hit||!hit.object.userData.item){const soft=E.ray.intersectObjects(live.map(it=>it.hit),false)[0];if(soft&&(!hit||soft.distance<hit.distance))hit=soft}
+  return hit||null;
+}
+/* Ao encostar o dedo, o objeto afunda um pouco; volta ao soltar. */
+let APERT=null;
+function solta2(){if(APERT){const it=APERT;APERT=null;if(it.m)it.m.scale.setScalar(it.sc);E.dirty=true}}
+function aperta(cx,cy){solta2();if(!G||G.over||!G.ready)return;try{const h=hitAt(cx,cy),it=h&&h.object.userData.item;if(it&&it.state==='scene'&&it.m&&it.sc){APERT=it;it.m.scale.setScalar(it.sc*.88);E.dirty=true}}catch(e){}}
 function tapAt(cx,cy){
   if(!G||G.over)return;
   const r=$('gl').getBoundingClientRect();
@@ -2081,8 +2118,9 @@ function tapAt(cx,cy){
     const soft=E.ray.intersectObjects(live.map(it=>it.hit),false)[0];
     if(soft&&(!hit||soft.distance<hit.distance))hit=soft;
   }
-  if(!hit)return;
+  if(!hit){anelToque(cx,cy);return}
   const u=hit.object.userData;
+  if(!u.item&&!u.door&&!(u.gato&&G.R.gatoAt))anelToque(cx,cy);
   if(u.gato&&G.R.gatoAt){moveCat();return}
   if(u.item){if(u.item.state==='chave')useKey(u.item);else if(u.item.state==='bau')openBau(u.item);else if(u.item.cont&&!G.R.cont.open)openCont(G.R.cont);else takeItem(u.item)}
   else if(u.door)openCont(u.door);
@@ -2093,6 +2131,7 @@ function tapAt(cx,cy){
 function gatoFoto(){try{const c=G.R.cat.clone();c.position.set(-.04,-.02,0);c.rotation.set(0,-.3,0);c.scale.setScalar(.86);E.tScene.add(c);E.tR.setClearColor(0,0);E.tR.setSize(360,360,false);E.tR.render(E.tScene,E.tCam);const u=E.tR.domElement.toDataURL();E.tScene.remove(c);return u}catch(e){return ''}}
 function win(){
   G.over=true;clearInterval(timer);
+  const tot0=feitasTot(),nova=G.L.mode==='journey'&&!S.levels[G.L.id];
   const L=G.L,NT=nota(),tempo=elapsed(),stars=L.mode==='secret'||L.mode==='zen'||L.bonus?3:NT.patas;
   const bcx=G.bfim!=null?G.bfim:(G.closed||0);let coins=L.bonus?8+bcx*4:10+stars*5;if(L.mode==='secret'&&!S.levels[L.id])coins*=3;if(L.mode==='daily')coins+=15;
   S.coins+=coins;delete PERD[L.id];meioApaga();cadAnota(L,2);
@@ -2103,6 +2142,12 @@ function win(){
   let recK=null;S.rec=S.rec||{};if(L.mode==='journey'){if(feitasTot()>=ROOMS.length*PER_ROOM&&!S.rec.fim){recK='fim';S.rec.fim=1;if(!S.rec[L.room])S.rec[L.room]=1}else if(feitas(L.room)>=PER_ROOM&&!S.rec[L.room]){recK=L.room;S.rec[L.room]=1}}
   if(recK!=null)['undo','magnet','hint','slot'].forEach(k=>S.boost[k]++);
   save();
+  /* O que chegou nesta fase e o que está a uma fase de distância (uma linha só). */
+  let chegou='',pend='';
+  if(L.mode==='journey'){const tot=feitasTot();
+    if(nova&&tot>tot0){if(tot%6===0&&tot/6<=DISCOS.length)chegou='<p><b>Disco novo na estante: '+DISCOS[tot/6-1][1]+'.</b></p>';else if(tot%6===3&&ENVELOPES[(tot-3)/6])chegou=envHTML((tot-3)/6)}
+    if(!chegou&&recK==null&&tot<ROOMS.length*PER_ROOM){if(feitas(L.room)===PER_ROOM-1)pend='Falta 1 fase para fechar '+['a','o','a','o','o','o'][L.room]+' '+ROOMS[L.room].name+'.';else if((tot+1)%6===0)pend='Falta 1 fase para o próximo disco.';else if((tot+1)%6===3&&ENVELOPES[(tot-2)/6])pend='Falta 1 fase para o próximo envelope.'}}
+  const porFio=L.mode==='journey'&&!L.bonus&&(G.pico||0)>=G.slots-1;
   let next=null;
   if(L.mode==='journey'){const j=L.j+1;if(j<PER_ROOM)next=journeyLevel(L.room,j);else if(L.room+1<ROOMS.length)next=journeyLevel(L.room+1,0)}
   if(L.mode==='zen')next=zenLevel();
@@ -2118,9 +2163,9 @@ function win(){
     [523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.18,'triangle'),i*110));
     for(let i=0;i<46;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'%';c.style.background=['#ffc93c','#ff6f7d','#58c2a4','#4aa3df','#b48cf0'][i%5];c.style.animationDelay=Math.random()*.5+'s';$('app').appendChild(c);setTimeout(()=>c.remove(),2600)}
     modal('<h3>'+(L.mode==='secret'?'Segredo arrumado!':'Tudo no lugar!')+'</h3>'+
-    '<div class="gatoimg m'+stars+'"><img alt="" src="'+gatoFoto()+'">'+(stars===3?'<i>♥</i><i>♥</i><i>♥</i>':stars===2?'<i>♪</i><i>♪</i>':'<i>♪</i>')+'</div><p><b>'+pick([['Deu trabalho, mas ficou tudo no lugar.','O gatinho ajudou do jeito dele. Ficou arrumado!','O gatinho ficou de olho e aprovou.'],['O gatinho gostou!','Ficou um capricho.','O gatinho já escolheu onde deitar.','Cheirinho de casa arrumada.'],['O gatinho está ronronando de orgulho!','Impecável. O gatinho nem acredita.','Nenhum fio fora do lugar!','O gatinho quer morar aqui.','Arrumação de revista!']][stars-1],Math.random)+'</b></p>'+
+    '<div class="gatoimg m'+stars+'"><img alt="" src="'+gatoFoto()+'">'+(stars===3?'<i>♥</i><i>♥</i><i>♥</i>':stars===2?'<i>♪</i><i>♪</i>':'<i>♪</i>')+'</div><p><b>'+(porFio?'Por um fio! A prateleira quase encheu e você virou o jogo.':pick([['Deu trabalho, mas ficou tudo no lugar.','O gatinho ajudou do jeito dele. Ficou arrumado!','O gatinho ficou de olho e aprovou.'],['O gatinho gostou!','Ficou um capricho.','O gatinho já escolheu onde deitar.','Cheirinho de casa arrumada.'],['O gatinho está ronronando de orgulho!','Impecável. O gatinho nem acredita.','Nenhum fio fora do lugar!','O gatinho quer morar aqui.','Arrumação de revista!']][stars-1],Math.random))+'</b></p>'+
     '<div class="placar"><span>Erros<b>'+(G.err||0)+'</b></span><span>Nota<b class="nt">'+NT.g+'</b></span></div>'+
-    (L.bonus?'<p><b>Fase bônus: '+bcx+' caixas fechadas dentro do tempo.</b></p>':'')+(recK!=null?'<div class="recado"><b>'+recTit(recK)+'</b>'+RECADOS[recK]+'</div>':'')+'<p>Você ganhou '+coins+' moedas'+(L.mode==='secret'?', um ímã e duas lupas':'')+'.</p>'+(recK!=null?'<p><small>Presente do cômodo fechado: +1 de cada ajuda.</small></p>':'')+(L.mode==='journey'?'<p><small>'+ROOMS[L.room].name+': '+feitas(L.room)+' de '+PER_ROOM+' fases · saldo '+(rico()?'∞':S.coins)+' moedas</small></p>':''),
+    (L.bonus?'<p><b>Fase bônus: '+bcx+' caixas fechadas dentro do tempo.</b></p>':'')+(recK!=null?'<div class="recado"><b>'+recTit(recK)+'</b>'+RECADOS[recK]+'</div>':'')+chegou+'<p>Você ganhou '+coins+' moedas'+(L.mode==='secret'?', um ímã e duas lupas':'')+'.</p>'+(recK!=null?'<p><small>Presente do cômodo fechado: +1 de cada ajuda.</small></p>':'')+(L.mode==='journey'?(pend?'<p><small><b>'+pend+'</b></small></p>':'<p><small>'+ROOMS[L.room].name+': '+feitas(L.room)+' de '+PER_ROOM+' fases · saldo '+(rico()?'∞':S.coins)+' moedas</small></p>'):''),
     [next&&[L.mode==='zen'?'Outro cômodo':'Próxima fase',()=>startLevel(next),1],['Ver a casa',goHome,!next]]);
   };setTimeout(fim,2900);setTimeout(()=>{if(!feito&&G===g)document.addEventListener('click',fim)},500);
 }
@@ -2158,6 +2203,7 @@ $('pauseBtn').onclick=()=>{
     ['Continuar',volta,1],
     [camFree()?'Câmera livre · trocar para fixa':'Câmera fixa · trocar para livre',()=>{$('camBtn').click();volta()}],
     ['Som: '+(S.sound?'ligado':'desligado')+' · trocar',()=>{S.sound=!S.sound;saveLocal();volta();snd(660)}],
+    [calmo()?'Menos festa: ligado · trocar':'Menos festa: desligado · trocar',()=>{try{localStorage.setItem('tnl-calmo',calmo()?'0':'1')}catch(e){}calmoAplica();volta();toast(calmo()?'Menos festa: sem confete nem faíscas.':'Festa completa de volta.')}],
     ['Recomeçar a fase',()=>conf('Recomeçar a fase?',()=>startLevel(G.L))],['Ver a casa',()=>conf('Sair da fase?',goHome)]]);
 };
 document.querySelectorAll('.boost').forEach(b=>b.onclick=()=>useBoost(b.dataset.b));
