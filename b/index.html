@@ -1617,7 +1617,7 @@ function startLevelNow(L){
   let items,world=null;
   if(C){
     world=makeWorld(R);
-    const rc=R.cont?R.cont.rect:{x:99,z:99,w:0,d:0},hf=colliders(R),used={},inCab=L.cont?shuffled(R.cont.spots,r).slice(0,Math.floor(list.length*.14)):[],all=shuffled(colliders(R).open.filter(c=>!(Math.abs(c.x-rc.x)<rc.w/2+.6&&Math.abs(c.z-rc.z)<rc.d/2+.6)),r),V2=view2d(),open=all.filter(c=>{const dx=c.x-V2.tx,dz=c.z-V2.tz,sx=dx*Math.cos(V2.yaw)-dz*Math.sin(V2.yaw),sy=-(dx*Math.sin(V2.yaw)+dz*Math.cos(V2.yaw))*Math.sin(V2.pitch)+(c.h-.4)*Math.cos(V2.pitch);return Math.abs(sx)<V2.W*.82&&sy>-V2.Hh*.66&&sy<V2.Hh*.32}),kp={};
+    const rc=R.cont?R.cont.rect:{x:99,z:99,w:0,d:0},hf=colliders(R),used={},inCab=L.cont?shuffled(R.cont.spots,r).slice(0,Math.floor(list.length*.14)):[],all=shuffled(colliders(R).open.filter(c=>(c.h||0)<1.35&&!(Math.abs(c.x-rc.x)<rc.w/2+.6&&Math.abs(c.z-rc.z)<rc.d/2+.6)),r),V2=view2d(),open=all.filter(c=>{const dx=c.x-V2.tx,dz=c.z-V2.tz,sx=dx*Math.cos(V2.yaw)-dz*Math.sin(V2.yaw),sy=-(dx*Math.sin(V2.yaw)+dz*Math.cos(V2.yaw))*Math.sin(V2.pitch)+(c.h-.4)*Math.cos(V2.pitch);return Math.abs(sx)<V2.W*.82&&sy>-V2.Hh*.66&&sy<V2.Hh*.32}),kp={};
     items=list.map((k,i)=>{
       if(i<inCab.length){const s=inCab[i];return spawn(k,{x:s.x,y:s.y,z:s.z,small:true,cont:true},r)}
       const a=ANCH[L.room][k],inRc=(x,z)=>Math.abs(x-rc.x)<rc.w/2+.6&&Math.abs(z-rc.z)<rc.d/2+.6;let x,z,ok=false,esc=false;
@@ -2154,7 +2154,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312148';
+const VERSAO='202612312150';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
