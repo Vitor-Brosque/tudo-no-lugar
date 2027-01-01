@@ -99,7 +99,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
   display:flex;justify-content:space-between;gap:8px;align-items:center}
 .secret.open{border:0;background:var(--ink);color:#fff}
 .secret:disabled{cursor:default;color:var(--ink-soft)}
-.xgato{display:flex;gap:12px;align-items:center}.xgato img{width:124px;height:124px;flex:none}
+.xgato{display:flex;gap:12px;align-items:center}.xgato{flex-direction:column}.xgato img{width:210px;height:210px;flex:none}
 .xbuy{display:flex;flex-wrap:wrap;gap:8px}.xbuy button{border:0;border-radius:14px;padding:8px 10px;background:#fff1d6;color:inherit;font:inherit;font-size:13px;box-shadow:0 2px 0 var(--line)}.xbuy button.tem{background:#d9f2e8}
 .pomar{width:100%;border-radius:14px;display:block}
 .discos{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.discos img,.discos span{width:100%;aspect-ratio:1;border-radius:8px;display:grid;place-items:center;background:#eadfca;color:#a89a80;font-size:11px;text-align:center}
@@ -2130,7 +2130,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312126';
+const VERSAO='202612312129';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
