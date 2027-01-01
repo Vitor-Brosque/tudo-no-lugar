@@ -155,7 +155,8 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 .bx.k3{background:#b88a5f repeating-linear-gradient(0deg,rgba(60,30,10,.16) 0 2px,transparent 2px 24px);box-shadow:0 5px 0 #8a6038;border-radius:6px}
 .bx.k3::before,.bx.k3::after{background:#cfa277;border-radius:3px 3px 0 0}
 .bx .nm{font-family:var(--display);font-weight:600;font-size:10.5px;color:#4a2f18;line-height:1.05;white-space:normal;text-align:center;max-width:96%}
-.bx .cnt{background:#fff8ec;border-radius:99px;padding:0 8px;font-size:12px;color:#4a2f18;font-variant-numeric:tabular-nums}
+.bx .vg{display:flex;gap:4px;justify-content:center;min-height:10px}.bx .vg i{width:10px;height:10px;border-radius:50%;background:rgba(74,47,24,.22);box-shadow:inset 0 1px 1px rgba(0,0,0,.2)}.bx .vg i.on{background:#fff8ec;box-shadow:0 0 0 2px #ffc93c}.bx.empty .vg{display:none}
+.bx .cnt{display:none}.bx .cnt{background:#fff8ec;border-radius:99px;padding:0 8px;font-size:12px;color:#4a2f18;font-variant-numeric:tabular-nums}
 .bx.closing{transform:translateY(-130%) rotate(-4deg);opacity:0}
 .bx.closing::before{transform:skewX(0) translateX(4%)}
 .bx.closing::after{transform:skewX(0) translateX(-4%)}
@@ -258,7 +259,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701012040';
+const VERSAO='202701012057';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -1714,7 +1715,8 @@ function meioMonta(){
 function meioFalhou(){meioApaga();const L2=Object.assign({},G.L);delete L2.resume;toast('Não deu para continuar de onde parou. A fase recomeça.',3500);startLevelNow(L2)}
 addEventListener('pagehide',meioGrava);document.addEventListener('visibilitychange',()=>{if(document.hidden)meioGrava()});
 /* Derrotas seguidas em cada fase, só na memória. Depois de uma derrota, a fase de 2 caixas volta com 3. */
-const PERD={};
+const PERDK='tnl-perd',PERD=(()=>{try{const p=JSON.parse(localStorage.getItem(PERDK)||'{}');return p&&typeof p==='object'?p:{}}catch(e){return {}}})();
+function perdGrava(){try{localStorage.setItem(PERDK,JSON.stringify(PERD))}catch(e){}}
 function startLevel(L){
   if(L.resume||L.retry){L=Object.assign({},L);delete L.resume;delete L.retry}meioApaga();
   cadAnota(L,0);
@@ -1775,7 +1777,7 @@ function startLevelNow(L){
   if(L.resume&&!meioTira(L.resume)){meioFalhou();return}
   show('play');$('lvName').textContent=L.name;$('meter').textContent='';
   const bw=$('boxes');bw.textContent='';bw.classList.toggle('duas',L.active<=2);cards=[];
-  for(let i=0;i<L.active;i++){G.boxes.push(null);const el=document.createElement('div');el.className='bx empty';el.innerHTML='<div class="cad"></div><div class="label"><img alt=""></div><div class="nm"></div><div class="cnt"></div><div class="bar"><i></i></div>';bw.appendChild(el);cards.push({el,box:null});el.onclick=()=>pickBox(i)}
+  for(let i=0;i<L.active;i++){G.boxes.push(null);const el=document.createElement('div');el.className='bx empty';el.innerHTML='<div class="cad"></div><div class="label"><img alt=""></div><div class="nm"></div><div class="cnt"></div><div class="vg"></div><div class="bar"><i></i></div>';bw.appendChild(el);cards.push({el,box:null});el.onclick=()=>pickBox(i)}
   $('next').textContent='';renderShelf();renderBoosts();
   const tip=$('tip');
   tip.textContent=L.tip||'';
@@ -1850,6 +1852,7 @@ function paintCard(i){
   if(!b)return;
   el.classList.toggle('k1',b.need<=3);el.classList.toggle('k3',b.need>=5);el.style.flexGrow=b.need<=3?.82:b.need>=5?1.2:1;el.querySelector('.bar i').style.width=(100*b.shown/b.need)+'%';
   el.querySelector('img').src=catThumb(b.cat);el.querySelector('.label').classList.toggle('multi',CATS[b.cat].kinds.filter(k=>ROOMS[G.L.room].kinds.includes(k)||CORK.includes(k)).length>1);el.querySelector('.nm').textContent=CATS[b.cat].name;el.querySelector('.cnt').textContent=b.shown+'/'+b.need;
+  {const vg=el.querySelector('.vg');if(vg){let h='';for(let k=0;k<b.need;k++)h+='<i'+(k<b.shown?' class="on"':'')+'></i>';vg.innerHTML=h}}
   el.setAttribute('aria-label','Caixa de '+CATS[b.cat].name+', '+b.shown+' de '+b.need);
 }
 function renderNext(){
@@ -2165,7 +2168,7 @@ function win(){
   const tot0=feitasTot(),nova=G.L.mode==='journey'&&!S.levels[G.L.id];
   const L=G.L,NT=nota(),tempo=elapsed(),stars=L.mode==='secret'||L.mode==='zen'||L.bonus?3:NT.patas;
   const bcx=G.bfim!=null?G.bfim:(G.closed||0);let coins=L.bonus?8+bcx*4:10+stars*5;if(L.mode==='secret'&&!S.levels[L.id])coins*=3;if(L.mode==='daily')coins+=15;
-  S.coins+=coins;delete PERD[L.id];meioApaga();cadAnota(L,2);
+  S.coins+=coins;delete PERD[L.id];perdGrava();meioApaga();cadAnota(L,2);
   if(L.mode==='zen')S.zen++;
   else if(L.mode==='daily'){const dia=/^d-\d{4}-\d\d-\d\d$/.test(L.id)?L.id.slice(2):today();S.daily[dia]=Math.max(S.daily[dia]||0,stars)}
   else S.levels[L.id]=Math.max(S.levels[L.id]||0,stars);
@@ -2176,8 +2179,9 @@ function win(){
   /* O que chegou nesta fase e o que está a uma fase de distância (uma linha só). */
   let chegou='',pend='';
   if(L.mode==='journey'){const tot=feitasTot();
-    if(nova&&tot>tot0){if(tot%6===0&&tot/6<=DISCOS.length)chegou='<p><b>Disco novo na estante: '+DISCOS[tot/6-1][1]+'.</b></p>';else if(tot%6===3&&ENVELOPES[(tot-3)/6])chegou=envHTML((tot-3)/6)}
-    if(!chegou&&recK==null&&tot<ROOMS.length*PER_ROOM){if(feitas(L.room)===PER_ROOM-1)pend='Falta 1 fase para fechar '+['a','o','a','o','o','o'][L.room]+' '+ROOMS[L.room].name+'.';else if((tot+1)%6===0)pend='Falta 1 fase para o próximo disco.';else if((tot+1)%6===3&&ENVELOPES[(tot-2)/6])pend='Falta 1 fase para o próximo envelope.'}}
+    if(nova&&tot>tot0){if(tot%6===0&&tot/6<=DISCOS.length)chegou='<p><b>Disco novo na estante: '+DISCOS[tot/6-1][1]+'.</b></p>';else if(tot%6===3&&ENVELOPES[(tot-3)/6])chegou=envHTML((tot-3)/6);
+      else if(tot%6===3){S.gato=S.gato||{};const q=ACESS.find(x=>!S.gato[x[0]]);if(q){S.gato[q[0]]=1;save();chegou='<p><b>O gatinho achou uma coisa dele: '+q[1].toLowerCase()+'.</b><br><small>Está com ele, na tela da casa.</small></p>'}}}
+    if(!chegou&&recK==null&&tot<ROOMS.length*PER_ROOM){if(feitas(L.room)===PER_ROOM-1)pend='Falta 1 fase para fechar '+['a','o','a','o','o','o'][L.room]+' '+ROOMS[L.room].name+'.';else if((tot+1)%6===0)pend='Falta 1 fase para o próximo disco.';else if((tot+1)%6===3&&ENVELOPES[(tot-2)/6])pend='Falta 1 fase para o próximo envelope.';else if((tot+1)%6===3&&ACESS.some(x=>!(S.gato||{})[x[0]]))pend='Falta 1 fase para o gatinho achar uma coisa dele.'}}
   const porFio=L.mode==='journey'&&!L.bonus&&(G.pico||0)>=G.slots-1;
   let next=null;
   if(L.mode==='journey'){const j=L.j+1;if(j<PER_ROOM)next=journeyLevel(L.room,j);else if(L.room+1<ROOMS.length)next=journeyLevel(L.room+1,0)}
@@ -2205,7 +2209,7 @@ function lose(why){
   G.over=true;clearInterval(timer);snd(262,.3,'sine',.06);$('shelf').classList.remove('quase');$('shelf').classList.add('warn');
   setTimeout(()=>$('shelf').classList.remove('warn'),1100);
   const btns=[],g=G;
-  const contaPerda=()=>{if(!g.perdaContada){g.perdaContada=1;PERD[g.L.id]=(PERD[g.L.id]||0)+1;if(why==='full')cadAnota(g.L,1)}};
+  const contaPerda=()=>{if(!g.perdaContada){g.perdaContada=1;PERD[g.L.id]=(PERD[g.L.id]||0)+1;perdGrava();if(why==='full')cadAnota(g.L,1)}};
   if(why!=='full'||G.revived)contaPerda();
   /* quantos ainda estavam no cômodo (sem contar os da prateleira) */
   const falta=G.kq.reduce((s,b)=>s+b.need,0)-G.items.filter(it=>it.state==='out').length-G.temp.length;
