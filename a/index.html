@@ -250,7 +250,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701011949';
+const VERSAO='202701011955';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -1637,9 +1637,53 @@ function renderHome(){
 let G=null,timer=null,cards=[];
 /* A caixa nova nunca pede o mesmo objeto de outra caixa que já está aberta. */
 const mkBox=(q,i)=>{if(!q.length)return null;let j=q.findIndex(b=>!(G&&G.boxes.some((x,k)=>x&&k!==i&&x.cat===b.cat)));if(j<0)j=0;return Object.assign({count:0,shown:0,pending:[],idx:i},q.splice(j,1)[0])};
+/* Fase guardada no meio (versão barata). Guarda, numa chave própria deste aparelho, quais objetos já foram para as caixas
+   e como as caixas estavam. Ao voltar, o cômodo é montado de novo, esses objetos não aparecem, e o que estava na
+   prateleira volta para o cômodo. Se qualquer conta não fechar, a fase recomeça do zero, sem erro. */
+const MEIOK='tnl-meio';
+function meioApaga(){try{localStorage.removeItem(MEIOK)}catch(e){}}
+function meioGrava(){
+  if(!G||!G.ready||G.over||G.L.mode!=='journey'||G.L.bonus)return;
+  const out=[];G.items.forEach((it,i)=>{if(it.state==='out')out.push([i,it.kind])});
+  if(!out.length)return;
+  const L=Object.assign({},G.L);delete L.resume;
+  try{localStorage.setItem(MEIOK,JSON.stringify({v2d:typeof view2d==='function',L,out,boxes:G.boxes.map(b=>b&&[b.cat,b.need,b.count]),queue:G.queue.map(b=>[b.cat,b.need]),slots:G.slots,err:G.err||0,closed:G.closed||0,revived:!!G.revived}))}catch(e){}
+}
+function meioLer(){try{const m=JSON.parse(localStorage.getItem(MEIOK)||'null');return m&&m.L&&m.L.mode==='journey'&&m.v2d===(typeof view2d==='function')&&Array.isArray(m.out)&&Array.isArray(m.boxes)&&Array.isArray(m.queue)?m:null}catch(e){return null}}
+function meioSome(x){x.state='gone';if(x.body){G.world.remove(x.body);x.body=null}if(x.g)E.scene.remove(x.g);if(x.furn&&x.furn.mark){x.furn.w.remove(x.furn.mark);x.furn.mark=null}
+  G.items.forEach(k=>{if(k.state==='chave'&&k.alvo===x)meioSome(k)})}
+/* Tira do cômodo recém-montado os objetos que já estavam guardados. Devolve false se algo não bate. */
+function meioTira(m){
+  const its=G.items;
+  for(const o of m.out){if(!its[o[0]]||its[o[0]].kind!==o[1]||CATOF[o[1]]==null)return false}
+  for(const o of m.out){const it=its[o[0]];
+    if(it.state==='scene'){if(it.par)desamarra(it);E.scene.remove(it.g);if(it.body)G.world.remove(it.body);it.cover=false;it.state='out'}
+    else if(it.state==='hidden'){it.state='out';
+      const ch=its.find(c=>c.inner&&c.inner.includes(it));
+      if(ch){ch.inner=ch.inner.filter(h=>h!==it);if(!ch.inner.length)meioSome(ch)}
+      const reg=its.find(c=>c.regar&&c.regar.some(b=>b.h===it));
+      if(reg){const b=reg.regar.find(b=>b.h===it);reg.regar=reg.regar.filter(x=>x!==b);meioSome(b);if(!reg.regar.length)meioSome(reg)}
+    }else return false}
+  const resta=its.filter(it=>(it.state==='scene'||it.state==='hidden')&&CATOF[it.kind]!=null).length,
+    pede=m.boxes.filter(Boolean).reduce((s,b)=>s+b[1]-b[2],0)+m.queue.reduce((s,b)=>s+b[1],0);
+  if(resta!==pede||m.boxes.filter(Boolean).some(b=>!CATS[b[0]]||b[2]>=b[1])||m.queue.some(b=>!CATS[b[0]]))return false;
+  G.slots=Math.min(7,Math.max(5,m.slots||5));G.err=m.err||0;G.closed=m.closed||0;G.revived=!!m.revived;return true;
+}
+/* Depois da queda: recoloca as caixas como estavam, conferindo que a fase ainda fecha. */
+function meioMonta(){
+  const m=G.L.resume,bx=m.boxes.filter(Boolean);let qq=m.queue.slice(),ok=false;
+  for(let t=0;t<60&&!ok;t++){if(t)qq=shuffled(m.queue,Math.random);ok=solvableNow(bx.map(b=>({cat:b[0],need:b[1]-b[2]})).concat(qq.map(b=>({cat:b[0],need:b[1]}))))}
+  if(!ok)return false;
+  G.queue=qq.map(b=>({cat:b[0],need:b[1]}));
+  cards.forEach((c,i)=>{const s=bx[i],b=s?{cat:s[0],need:s[1],count:s[2],shown:s[2],pending:[],idx:i}:null;G.boxes[i]=b;c.box=b;paintCard(i)});
+  return true;
+}
+function meioFalhou(){meioApaga();const L2=Object.assign({},G.L);delete L2.resume;toast('Não deu para continuar de onde parou. A fase recomeça.',3500);startLevelNow(L2)}
+addEventListener('pagehide',meioGrava);document.addEventListener('visibilitychange',()=>{if(document.hidden)meioGrava()});
 /* Derrotas seguidas em cada fase, só na memória. Depois de uma derrota, a fase de 2 caixas volta com 3. */
 const PERD={};
 function startLevel(L){
+  if(L.resume){L=Object.assign({},L);delete L.resume}meioApaga();
   cadAnota(L,0);
   if(PERD[L.id]&&L.active<3)L=Object.assign({},L,{active:3});
   if(!E.R){toast('Este navegador não abriu o 3D. Tente atualizar a página.');return}
@@ -1695,6 +1739,7 @@ function startLevelNow(L){
   {const pc=L.cover||0,pd=L.dust||0;if(pc+pd>0)items.forEach(it=>{if(it.state==='scene'&&it.body){const q=r();if(q<pc)cover(it);else if(q<pc+pd)cover(it,1)}})}
   items.forEach(it=>E.scene.add(it.g));E.sd=true;
   G={L,R,items,world,kq,queue:[],boxes:[],temp:[],slots:L.slots,t0:Date.now(),born:performance.now(),ready:false,paused:0,pauseAt:0,over:false,revived:false,last:Date.now()};
+  if(L.resume&&!meioTira(L.resume)){meioFalhou();return}
   show('play');$('lvName').textContent=L.name;$('meter').textContent='';
   const bw=$('boxes');bw.textContent='';bw.classList.toggle('duas',L.active<=2);cards=[];
   for(let i=0;i<L.active;i++){G.boxes.push(null);const el=document.createElement('div');el.className='bx empty';el.innerHTML='<div class="cad"></div><div class="label"><img alt=""></div><div class="nm"></div><div class="cnt"></div><div class="bar"><i></i></div>';bw.appendChild(el);cards.push({el,box:null});el.onclick=()=>pickBox(i)}
@@ -1714,12 +1759,14 @@ function finalize(){
   if(!G||G.ready)return;
   G.ready=true;G.blk=new Map(G.items.filter(it=>it.state==='scene').map(it=>[it,blockers(it)]));
   const spread=a=>{const pool=a.slice(),out=[];while(pool.length){const last=out.slice(-G.L.active).map(b=>b.cat);let i=pool.findIndex(b=>!last.includes(b.cat));if(i<0)i=0;out.push(pool.splice(i,1)[0])}return out};
+  if(G.L.resume){if(!meioMonta()){meioFalhou();return}}else{
   let q=G.kq,achou=false;for(let t=0;t<80&&!achou;t++){q=spread(shuffled(G.kq,Math.random));achou=solvableNow(q)}
   /* Nenhuma das 80 ordens tem solução: conta e sorteia a fase de novo, no máximo 2 vezes, em vez de entregar fase impossível. */
   if(!achou){try{localStorage.setItem('tnl-sem-solucao',(+localStorage.getItem('tnl-sem-solucao')||0)+1)}catch(e){}
     if((G.L.retry||0)<2){const L=Object.assign({},G.L,{seed:(G.L.seed||0)+7919,retry:(G.L.retry||0)+1});toast('Arrumando a fase de novo…');startLevelNow(L);return}}
   G.queue=q.map(b=>({cat:b.cat,need:b.need}));
   cards.forEach((c,i)=>{const b=mkBox(G.queue,i);G.boxes[i]=b;c.box=b;paintCard(i);c.el.classList.remove('enter');void c.el.offsetWidth;c.el.classList.add('enter')});
+  }
   renderNext();G.t0=Date.now();G.paused=0;G.last=Date.now();snd(700,.12,'triangle');tick();G.moved=false;refreshLocks();
   /* Aparelho lento: se a queda rodou abaixo de ~33 quadros por segundo, baixa a nitidez só até fechar o jogo (não grava). */
   if(G.fn>20&&G.ft/G.fn>.034&&E.pr>1.5){E.pr=Math.max(1.5,E.pr-.5);E.R.setPixelRatio(E.pr);resizeGL()}
@@ -1853,7 +1900,7 @@ function takeItem(it,forced){
     fly(from,$('shelf').children[Math.min(G.temp.length,G.slots)-1],thumb(it.kind,it.v,it.md),()=>{it.vis=true;renderShelf()});
   }
   if(parDele&&parDele.state==='scene')takeItem(parDele,true);
-  updateHandles();if(!forced)checkEnd();
+  updateHandles();if(!forced){checkEnd();meioGrava()}
 }
 /* Cadeado: a caixa trancada não recebe nada até outra caixa encher. Se a prateleira estiver quase cheia, o cadeado abre sozinho (nunca vira beco sem saída). */
 function unlockAll(skip){G.boxes.forEach((b,k)=>{if(!b||!b.locked||k===skip)return;b.locked=false;snd(700,.1,'triangle');if(cards[k].box===b)paintCard(k);
@@ -2047,7 +2094,7 @@ function win(){
   G.over=true;clearInterval(timer);
   const L=G.L,NT=nota(),tempo=elapsed(),stars=L.mode==='secret'||L.mode==='zen'||L.bonus?3:NT.patas;
   const bcx=G.bfim!=null?G.bfim:(G.closed||0);let coins=L.bonus?8+bcx*4:10+stars*5;if(L.mode==='secret'&&!S.levels[L.id])coins*=3;if(L.mode==='daily')coins+=15;
-  S.coins+=coins;delete PERD[L.id];cadAnota(L,2);
+  S.coins+=coins;delete PERD[L.id];meioApaga();cadAnota(L,2);
   if(L.mode==='zen')S.zen++;
   else if(L.mode==='daily')S.daily[today()]=Math.max(S.daily[today()]||0,stars);
   else S.levels[L.id]=Math.max(S.levels[L.id]||0,stars);
@@ -2092,7 +2139,7 @@ function lose(why){
   setTimeout(()=>G===g&&modal('<h3>'+(why==='time'?'Acabou o tempo':'A prateleira encheu')+'</h3><img alt="" src="'+gatoFoto()+'" style="width:130px;height:130px;display:block;margin:-6px auto 0"><p>'+
     (why==='time'?'O cômodo secreto fechou antes de ficar pronto.':(!G.revived?'Não coube mais nada. O gatinho devolve 3 objetos ao cômodo, de graça, uma vez por fase.':S.coins>=REVIVE_PRICE?'Não coube mais nada. Dá para devolver mais 3 objetos por '+REVIVE_PRICE+' moedas.':'Não coube mais nada. O gatinho já ajudou nesta fase; agora é tentar de novo.'))+(why==='full'&&falta>0&&falta<=6?' '+(falta===1?'Faltava 1 objeto.':'Faltavam '+falta+' objetos.'):'')+'</p>',btns),500);
 }
-function goHome(){clearInterval(timer);endScene();G=null;closeModal();renderHome()}
+function goHome(){meioApaga();clearInterval(timer);endScene();G=null;closeModal();renderHome()}
 
 /* ================= Janelas ================= */
 function modal(html,btns){
@@ -2186,6 +2233,10 @@ function start(d){
   if(!initGL())toast('Este navegador não abriu o 3D.');else requestAnimationFrame(loop);
   renderHome();cloudPull();
   /* Pede ao aparelho para não apagar o progresso sozinho. */
+  {const m=meioLer();if(m)setTimeout(()=>{if(!$('home').classList.contains('on')||$('modal').classList.contains('on'))return;
+    modal('<h3>Continuar de onde parou?</h3><p>Você saiu no meio de '+m.L.name+'. O que já estava nas caixas continua guardado; o resto volta para o cômodo.</p>',[
+      ['Continuar',()=>{closeModal();toast('Carregando o cômodo…');loadRoom(m.L.room).then(()=>startLevelNow(Object.assign({},m.L,{resume:m})))},1],
+      ['Começar a fase do zero',()=>{meioApaga();closeModal()}]])},600)}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(v=>{MED.guarda=v?'sim':'não'},()=>{})}catch(e){}
 }
 window.claude?.hot?.snapshot?.(()=>S);
