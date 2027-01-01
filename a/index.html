@@ -221,7 +221,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
     <h2>Suas conquistas</h2>
     <div id="extras"></div>
     <div id="cloud" class="cloudline"></div>
-    <div class="foot"><button id="linkBtn">Meu link</button><button id="ricoBtn">Moedas infinitas: desligadas</button><button id="sndBtn">Som: ligado</button><button id="bakBtn">Guardar progresso</button><button id="recBtn">Recuperar progresso</button><button id="resetBtn">Apagar progresso</button><span id="verTag" style="flex-basis:100%;text-align:center;padding:10px 0 4px;font-size:12px"></span></div>
+    <div class="foot"><button id="linkBtn">Meu link</button><button id="ricoBtn">Moedas infinitas: desligadas</button><button id="sndBtn">Som: ligado</button><button id="bakBtn">Guardar progresso</button><button id="recBtn">Recuperar progresso</button><button id="cadBtn">Caderno das fases</button><button id="resetBtn">Apagar progresso</button><span id="verTag" style="flex-basis:100%;text-align:center;padding:10px 0 4px;font-size:12px"></span></div>
   </section>
 
   <section id="play" class="screen">
@@ -250,7 +250,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701011946';
+const VERSAO='202701011949';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -1046,9 +1046,8 @@ function initGL(){
   if(!T)return false;
   try{
     E.R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true});
-    E.prMax=Math.min(devicePixelRatio||1,3);
-    {const cores=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||4;let saved=0;try{saved=+localStorage.getItem('tnl-nitidez')||0}catch(e){}
-     E.pr=saved?Math.min(saved,E.prMax):(cores>=6&&mem>=4?E.prMax:Math.min(E.prMax,2))}
+    /* Nitidez até 2x (Decisão 22). O valor baixo que versões antigas gravavam é apagado. */
+    E.prMax=Math.min(devicePixelRatio||1,2);E.pr=E.prMax;try{localStorage.removeItem('tnl-nitidez')}catch(e){}
     E.R.setPixelRatio(E.pr);E.R.shadowMap.enabled=true;E.R.shadowMap.type=T.PCFSoftShadowMap;E.R.shadowMap.autoUpdate=false;E.R.outputEncoding=T.sRGBEncoding;
     E.scene=new T.Scene();addLights(E.scene,true);
     E.cam=new T.OrthographicCamera(-1,1,1,-1,22,60);
@@ -1087,7 +1086,7 @@ function loop(now){
     if(E.tweens.some(t=>t.sh))E.sd=true;
     E.tweens=E.tweens.filter(t=>{const p=clamp((now-t.s)/t.d,0,1);t.f(p*(2-p),p);if(p>=1){t.end&&t.end();return false}return true});E.dirty=true;
   }
-  if(E.dirty){if(E.sd){E.R.shadowMap.needsUpdate=true;E.sd=false}E.R.render(E.scene,E.cam);E.dirty=false}
+  if(E.dirty){if(E.sd){E.R.shadowMap.needsUpdate=true;E.sd=false}E.R.render(E.scene,E.cam);E.dirty=false;medFrame(now)}
 }
 const THUMB={};
 /* figura da caixa: um tipo só mostra o objeto; uma caixa de vários tipos (legumes) mostra três deles juntos */
@@ -1641,6 +1640,7 @@ const mkBox=(q,i)=>{if(!q.length)return null;let j=q.findIndex(b=>!(G&&G.boxes.s
 /* Derrotas seguidas em cada fase, só na memória. Depois de uma derrota, a fase de 2 caixas volta com 3. */
 const PERD={};
 function startLevel(L){
+  cadAnota(L,0);
   if(PERD[L.id]&&L.active<3)L=Object.assign({},L,{active:3});
   if(!E.R){toast('Este navegador não abriu o 3D. Tente atualizar a página.');return}
   closeModal();toast('Carregando o cômodo…');loadRoom(L.room).then(()=>startLevelNow(L));
@@ -1702,7 +1702,7 @@ function startLevelNow(L){
   const tip=$('tip');
   tip.textContent=L.tip||'';
   tip.classList.toggle('off',!tip.textContent);
-  E.tx=E.tz=0;E.tweens=[];E.lt=0;camPreset();
+  E.tx=E.tz=0;E.tweens=[];E.lt=0;camPreset();medZera();MED.queda=null;
   resizeGL();
   tween(1400,p=>{E.yaw=.78+1.5*(1-p);camUpdate()});
   clearInterval(timer);timer=setInterval(tick,250);
@@ -1721,8 +1721,9 @@ function finalize(){
   G.queue=q.map(b=>({cat:b.cat,need:b.need}));
   cards.forEach((c,i)=>{const b=mkBox(G.queue,i);G.boxes[i]=b;c.box=b;paintCard(i);c.el.classList.remove('enter');void c.el.offsetWidth;c.el.classList.add('enter')});
   renderNext();G.t0=Date.now();G.paused=0;G.last=Date.now();snd(700,.12,'triangle');tick();G.moved=false;refreshLocks();
-  /* Aparelho lento: se a queda rodou abaixo de ~33 quadros por segundo, baixa a nitidez para ganhar velocidade. */
-  if(G.fn>20&&G.ft/G.fn>.034&&E.pr>1.25){E.pr=Math.max(1.25,E.pr-.5);E.R.setPixelRatio(E.pr);try{localStorage.setItem('tnl-nitidez',E.pr)}catch(e){}resizeGL()}
+  /* Aparelho lento: se a queda rodou abaixo de ~33 quadros por segundo, baixa a nitidez só até fechar o jogo (não grava). */
+  if(G.fn>20&&G.ft/G.fn>.034&&E.pr>1.5){E.pr=Math.max(1.5,E.pr-.5);E.R.setPixelRatio(E.pr);resizeGL()}
+  medQueda();
 }
 /* Joga a fase de forma simples, sem ver o futuro. Se essa jogada chega ao fim sem lotar a prateleira, a fase tem solução. */
 function solvableNow(q0){
@@ -2046,7 +2047,7 @@ function win(){
   G.over=true;clearInterval(timer);
   const L=G.L,NT=nota(),tempo=elapsed(),stars=L.mode==='secret'||L.mode==='zen'||L.bonus?3:NT.patas;
   const bcx=G.bfim!=null?G.bfim:(G.closed||0);let coins=L.bonus?8+bcx*4:10+stars*5;if(L.mode==='secret'&&!S.levels[L.id])coins*=3;if(L.mode==='daily')coins+=15;
-  S.coins+=coins;delete PERD[L.id];
+  S.coins+=coins;delete PERD[L.id];cadAnota(L,2);
   if(L.mode==='zen')S.zen++;
   else if(L.mode==='daily')S.daily[today()]=Math.max(S.daily[today()]||0,stars);
   else S.levels[L.id]=Math.max(S.levels[L.id]||0,stars);
@@ -2079,7 +2080,7 @@ function lose(why){
   G.over=true;clearInterval(timer);snd(262,.3,'sine',.06);$('shelf').classList.remove('quase');$('shelf').classList.add('warn');
   setTimeout(()=>$('shelf').classList.remove('warn'),1100);
   const btns=[],g=G;
-  if(!G.perdaContada){G.perdaContada=1;PERD[G.L.id]=(PERD[G.L.id]||0)+1}
+  if(!G.perdaContada){G.perdaContada=1;PERD[G.L.id]=(PERD[G.L.id]||0)+1;if(why==='full')cadAnota(G.L,1)}
   const falta=G.kq.reduce((s,b)=>s+b.need,0)-G.items.filter(it=>it.state==='out').length;
   if(why==='full'){
     const free=!G.revived,can=free||S.coins>=REVIVE_PRICE;
@@ -2185,7 +2186,7 @@ function start(d){
   if(!initGL())toast('Este navegador não abriu o 3D.');else requestAnimationFrame(loop);
   renderHome();cloudPull();
   /* Pede ao aparelho para não apagar o progresso sozinho. */
-  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(v=>{window.tnlGuarda=v?'sim':'não'},()=>{})}catch(e){}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(v=>{MED.guarda=v?'sim':'não'},()=>{})}catch(e){}
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
@@ -2224,6 +2225,50 @@ $('camBtn').onclick=()=>{try{localStorage.setItem('tnl-camera-livre',camFree()?'
   $('hCoins').parentNode.onclick=shop;
   show();setInterval(()=>{if(rico()&&$('home').classList.contains('on')&&$('hCoins').textContent!=='∞')show()},600);
 })();
+/* Medidor escondido: 5 toques seguidos no número da versão (rodapé da tela inicial) ligam e desligam.
+   Mostra o tempo entre quadros (média e pior) na queda e depois dela, a nitidez em uso e o que o aparelho guarda. */
+const MED={on:false,n:0,sum:0,max:0,last:0,calls:0,queda:null,guarda:'?',copia:'desligada',el:null};
+function medZera(){MED.n=0;MED.sum=0;MED.max=0;MED.last=0}
+function medFrame(now){
+  if(!MED.on)return;
+  if(MED.last&&now-MED.last<250){const d=now-MED.last;MED.n++;MED.sum+=d;if(d>MED.max)MED.max=d}
+  MED.last=now;MED.calls=E.R.info.render.calls;
+}
+function medQueda(){MED.queda=MED.n?Math.round(MED.sum/MED.n)+' ms, pior '+Math.round(MED.max)+' ms':'sem medida';medZera()}
+function medShow(){
+  if(!MED.on){if(MED.el){MED.el.remove();MED.el=null}return}
+  if(!MED.el){MED.el=document.createElement('div');MED.el.style.cssText='position:fixed;left:6px;bottom:150px;z-index:800;pointer-events:none;background:rgba(0,0,0,.68);color:#fff;border-radius:8px;padding:6px 8px;font:600 10px/1.4 ui-monospace,Menlo,monospace;white-space:pre';document.body.appendChild(MED.el)}
+  let falhas=0;try{falhas=+localStorage.getItem('tnl-sem-solucao')||0}catch(e){}
+  MED.el.textContent='versão '+VERSAO+' · '+(typeof view2d==='function'?'2D':'3D')+' · '+location.pathname+(location.hash?' #':'')
+    +'\nnitidez '+E.pr+' (tela '+(devicePixelRatio||1)+') · desenhos '+MED.calls
+    +'\nqueda: '+(MED.queda||'…')
+    +'\ndepois: '+(MED.n?Math.round(MED.sum/MED.n)+' ms, pior '+Math.round(MED.max)+' ms':'…')
+    +'\nguarda fixa: '+MED.guarda+' · fase sem solução: '+falhas+' · erros: '+(window.tnlErros||0)+'\ncópia no home_lab: '+MED.copia;
+}
+(function(){
+  try{MED.on=localStorage.getItem('tnl-medidor')==='1'}catch(e){}
+  const tag=$('verTag');let n=0,t=0;
+  if(tag)tag.onclick=()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;if(n>=5){n=0;MED.on=!MED.on;try{localStorage.setItem('tnl-medidor',MED.on?'1':'0')}catch(e){}toast(MED.on?'Medidor ligado.':'Medidor desligado.');medShow()}};
+  setInterval(medShow,500);
+})();
+/* Caderno das fases: quantas vezes cada fase foi tentada, perdida e vencida. Fica numa chave própria deste aparelho:
+   não entra no código de progresso, não vai para lugar nenhum e não guarda hora nem duração. */
+const CADK='tnl-caderno';
+function cadLer(){try{const c=JSON.parse(localStorage.getItem(CADK)||'{}');c.f=c.f||{};return c}catch(e){return {f:{}}}}
+function cadGravar(c){try{localStorage.setItem(CADK,JSON.stringify(c))}catch(e){}}
+function cadAnota(L,i){if(!L||L.mode!=='journey')return;const c=cadLer(),r=c.f[L.id]=c.f[L.id]||[0,0,0];r[i]++;cadGravar(c)}
+const CADTXT='Este jogo anota, só neste celular, quantas vezes você tentou cada fase e se a prateleira encheu. Não anota hora nem quanto tempo você levou, e nada disso sai daqui. Serve para o Vitor acertar a dificuldade, e ele só vê se você mostrar.';
+function cadVer(){
+  const c=cadLer(),ids=Object.keys(c.f).sort((a,b)=>{const x=a.split('-'),y=b.split('-');return x[0]-y[0]||x[1]-y[1]});
+  const linhas=ids.map(id=>{const p=id.split('-'),r=c.f[id];return '<tr><td>'+journeyLevel(+p[0],+p[1]).name+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
+  modal('<h3>Caderno das fases</h3><p><small>'+CADTXT+'</small></p>'+(ids.length?'<div style="max-height:38vh;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:center"><tr><th style="text-align:left">Fase</th><th>Tentou</th><th>Encheu</th><th>Venceu</th></tr>'+linhas+'</table></div>':'<p>Ainda não há nada anotado.</p>'),[
+    ['Fechar',closeModal,1],ids.length&&['Apagar o caderno',()=>{cadGravar({f:{},visto:1});closeModal();toast('Caderno apagado.')}]]);
+  $('sheet').querySelectorAll('td:first-child').forEach(e=>e.style.textAlign='left');
+}
+$('cadBtn').onclick=cadVer;
+/* Aviso, uma vez só, de que o caderno existe. */
+setTimeout(()=>{const c=cadLer();if(c.visto||!$('home').classList.contains('on')||$('modal').classList.contains('on'))return;c.visto=1;cadGravar(c);
+  modal('<h3>Um aviso</h3><p>'+CADTXT+'</p><p><small>Dá para ver e apagar quando quiser em "Caderno das fases", no fim da tela inicial.</small></p>',[['Entendi',closeModal,1],['Ver o caderno',cadVer]])},1500);
 /* Conferência automática antes de publicar: com ?autoteste=1 a página começa uma fase, pega um objeto e escreve o resultado no título. */
 if(new URLSearchParams(location.search).has('autoteste')){
   const fim=t=>{document.title='AUTOTESTE '+t;if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))fetch('/__autoteste?r='+encodeURIComponent(t)).catch(()=>{})};
