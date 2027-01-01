@@ -132,7 +132,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 .bx::before,.bx::after{content:"";position:absolute;top:-7px;height:13px;width:46%;background:#e9b983;border-radius:5px 5px 0 0;transition:transform .3s}
 .bx::before{left:1%;transform-origin:0 100%;transform:skewX(-14deg)}
 .bx::after{right:1%;transform-origin:100% 100%;transform:skewX(14deg)}
-.bx .label{width:46px;height:46px;max-width:100%;border-radius:11px;background:#fff8ec;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(181,122,67,.25)}
+.bx .label{width:46px;height:46px;max-width:100%;border-radius:11px;background:#f1dfc2;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(181,122,67,.25)}
 .bx .label img{width:92%;height:92%;object-fit:contain}
 .bx .pips{display:flex;gap:5px}
 .bx .pips i{width:13px;height:13px;border-radius:50%;background:rgba(0,0,0,.18);transition:background .2s,transform .2s}
@@ -304,7 +304,7 @@ const KF={
  pao:['r/food_ingredient_bun'],pote:['c/pote1','c/pote2','c/pote3','c/pote4','c/pote5','c/pote6','c/pote7','c/pote8'],molho:['c/molho1','c/molho2','c/molho3','c/molho4','c/molho5','c/molho6'],tabua:['r/cuttingboard','c/tabua2','c/tabua3'],
  tampa:['r/lid_A','r/lid_B','r/lid_large'],papel:['r/papertowel'],caixote:['r/crate_carrots','r/crate_tomatoes','r/crate_cheese','r/crate_buns','r/crate_lettuce','r/crate_onions','r/crate_ham','r/crate_potatoes','r/crate_steak','r/crate'],
  almofada:['f/pillow_A','f/pillow_B'],livros:['f/book_set','f/book_single'],livro:['f/book_single'],cacto:['f/cactus_medium_A','f/cactus_small_B'],
- retrato:['c/quadro1','c/quadro2','c/quadro3','c/quadro4','c/quadro5','c/quadro6'],quadro:['f/pictureframe_small_A','f/pictureframe_small_B','f/pictureframe_small_C','f/pictureframe_medium'],abajur:['f/lamp_table','c/abajur2','c/abajur3'],
+ retrato:['c/quadro1','c/quadro2','c/quadro3','c/quadro4','c/quadro5','c/quadro6'],quadro:['f/pictureframe_small_A','f/pictureframe_small_B','f/pictureframe_small_C','f/pictureframe_medium'],abajur:['c/abajur1','c/abajur2','c/abajur3'],
  banquinho:['f/chair_stool','f/chair_stool_wood'],urso:['k/bear'],caixa:['k/cardboardBoxClosed','k/cardboardBoxOpen'],planta:['k/plantSmall1','k/plantSmall2','k/plantSmall3','k/pottedPlant'],radio:['k/radio'],bau:['m/comicbox_closed'],
  violao:['m/guitar_A','m/guitar_B'],camera:['m/instantcamera','c/camera_dslr','c/camera_filma'],guardachuva:['m/umbrella_blue','c/guarda_fechado','c/guarda_estampado'],garrafa:['c/garrafa1','c/garrafa2','c/garrafa3','c/garrafa4','c/garrafa5','c/garrafa6'],
  pelucia:['m/chicken_plushie_A','c/pel_gato','c/pel_coelho'],cubo:['m/puzzlecube_complete'],patins:['m/rollerskate_A','m/rollerskate_B'],flor:['m/flax_flower_A','m/flax_flower_B'],gibi:['c/gibi1','c/gibi2','c/gibi3','c/gibi4','c/gibi5','c/gibi6'],taco:['m/taco'],presV:['c/presV'],presA:['c/presA'],presAm:['c/presAm'],presVd:['c/presVd'],chave:['c/chave'],broto:['c/broto'],jujuba:['c/jujuba'],bombom:['c/bombom'],confeito:['c/confeito'],
@@ -324,7 +324,7 @@ const KF={
    No Camarim tudo é miúdo (batom, esmalte), então o cômodo inteiro é visto 1,6 vez maior: a proporção entre os objetos dele se mantém. */
 const RSC=[1,1,1,1.6,1.1,1.1];
 const REAL={prato:.26,tigela:.2,frigideira:.42,panela:.32,hamburguer:.13,cenoura:.18,queijo:.16,tomate:.09,alface:.18,cebola:.09,batata:.1,carne:.22,pao:.12,pote:.15,molho:.2,tabua:.38,tampa:.24,papel:.28,caixote:.42,
- almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.4,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,presV:.22,presA:.22,presAm:.22,presVd:.22,chave:.3,broto:.22,jujuba:.2,bombom:.12,confeito:.2,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
+ almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.3,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,presV:.22,presA:.22,presAm:.22,presVd:.22,chave:.3,broto:.22,jujuba:.2,bombom:.12,confeito:.2,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.85,Math.max(.34,.26+1.15*REAL[k])));
 const RK=[
  ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles','laranja','sucolaranja','garfo','colher','jujuba','bombom','confeito'],
@@ -819,7 +819,7 @@ Object.assign(CODE,{
  regador:()=>cGR(cCY(.3,.3,.5,'#3f9fe0',0,.25,0),cCY(.31,.31,.04,'#2f7fc0',0,.5,0),cCY(.05,.07,.6,'#3f9fe0',.5,.42,0,0,0,-.9),cCY(.12,.06,.08,'#2f7fc0',.76,.62,0,0,0,-.9),cTO(.2,.035,'#2f7fc0',-.34,.3,0)),
  balde:()=>cGR(cLA([[0,0],[.3,0],[.4,.56],[.37,.56],[.28,.05],[0,.05]],'#9aa0aa'),cTO(.39,.03,'#6f7480',0,.56,0,R2,0,0),cTO(.38,.022,'#3a3f4a',0,.58,0),cBX(.16,.07,.08,'#c9965a',0,.96,0)),
  placa:()=>{const t=cTex(x=>{x.fillStyle='#d9a864';x.fillRect(0,0,256,256);x.fillStyle='#7a4a24';x.textAlign='center';x.textBaseline='middle';x.font='900 46px system-ui,sans-serif';x.font='900 34px system-ui,sans-serif';x.fillText('FAZENDA',128,50,236);x.font='900 50px system-ui,sans-serif';x.fillText('SIMONETI',128,104,240);x.font='88px '+EMO;x.fillText('🍊',128,190)});return cGR(cBX(.08,.9,.08,'#7a4a24',0,.45,0),cBX(.92,.5,.07,'#a9713f',0,.8,0),cMap(cBX(.86,.44,.012,'#fff',0,.8,.041),t),cMap(cBX(.86,.44,.012,'#fff',0,.8,-.041),t))},
- abajur2:()=>abajur('#d9a441','#f7a8c4'),abajur3:()=>abajur('#a9713f','#fff3c4',1),
+ abajur1:()=>abajur('#5f7fd0','#9fd4ff'),abajur2:()=>abajur('#d9a441','#f7a8c4'),abajur3:()=>abajur('#a9713f','#fff3c4',1),
  tabua2:()=>tabua(1),tabua3:()=>tabua(0),
  queijo2:()=>cGR(cCY(.5,.5,.3,'#f6d55c',0,.15,0),cCY(.51,.51,.06,'#e8b930',0,.03,0),[[.2,.1],[-.24,-.1],[0,-.28],[-.1,.26],[.3,-.2]].map(p=>cCY(.07,.07,.02,'#d9a21c',p[0],.305,p[1]))),
  garfo:()=>cGR(cBX(.07,.56,.04,'#c9ced9',0,.28,0),cBX(.2,.1,.04,'#c9ced9',0,.6,0),[-.075,-.025,.025,.075].map(q=>cBX(.03,.26,.04,'#c9ced9',q,.76,0))),
@@ -2153,7 +2153,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312144';
+const VERSAO='202612312148';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
