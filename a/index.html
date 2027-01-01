@@ -52,7 +52,7 @@ img{max-width:100%;-webkit-user-drag:none}
 .bx .cad{display:none}.bx.lock .cad{display:block;position:absolute;inset:0;z-index:2;border-radius:inherit;background:rgba(31,42,68,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3' fill='none' stroke='%23ffc93c' stroke-width='2.4'/%3E%3Crect x='5' y='10' width='14' height='11' rx='2.5' fill='%23ffc93c'/%3E%3Ccircle cx='12' cy='15.5' r='1.8' fill='%231f2a44'/%3E%3C/svg%3E") center/44% no-repeat}
 #next img+img{margin-top:-6px;opacity:.75}
 .placar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.placar span{background:var(--paper);border-radius:12px;padding:6px 2px;font-size:11px;color:var(--ink-soft);text-align:center}.placar b{display:block;font-family:var(--display);font-size:20px;color:var(--ink)}.placar .nt{color:#c0392b}
-.bx .label.multi{width:72px;height:72px;max-width:96%}
+.bx .label.multi{width:72px;height:72px;max-width:96%}#boxes.duas .bx .label.multi{width:98px;height:98px}
 #swapBtn{flex:none;margin:0 12px 8px;padding:9px 12px;border:0;border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--line);color:var(--ink);font:inherit;font-size:13px}
 #fsTip{flex:none;margin:0 12px 8px;padding:10px 12px;border:0;border-radius:14px;background:#1f2a44;color:#fff;font:inherit;font-size:13px;line-height:1.25;text-align:left}
 
@@ -153,8 +153,8 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 .bx.closing::after{transform:skewX(0) translateX(-4%)}
 .bx.enter{animation:enter .28s ease-out}
 @keyframes enter{from{transform:translateY(-110%);opacity:0}}
-#next{width:54px;flex:none;border-radius:14px;background:rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--ink-soft);text-align:center;line-height:1.1}
-#next img{width:28px;height:28px;object-fit:contain}
+#next{width:60px;flex:none;border-radius:14px;background:rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--ink-soft);text-align:center;line-height:1.1}
+#next img{width:38px;height:38px;object-fit:contain}
 #next b{font-family:var(--display);font-size:16px;color:var(--ink)}
 
 #shelf{display:flex;gap:6px;justify-content:center;background:var(--ink);border-radius:14px;padding:5px;box-shadow:inset 0 3px 0 rgba(0,0,0,.25)}
@@ -393,7 +393,7 @@ function snd(f,d=.09,type='sine',v=.07){
     o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}
 }
 let toastT;
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1900)}
+function toast(msg,ms){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||1900)}
 
 /* ================= Peças 3D ================= */
 const lin=c=>new T.Color(c).convertSRGBToLinear();
@@ -1156,7 +1156,7 @@ function newRoom(ri){
     for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)R.tops.push({x:x-w/2+(i+.5)*w/nx,y,z:z-d/2+(j+.5)*d/nz})};
   R.cabinet=o=>cabinet(R,o);
   add(bx(7.95,.45,7.95,garden?'#7a5c43':'#f4f1ec',0,-.5,0,.18));add(bx(7.5,.1,7.5,info.floor,0,-.1,0,.03));
-  R.flat(pl(new T.PlaneGeometry(7.44,7.44),FLOORS[ri](),0,.004,0,-R2));
+  {const fp=R.flat(pl(new T.PlaneGeometry(7.44,7.44),FLOORS[ri](),0,.004,0,-R2));if((ri===1||ri===2)&&fp.material&&fp.material.color)fp.material.color.setScalar(.8)}
   const H=2.2;
   wraw.forEach((w,i)=>{
     if(garden){
@@ -1465,8 +1465,8 @@ function journeyLevel(room,j){
   const g=room*PER_ROOM+j,d=Math.min(8.2,g*.2)+SAW[g%6],hard=g%6===4,first=g===0;
   const pile=g<2?1:d<4?2:3,hide=g<7?0:Math.min(.3,.08+(d-2)*.03),baus=g<13?0:d<7?1:2;
   const n=first?30:Math.min(126,3*Math.round((45+d*9)/3));
-  const tip=g===0?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles. Arraste para girar.':g===1?'Se nenhuma caixa pede o objeto, ele vai para a prateleira. Se ela lotar, a fase acaba.':g===2?'Objeto embaixo de outro fica preso. Tire o de cima primeiro.':g===3?'Travou? Use as ajudas aqui embaixo: desfazer, ímã, achar e espaço.':g===7?'Agora tem objeto escondido atrás dos móveis. Gire o cômodo para achar.':g===13?'O móvel com o sinal amarelo guarda objetos. Toque nele para abrir.':g===18?'Caixa com cadeado só abre quando outra caixa encher.':g===24?'Objeto embrulhado: o primeiro toque desembrulha, o segundo guarda.':g===12?'Agora dá para ver as duas próximas caixas, ali à direita.':'';
-  const nc=ROOMCATS[room].length,cats=Math.min(nc,first?5:5+Math.floor(d)),nn0=Math.min(n,3*Math.round(cats*(8.5+SAW[g%6]*1.6)/3)),nn=g<5?Math.min(nn0,[30,36,42,45,54][g]):g<12?nn0:3*Math.round(nn0*[.8,.9,1,.8,1,.8][g%6]/3);
+  const tip=g===0?'Cada caixa mostra o objeto que quer, em qualquer cor. Toque neles. Arraste para girar.':g===1?'Se nenhuma caixa pede o objeto, ele vai para a prateleira. Se ela lotar, a fase acaba.':g===2?'Objeto embaixo de outro fica preso. Tire o de cima primeiro.':g===3?'Travou? O ímã, aqui embaixo, puxa até 3 objetos para a caixa mais adiantada.':g===5?'A lupa (Achar) mostra onde está o que uma caixa pede.':g===6?'Desfazer devolve ao cômodo o último objeto da prateleira.':g===9?'Espaço abre mais um lugar na prateleira.':g===7?'Agora tem objeto escondido atrás dos móveis. Gire o cômodo para achar.':g===13?'O móvel com o sinal amarelo guarda objetos. Toque nele para abrir.':g===18?'Caixa com cadeado só abre quando outra caixa encher.':g===24?'Objeto embrulhado: o primeiro toque desembrulha, o segundo guarda.':g===12?'Agora dá para ver as duas próximas caixas, ali à direita.':'';
+  const nc=ROOMCATS[room].length,cats=Math.min(nc,first?5:5+Math.floor(d)),nn0=Math.min(n,3*Math.round(cats*(8.5+SAW[g%6]*1.6)/3)),nn=g<5?Math.min(nn0,[30,36,42,45,54][g]):g<12?Math.min(nn0,g===8?63:69):3*Math.round(nn0*[.8,.9,1,.8,1,.8][g%6]/3);
   const LV={id:room+'-'+j,mode:'journey',room,j,n:nn,cats,sizes:d<1.5?[3]:d<5?[3,3,4]:[3,4,4],active:hard&&g>5?2:3,slots:5,pile,hide,baus,tip,
     cont:false,seed:1000+room*100+j,lock:false,cover:0,fila:g>=12,name:(room===5?['Pederneiras','Três Marias','Águas de Sta. Bárbara'][j>>2]+' '+(j%4+1):ROOMS[room].name+' '+(j+1))+(hard?' · difícil':'')};
   /* Rodízio: cada mecânica estreia sozinha numa fase leve; depois entram 2 por fase (3 nas difíceis), nunca todas juntas. */
@@ -1488,13 +1488,13 @@ function secretLevel(room){
 }
 function dailyLevel(){
   const d=today(),seed=Number(d.replace(/-/g,'')),r=rng(seed);
-  return {id:'d-'+d,mode:'daily',room:Math.floor(r()*ROOMS.length),n:63,kinds:9,active:2,slots:5,pile:2,hide:.2,baus:1,cont:false,seed,name:'Desafio do dia'};
+  return {id:'d-'+d,mode:'daily',room:Math.floor(r()*ROOMS.length),n:63,kinds:9,active:2,slots:5,pile:2,hide:feitasTot()<8?0:.2,baus:feitasTot()<14?0:1,cont:false,seed,name:'Desafio do dia'};
 }
 function zenMec(r){const t=feitasTot(),av=[['lock',18],['cover',24],['gato',30],['chave',36],['cor',42],['dust',48],['par',54]].filter(m=>t>m[1]).map(m=>m[0]),on=shuffled(av,r).slice(0,2),h=k=>on.includes(k);
   return {lock:h('lock'),cover:h('cover')?.06:0,gato:h('gato'),chave:h('chave'),cor:h('cor'),dust:h('dust')?.06:0,par:h('par')?1:0}}
 function zenLevel(){
   const seed=Math.floor(Math.random()*1e9),r=rng(seed);
-  return {id:'zen',mode:'zen',room:new URLSearchParams(location.search).has('room')?+new URLSearchParams(location.search).get('room')%ROOMS.length:Math.floor(r()*ROOMS.length),n:48+3*Math.floor(r()*8),kinds:8,active:3,slots:6,pile:2,hide:.15,baus:1,fila:true,...zenMec(r),cont:false,seed,name:'Sem pressa'};
+  return {id:'zen',mode:'zen',room:new URLSearchParams(location.search).has('room')?+new URLSearchParams(location.search).get('room')%ROOMS.length:Math.floor(r()*ROOMS.length),n:48+3*Math.floor(r()*8),kinds:8,active:3,slots:6,pile:2,hide:feitasTot()<8?0:.15,baus:feitasTot()<14?0:1,fila:true,...zenMec(r),cont:false,seed,name:'Sem pressa'};
 }
 const doneCount=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)if(S.levels[room+'-'+j])c++;return c};
 const roomStars=room=>{let c=0;for(let j=0;j<PER_ROOM;j++)c+=S.levels[room+'-'+j]||0;return c};
@@ -1540,7 +1540,7 @@ function pomar(tot){
   let k=0;for(let r=0;r<6;r++)for(let j=0;j<12;j++){const cx=30+j*60,by=r*60+50,ok=r*12+j<tot;
     if(ok){x.fillStyle='#8a5a33';x.fillRect(cx-4,by-20,8,22);x.fillStyle='#4f9b52';x.beginPath();x.arc(cx,by-30,19,0,7);x.fill();x.fillStyle='#6db36a';x.beginPath();x.arc(cx-5,by-35,10,0,7);x.fill();x.fillStyle='#ff9a2e';[[-9,-26],[7,-33],[2,-20]].forEach(p=>{x.beginPath();x.arc(cx+p[0],by+p[1],4.5,0,7);x.fill()})}
     else{x.fillStyle='#b98f62';x.beginPath();x.ellipse(cx,by,13,5,0,0,7);x.fill();x.strokeStyle='#7fbf6a';x.lineWidth=3;x.beginPath();x.moveTo(cx,by-1);x.lineTo(cx,by-9);x.stroke()}}
-  {const cheio=tot>=72,bx=cheio?300:40,by=400,cz=c=>cheio?c:'#b9b3a6';x.fillStyle='#c9b48a';x.fillRect(0,372,W,58);if(!cheio){x.fillStyle='#6f6a5c';x.font='600 22px sans-serif';x.fillText('O trator azul chega quando o pomar encher',150,410)}x.fillStyle=cz('#1f4fd8');x.fillRect(bx,by-46,86,30);x.fillRect(bx+46,by-78,44,36);x.fillStyle=cz('#bfe0ff');x.fillRect(bx+54,by-72,28,22);x.fillStyle=cz('#22262e');x.beginPath();x.arc(bx+70,by-10,24,0,7);x.fill();x.beginPath();x.arc(bx+14,by-4,15,0,7);x.fill();x.fillStyle=cz('#ffd23f');x.beginPath();x.arc(bx+70,by-10,9,0,7);x.fill();x.beginPath();x.arc(bx+14,by-4,6,0,7);x.fill();x.fillStyle=cz('#3d3f46');x.fillRect(bx+8,by-66,6,22)}
+  {const cheio=tot>=72,bx=cheio?300:40,by=400,cz=c=>cheio?c:'#b9b3a6';x.fillStyle='#c9b48a';x.fillRect(0,372,W,58);if(!cheio){x.fillStyle='#6f6a5c';x.font='600 23px '+(getComputedStyle(document.documentElement).getPropertyValue('--display')||'sans-serif');x.textAlign='center';x.fillText('O trator azul chega quando o pomar encher',W/2+55,409);x.textAlign='left'}x.fillStyle=cz('#1f4fd8');x.fillRect(bx,by-46,86,30);x.fillRect(bx+46,by-78,44,36);x.fillStyle=cz('#bfe0ff');x.fillRect(bx+54,by-72,28,22);x.fillStyle=cz('#22262e');x.beginPath();x.arc(bx+70,by-10,24,0,7);x.fill();x.beginPath();x.arc(bx+14,by-4,15,0,7);x.fill();x.fillStyle=cz('#ffd23f');x.beginPath();x.arc(bx+70,by-10,9,0,7);x.fill();x.beginPath();x.arc(bx+14,by-4,6,0,7);x.fill();x.fillStyle=cz('#3d3f46');x.fillRect(bx+8,by-66,6,22)}
   return c;
 }
 function verRecado(k){modal('<h3>'+recTit(k)+'</h3><div class="recado">'+RECADOS[k]+'</div>',[['Fechar',closeModal,1]])}
@@ -1556,7 +1556,7 @@ function renderExtras(){
   const nd=Math.min(DISCOS.length,Math.floor(tot/6)),dc=card('Estante de discos',nd+' de '+DISCOS.length+'. Um disco novo a cada 6 fases.'),dg=document.createElement('div');dg.className='discos';
   DISCOS.forEach((d,i)=>{let e;if(i<nd){e=document.createElement('img');e.alt=d[1];try{e.src=discoURL(i)}catch(_){}e.onclick=()=>modal('<h3>'+d[1]+'</h3><img alt="" src="'+discoURL(i)+'" style="width:100%;border-radius:14px">',[['Fechar',closeModal,1]])}else{e=document.createElement('span');e.textContent=i===nd?'faltam '+((i+1)*6-tot)+' fases':'?'}dg.appendChild(e)});dc.appendChild(dg);
   const ks=[0,1,2,3,4,5,'fim'],nr=ks.filter(k=>S.rec[k]).length,rc=card('Caixinha de recados',nr+' de 7. Cada cômodo fechado abre um.'),rb=document.createElement('div');rb.className='xbuy';
-  ks.forEach(k=>{const b=document.createElement('button'),nm=k==='fim'?'a casa toda':ROOMS[k].name,ab=!!S.rec[k];b.className=ab?'tem':'';b.textContent=ab?'✉ '+(k==='fim'?'A casa inteira':nm):'✉ feche '+(k==='fim'?nm:'· '+nm);b.disabled=!ab;if(!ab)b.style.opacity=.6;b.onclick=()=>verRecado(k);rb.appendChild(b)});rc.appendChild(rb);
+  ks.forEach(k=>{const b=document.createElement('button'),nm=k==='fim'?'a casa toda':ROOMS[k].name,ab=!!S.rec[k];b.className=ab?'tem':'';b.textContent=ab?'✉ '+(k==='fim'?'A casa inteira':nm):'✉ feche '+(k==='fim'?nm:['a','o','a','o','o','o'][k]+' '+nm);b.disabled=!ab;if(!ab)b.style.opacity=.6;b.onclick=()=>verRecado(k);rb.appendChild(b)});rc.appendChild(rb);
 }
 function renderHome(){
   show('home');
@@ -1567,7 +1567,7 @@ function renderHome(){
   $('cta').onclick=()=>startLevel(nx||zenLevel());
   const dd=S.daily[today()];
   $('dailyInfo').textContent=dd?'Feito hoje: '+'🐾'.repeat(dd):'Uma fase nova por dia · +15 moedas';
-  $('zenInfo').textContent=S.zen?(S.zen===1?'1 cômodo arrumado':S.zen+' cômodos arrumados'):'Não dá para perder';
+  $('zenInfo').textContent=S.zen?(S.zen===1?'1 cômodo arrumado':S.zen+' cômodos arrumados'):'Prateleira maior e sem nota';
   $('sndBtn').textContent='Som: '+(S.sound?'ligado':'desligado');
   const box=$('rooms');box.textContent='';const imgs=[];
   ROOMS.forEach((room,ri)=>{
@@ -1619,18 +1619,18 @@ function startLevelNow(L){
     const rc=R.cont?R.cont.rect:{x:99,z:99,w:0,d:0},hf=colliders(R),used={},inCab=L.cont?shuffled(R.cont.spots,r).slice(0,Math.floor(list.length*.14)):[],all=shuffled(colliders(R).open.filter(c=>!(Math.abs(c.x-rc.x)<rc.w/2+.6&&Math.abs(c.z-rc.z)<rc.d/2+.6)),r),open=all,kp={};
     items=list.map((k,i)=>{
       if(i<inCab.length){const s=inCab[i];return spawn(k,{x:s.x,y:s.y,z:s.z,small:true,cont:true},r)}
-      const a=ANCH[L.room][k],inRc=(x,z)=>Math.abs(x-rc.x)<rc.w/2+.6&&Math.abs(z-rc.z)<rc.d/2+.6;let x,z,ok=false;
+      const a=ANCH[L.room][k],inRc=(x,z)=>Math.abs(x-rc.x)<rc.w/2+.6&&Math.abs(z-rc.z)<rc.d/2+.6;let x,z,ok=false,esc=false;
       const room2=(x,z,cap)=>{const q=Math.round(x/.55)+','+Math.round(z/.55);if((used[q]||0)>=(cap||1))return false;used[q]=(used[q]||0)+1;return true};
       /* o mesmo tipo nunca cai junto: cada um fica a pelo menos 1,5 de distância dos irmãos */
       const far=(x,z)=>!(kp[k]||[]).some(p=>Math.hypot(p[0]-x,p[1]-z)<1.5);
       /* cerca de 1 em cada 5 objetos cai atrás dos móveis da frente: só aparece girando o cômodo */
-      if(r()<(L.hide||0)){const hz=r()<.5,hx=SOUTHX[L.room];for(let t=0;t<6&&!ok;t++){x=hz?hx+(r()-.5)*1.7:2.4+(r()-.5)*.5;z=hz?2.4+(r()-.5)*.5:-.9+(r()-.5)*1.5;ok=hf.free(x,z)&&!inRc(x,z)&&far(x,z)&&room2(x,z)}}
+      if(r()<(L.hide||0)){const hz=r()<.5,hx=SOUTHX[L.room];for(let t=0;t<6&&!ok;t++){x=hz?hx+(r()-.5)*1.7:2.4+(r()-.5)*.5;z=hz?2.4+(r()-.5)*.5:-.9+(r()-.5)*1.5;ok=hf.free(x,z)&&!inRc(x,z)&&far(x,z)&&room2(x,z)}esc=ok}
       if(!ok&&a&&r()<.22)for(let t=0;t<8&&!ok;t++){x=a[0]+(r()-.5)*2.2;z=a[1]+(r()-.5)*2.2;ok=hf.free(x,z)&&!inRc(x,z)&&far(x,z)&&room2(x,z)}
       for(let t=0;t<open.length&&!ok;t++){const c=open[(i*7+t)%open.length];x=c.x+(r()-.5)*.3;z=c.z+(r()-.5)*.3;ok=far(x,z)&&room2(x,z)}
       for(let t=0;t<open.length&&!ok;t++){const c=open[(i*7+t)%open.length];x=c.x+(r()-.5)*.3;z=c.z+(r()-.5)*.3;ok=room2(x,z,L.pile||2)}
       if(!ok){const c=open[i%open.length];x=c.x;z=c.z}
       (kp[k]=kp[k]||[]).push([x,z]);
-      return spawnPhys(k,clamp(x,-3,3),2.2+(i-inCab.length)*.15,clamp(z,-3,3),r,world);
+      const nv=spawnPhys(k,clamp(x,-3,3),2.2+(i-inCab.length)*.15,clamp(z,-3,3),r,world);nv.esc=esc;return nv;
     });
     const cs=shuffled(R.conts||[],r);
     for(let b=0;b<nb;b++){
@@ -1655,7 +1655,7 @@ function startLevelNow(L){
   items.forEach(it=>E.scene.add(it.g));E.sd=true;
   G={L,R,items,world,kq,queue:[],boxes:[],temp:[],slots:L.slots,t0:Date.now(),born:performance.now(),ready:false,paused:0,pauseAt:0,over:false,revived:false,last:Date.now()};
   show('play');$('lvName').textContent=L.name;$('meter').textContent='';
-  const bw=$('boxes');bw.textContent='';cards=[];
+  const bw=$('boxes');bw.textContent='';bw.classList.toggle('duas',L.active<=2);cards=[];
   for(let i=0;i<L.active;i++){G.boxes.push(null);const el=document.createElement('div');el.className='bx empty';el.innerHTML='<div class="cad"></div><div class="label"><img alt=""></div><div class="nm"></div><div class="cnt"></div><div class="bar"><i></i></div>';bw.appendChild(el);cards.push({el,box:null});el.onclick=()=>pickBox(i)}
   $('next').textContent='';renderShelf();renderBoosts();
   const tip=$('tip');
@@ -1802,9 +1802,9 @@ function takeItem(it,forced){
   const i=roomFor(CATOF[it.kind]);
   if(i>=0){const b=G.boxes[i];b.count++;snd(640,.05,'sine',.05);sendToBox(b,it,from);if(b.count===b.need)completeBox(i)}
   else{
-    if(!forced&&G.items.some(q=>q!==it&&q.state==='scene'&&!q.cover&&!blocked(q)&&roomFor(CATOF[q.kind])>=0))G.err=(G.err||0)+1;
+    if(!forced&&G.items.some(q=>q!==it&&q.state==='scene'&&!q.cover&&!q.esc&&!blocked(q)&&roomFor(CATOF[q.kind])>=0))G.err=(G.err||0)+1;
     if(G.temp.length+1>=G.slots-1)setTimeout(()=>G&&!G.over&&unlockAll(-1),50);
-    G.temp.push(it);it.state='temp';it.vis=false;renderShelf();snd(220,.12,'triangle',.06);if(!S.viuPrat){S.viuPrat=1;toast('Nenhuma caixa pediu esse: ele espera na prateleira. Se ela lotar, a fase acaba.')}
+    G.temp.push(it);it.state='temp';it.vis=false;renderShelf();snd(220,.12,'triangle',.06);if(!S.viuPrat){S.viuPrat=1;toast('Nenhuma caixa pediu esse: ele espera na prateleira. Se ela lotar, a fase acaba.',6000)}
     fly(from,$('shelf').children[Math.min(G.temp.length,G.slots)-1],thumb(it.kind,it.v,it.md),()=>{it.vis=true;renderShelf()});
   }
   if(parDele&&parDele.state==='scene')takeItem(parDele,true);
@@ -1886,7 +1886,7 @@ function shop(){
   const fim=n=>{if(n)S.coins+=n;save();closeModal();$('hCoins').textContent=rico()?'∞':S.coins;if(G)renderBoosts();toast('Pagamento anotado. O Vitor cobra depois!')};
   modal('<h3>Loja de moedas</h3><p>Aqui só se paga com carinho. Escolha a forma de pagamento.</p>',[
     ['💋 1 beijo no Vitor: +100 moedas',()=>fim(100),1],['🤗 1 abraço apertado: +50 moedas',()=>fim(50)],
-    ['🍝 1 jantar juntos: moedas infinitas',()=>{try{localStorage.setItem('tnl-rico','1')}catch(e){}fim(0)}],['Agora não',closeModal]]);
+    ['🍝 1 jantar juntos: moedas infinitas',()=>{if(!rico())S.cr=S.coins;try{localStorage.setItem('tnl-rico','1')}catch(e){}fim(0)}],['Agora não',closeModal]]);
 }
 function pickBox(i){if(!G||!G.pick)return;const b=G.boxes[i];if(!b)return;G.pick=false;document.querySelectorAll('.bx').forEach(e=>e.classList.remove('pick'));G.pickCat=b.cat;useBoost('hint');G.pickCat=null}
 function useBoost(k){
@@ -2061,6 +2061,7 @@ $('pauseBtn').onclick=()=>{
   modal('<h3>Pausa</h3><p>'+G.L.name+' · faltam '+falta+' objetos.<br>'+(camFree()?'Arraste para girar e inclinar, dois dedos para aproximar.':'Arraste para girar.')+'</p>',[
     ['Continuar',volta,1],
     [camFree()?'Câmera livre · trocar para fixa':'Câmera fixa · trocar para livre',()=>{$('camBtn').click();volta()}],
+    ['Som: '+(S.sound?'ligado':'desligado')+' · trocar',()=>{S.sound=!S.sound;saveLocal();volta();snd(660)}],
     ['Recomeçar a fase',()=>conf('Recomeçar a fase?',()=>startLevel(G.L))],['Ver a casa',()=>conf('Sair da fase?',goHome)]]);
 };
 document.querySelectorAll('.boost').forEach(b=>b.onclick=()=>useBoost(b.dataset.b));
@@ -2152,7 +2153,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 })();
 
 /* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312138';
+const VERSAO='202612312144';
 function checkUpdate(){
   if(!$('home').classList.contains('on'))return;
   fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
@@ -2164,7 +2165,7 @@ checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hid
 
 /* Câmera: "fixa" fica perto e baixa e o dedo só gira (uma mão); "livre" também inclina, e dois dedos aproximam e arrastam. */
 function camFree(){try{return localStorage.getItem('tnl-camera-livre')!=='0'}catch(e){return true}}
-function camPreset(){E.pitch=.5;E.zoom=1.75;E.tx=E.tz=0;$('camBtn').textContent=camFree()?'Câmera livre':'Câmera fixa'}
+function camPreset(){E.pitch=.5;E.zoom=1.62;E.tx=E.tz=0;$('camBtn').textContent=camFree()?'Câmera livre':'Câmera fixa'}
 $('camBtn').onclick=()=>{try{localStorage.setItem('tnl-camera-livre',camFree()?'0':'1')}catch(e){}camPreset();camUpdate();toast(camFree()?'Câmera livre: arraste para girar e inclinar, dois dedos para aproximar.':'Câmera fixa: arraste para girar.')};
 
 /* Botão da tela inicial para trocar entre a versão 3D e a 2D. */

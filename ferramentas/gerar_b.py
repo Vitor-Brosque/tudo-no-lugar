@@ -34,7 +34,7 @@ rep("      if(r()<(L.hide||0)){const hz=r()<.5,","      if(false){const hz=r()<.
 rep("if(!ok&&a&&r()<.22)for(","if(false)for(")
 rep("Math.hypot(p[0]-x,p[1]-z)<1.5)","Math.hypot(p[0]-x,p[1]-z)<1.0)")
 rep("ok=room2(x,z,L.pile||2)}","ok=room2(x,z,(L.pile||2)+2)}")
-rep("return spawnPhys(k,clamp(x,-3,3),","return spawnPhys(k,clamp(x,-3.2,3.2),")
+rep("const nv=spawnPhys(k,clamp(x,-3,3),","const nv=spawnPhys(k,clamp(x,-3.2,3.2),")
 rep("clamp(z,-3,3),r,world);","clamp(z,-3.2,3.2),r,world);")
 rep("TS[k]=Math.min(.85,Math.max(.34,.26+1.15*REAL[k]))","TS[k]=Math.min(.95,Math.max(.44,.34+1.25*REAL[k]))")
 rep("const n=first?30:Math.min(126,3*Math.round((45+d*9)/3));","const n=first?36:Math.min(135,3*Math.round((54+d*10)/3));")
