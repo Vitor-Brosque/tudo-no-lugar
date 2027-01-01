@@ -225,7 +225,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
     <h2>Suas conquistas</h2>
     <div id="extras"></div>
     <div id="cloud" class="cloudline"></div>
-    <div class="foot"><button id="linkBtn">Meu link</button><button id="ricoBtn">Moedas infinitas: desligadas</button><button id="sndBtn">Som: ligado</button><button id="bakBtn">Guardar progresso</button><button id="recBtn">Recuperar progresso</button><button id="resetBtn">Apagar progresso</button></div>
+    <div class="foot"><button id="linkBtn">Meu link</button><button id="ricoBtn">Moedas infinitas: desligadas</button><button id="sndBtn">Som: ligado</button><button id="bakBtn">Guardar progresso</button><button id="recBtn">Recuperar progresso</button><button id="resetBtn">Apagar progresso</button><span id="verTag" style="flex-basis:100%;text-align:center;padding:10px 0 4px;font-size:12px"></span></div>
   </section>
 
   <section id="play" class="screen">
@@ -251,6 +251,38 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
   <div id="toast"></div>
 </div>
 
+<script>
+/* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
+   e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
+const VERSAO='202701011943';
+(function(){
+  var teste=/\/t\/(index\.html)?$/.test(location.pathname);
+  window.tnlErros=0;window.tnlErroTxt='';
+  function aviso(txt){
+    window.tnlErros++;window.tnlErroTxt=String(txt).slice(0,300);
+    try{
+      var e=document.getElementById('erro');
+      if(!e){e=document.createElement('div');e.id='erro';e.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#b3261e;color:#fff;border-radius:12px;padding:10px 12px;font:600 12px/1.35 system-ui,sans-serif;white-space:pre-wrap;word-break:break-word';e.onclick=function(){e.remove()};document.body.appendChild(e)}
+      e.textContent='O jogo teve um erro (versão '+VERSAO+'). Tire uma captura desta tela e mande para o Vitor.\n'+window.tnlErroTxt+'\nToque aqui para fechar.';
+    }catch(x){}
+  }
+  window.addEventListener('error',function(ev){
+    var t=ev.target;
+    if(t&&t!==window&&t.tagName){if(t.tagName==='SCRIPT')aviso('Não carregou: '+(t.src||'script'));return}
+    aviso((ev.message||'erro')+(ev.lineno?' (linha '+ev.lineno+')':''));
+  },true);
+  window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;aviso((r&&r.message)||r||'erro em segundo plano')});
+  var tag=document.getElementById('verTag');if(tag)tag.textContent=(teste?'TESTE · ':'')+'versão '+VERSAO;
+  function checkUpdate(){
+    var h=document.getElementById('home');if(!h||!h.classList.contains('on'))return;
+    fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      var m=/const VERSAO='(\d+)'/.exec(t);
+      if(m&&m[1]>VERSAO&&location.search.indexOf('b='+m[1])<0)location.replace(location.pathname+'?b='+m[1]+location.hash);
+    }).catch(function(){});
+  }
+  checkUpdate();document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate()});
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
@@ -1680,7 +1712,10 @@ function finalize(){
   if(!G||G.ready)return;
   G.ready=true;G.blk=new Map(G.items.filter(it=>it.state==='scene').map(it=>[it,blockers(it)]));
   const spread=a=>{const pool=a.slice(),out=[];while(pool.length){const last=out.slice(-G.L.active).map(b=>b.cat);let i=pool.findIndex(b=>!last.includes(b.cat));if(i<0)i=0;out.push(pool.splice(i,1)[0])}return out};
-  let q=G.kq;for(let t=0;t<80;t++){q=spread(shuffled(G.kq,Math.random));if(solvableNow(q))break}
+  let q=G.kq,achou=false;for(let t=0;t<80&&!achou;t++){q=spread(shuffled(G.kq,Math.random));achou=solvableNow(q)}
+  /* Nenhuma das 80 ordens tem solução: conta e sorteia a fase de novo, no máximo 2 vezes, em vez de entregar fase impossível. */
+  if(!achou){try{localStorage.setItem('tnl-sem-solucao',(+localStorage.getItem('tnl-sem-solucao')||0)+1)}catch(e){}
+    if((G.L.retry||0)<2){const L=Object.assign({},G.L,{seed:(G.L.seed||0)+7919,retry:(G.L.retry||0)+1});toast('Arrumando a fase de novo…');startLevelNow(L);return}}
   G.queue=q.map(b=>({cat:b.cat,need:b.need}));
   cards.forEach((c,i)=>{const b=mkBox(G.queue,i);G.boxes[i]=b;c.box=b;paintCard(i);c.el.classList.remove('enter');void c.el.offsetWidth;c.el.classList.add('enter')});
   renderNext();G.t0=Date.now();G.paused=0;G.last=Date.now();snd(700,.12,'triangle');tick();G.moved=false;refreshLocks();
@@ -2144,6 +2179,8 @@ function start(d){
   load(d);
   if(!initGL())toast('Este navegador não abriu o 3D.');else requestAnimationFrame(loop);
   renderHome();cloudPull();
+  /* Pede ao aparelho para não apagar o progresso sozinho. */
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(v=>{window.tnlGuarda=v?'sim':'não'},()=>{})}catch(e){}
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
@@ -2159,16 +2196,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
   br.after(b);
 })();
 
-/* Versão desta página. Ao abrir ou voltar para o jogo fora de uma fase, confere se há versão nova publicada e recarrega. */
-const VERSAO='202612312243';
-function checkUpdate(){
-  if(!$('home').classList.contains('on'))return;
-  fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
-    const m=/const VERSAO='(\d+)'/.exec(t);
-    if(m&&m[1]>VERSAO&&!location.search.includes('b='+m[1]))location.replace(location.pathname+'?b='+m[1]);
-  }).catch(()=>{});
-}
-checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+/* A versão da página e a busca por versão nova ficam na guarda, no primeiro script, para valerem mesmo se este quebrar. */
 
 /* Câmera: "fixa" fica perto e baixa e o dedo só gira (uma mão); "livre" também inclina, e dois dedos aproximam e arrastam. */
 function camFree(){return false}
@@ -2192,6 +2220,16 @@ function camPreset(){const v=view2d();E.yaw=v.yaw;E.pitch=v.pitch;E.zoom=v.zoom;
   $('hCoins').parentNode.onclick=shop;
   show();setInterval(()=>{if(rico()&&$('home').classList.contains('on')&&$('hCoins').textContent!=='∞')show()},600);
 })();
+/* Conferência automática antes de publicar: com ?autoteste=1 a página começa uma fase, pega um objeto e escreve o resultado no título. */
+if(new URLSearchParams(location.search).has('autoteste')){
+  const fim=t=>{document.title='AUTOTESTE '+t;if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))fetch('/__autoteste?r='+encodeURIComponent(t)).catch(()=>{})};
+  if(!E.R)fim('FALHOU: o 3D não abriu');
+  else{startLevel(journeyLevel(0,0));const t0=Date.now(),iv=setInterval(()=>{
+    if(window.tnlErros){clearInterval(iv);fim('FALHOU: '+window.tnlErroTxt);return}
+    if(G&&G.ready&&G.boxes.some(b=>b)){clearInterval(iv);
+      try{const it=wanted();takeItem(it,true);fim(window.tnlErros?'FALHOU: '+window.tnlErroTxt:'OK '+G.items.length+' objetos, pegou '+it.kind)}catch(e){fim('FALHOU: '+e.message)}return}
+    if(Date.now()-t0>40000){clearInterval(iv);fim('FALHOU: a fase não começou em 40 s')}},200)}
+}
 /* Corregedoria: abre com ?galeria=1. Mostra todos os objetos e moldes; toque marca os reprovados e monta a lista para enviar. */
 if(new URLSearchParams(location.search).has('galeria')&&E.R)Promise.all(ROOMS.map((_,i)=>loadRoom(i))).then(()=>{
   const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99;background:#fff7e8;overflow:auto;padding:10px;font:700 12px system-ui;color:#1f2a44';
