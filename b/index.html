@@ -258,7 +258,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701012028';
+const VERSAO='202701012040';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -425,7 +425,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 let AC;
 function snd(f,d=.09,type='sine',v=.07){
   if(!S.sound)return;
-  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();
+  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const o=AC.createOscillator(),g=AC.createGain();
     o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);
     o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}
 }
@@ -1556,14 +1556,14 @@ function nextJourney(){
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 const feitas=ri=>{let c=0;for(let j=0;j<PER_ROOM;j++)if(S.levels[ri+'-'+j])c++;return c},feitasTot=()=>ROOMS.reduce((s,_,i)=>s+feitas(i),0);
 const ACESS=[['bolinha','Bolinha',40],['ratinho','Ratinho de pano',55],['novelo','Novelo de lã',70],['laco','Laço rosa',85],['pote','Pote de ração',100],['peixinho','Peixinho',115],['almofada','Almofada',130],['caminha','Caminha',150],['planta','Vaso de lírio',170],['arranhador','Arranhador',200],['fonte','Fonte de água',240],['casinha','Casinha',300]];
-/* Recados de quando um cômodo fecha. Sem assinatura, até o Vitor trocar pelos dele. */
-const RECADOS={0:'Cozinha arrumada! Agora só falta você escolher o que a gente vai jantar. A louça fica comigo.',
- 1:'Quarto em ordem. O gatinho já tomou o seu lado da cama, mas eu guardo um cantinho para você.',
- 2:'Sala pronta. Passaporte na gaveta e mala na porta: a próxima viagem a gente escolhe junto.',
- 3:'Camarim impecável. Você fica linda com qualquer batom daqui, e sem nenhum também.',
- 4:'Estúdio afinado. Põe o seu disco preferido para tocar, que eu escuto com você quantas vezes quiser.',
- 5:'Laranjal em ordem, de Pederneiras a Águas de Santa Bárbara. Tem muito orgulho da sua família plantado aqui.',
- fim:'Você arrumou a casa inteira. Fiz este jogo pensando em você em cada objeto. Obrigado por ser o meu lugar preferido.'};
+/* Recados de quando um cômodo fecha. São fala do jogo: sem "eu", sem assinatura. A voz do Vitor só entra em CARTA_FINAL e ENVELOPES. */
+const RECADOS={0:'Cozinha arrumada. Cada coisa voltou para o seu lugar.',
+ 1:'Quarto em ordem. O gatinho já escolheu um lado da cama.',
+ 2:'Sala pronta. Dá até vontade de sentar e não fazer mais nada.',
+ 3:'Camarim impecável. Nenhum batom fora da caixinha.',
+ 4:'Estúdio afinado. Os discos estão todos na estante.',
+ 5:'Laranjal em ordem. O pomar inteiro agradece.',
+ fim:'A casa inteira está arrumada, do primeiro garfo ao último pé de laranja.'};
 /* Envelopes de papel do Vitor. Aqui entra SÓ a frase que ele escreveu por fora de cada envelope, na ordem (até 12).
    Enquanto a lista estiver vazia, nada disto aparece no jogo. Texto que não seja dele não entra aqui. */
 const ENVELOPES=[];
@@ -1962,11 +1962,13 @@ function completeBox(i){
   renderShelf();
   if(nb.count===nb.need)completeBox(i);
 }
+/* Fim em cascata: desligado pelo 2º júri até o Vitor ver no iPhone. Para religar, trocar para true. */
+const CASCATA=false;
 function cascata(){
-  if(!G||G.over||G.casc||calmo()||G.queue.length||G.temp.length)return;
+  if(!CASCATA||!G||G.over||G.casc||G.pauseAt||calmo()||G.queue.length||G.temp.length)return;
   const rest=G.items.filter(q=>['scene','hidden','bau','broto','chave'].includes(q.state));
   if(rest.length<2||rest.length>5||rest.some(q=>q.state!=='scene'||q.cover||roomFor(CATOF[q.kind])<0))return;
-  G.casc=1;const g=G;rest.forEach((it,k)=>setTimeout(()=>{if(G!==g||G.over)return;if(it.state==='scene')takeItem(it,true);if(k===rest.length-1)checkEnd()},150+k*120));
+  G.casc=1;const g=G;rest.forEach((it,k)=>setTimeout(()=>{if(G!==g||G.over||G.pauseAt)return;if(it.state==='scene')takeItem(it,true);if(k===rest.length-1)checkEnd()},150+k*120));
 }
 function checkEnd(){
   if(G.over)return;
@@ -2037,7 +2039,7 @@ function useBoost(k){
   if(!BOOSTS[k]())return;
   if(paid)S.coins-=BOOST_PRICE;else S.boost[k]--;
   G.help=(G.help||0)+1;
-  G.last=Date.now();snd(620,.12,'square',.04);save();renderBoosts();
+  G.last=Date.now();snd(620,.12,'square',.04);save();renderBoosts();setTimeout(meioGrava,700);
 }
 
 /* ----- toque e giro ----- */
@@ -2136,6 +2138,7 @@ let APERT=null;
 function solta2(){if(APERT){const it=APERT;APERT=null;if(it.m)it.m.scale.setScalar(it.sc);E.dirty=true}}
 function aperta(cx,cy){solta2();if(!G||G.over||!G.ready)return;try{const h=hitAt(cx,cy),it=h&&h.object.userData.item;if(it&&it.state==='scene'&&it.m&&it.sc){APERT=it;it.m.scale.setScalar(it.sc*.88);E.dirty=true}}catch(e){}}
 function tapAt(cx,cy){
+  if(G&&!G.over&&!G.ready){anelToque(cx,cy);return}
   if(!G||G.over)return;
   const r=$('gl').getBoundingClientRect();
   E.ray.setFromCamera({x:(cx-r.left)/r.width*2-1,y:-(cy-r.top)/r.height*2+1},E.cam);
@@ -2164,7 +2167,7 @@ function win(){
   const bcx=G.bfim!=null?G.bfim:(G.closed||0);let coins=L.bonus?8+bcx*4:10+stars*5;if(L.mode==='secret'&&!S.levels[L.id])coins*=3;if(L.mode==='daily')coins+=15;
   S.coins+=coins;delete PERD[L.id];meioApaga();cadAnota(L,2);
   if(L.mode==='zen')S.zen++;
-  else if(L.mode==='daily')S.daily[today()]=Math.max(S.daily[today()]||0,stars);
+  else if(L.mode==='daily'){const dia=/^d-\d{4}-\d\d-\d\d$/.test(L.id)?L.id.slice(2):today();S.daily[dia]=Math.max(S.daily[dia]||0,stars)}
   else S.levels[L.id]=Math.max(S.levels[L.id]||0,stars);
   if(L.mode==='secret'){S.boost.magnet++;S.boost.hint+=2}
   let recK=null;S.rec=S.rec||{};if(L.mode==='journey'){if(feitasTot()>=ROOMS.length*PER_ROOM&&!S.rec.fim){recK='fim';S.rec.fim=1;if(!S.rec[L.room])S.rec[L.room]=1}else if(feitas(L.room)>=PER_ROOM&&!S.rec[L.room]){recK=L.room;S.rec[L.room]=1}}
@@ -2191,7 +2194,7 @@ function win(){
     [523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.18,'triangle'),i*110));
     for(let i=0;i<46;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'%';c.style.background=['#ffc93c','#ff6f7d','#58c2a4','#4aa3df','#b48cf0'][i%5];c.style.animationDelay=Math.random()*.5+'s';$('app').appendChild(c);setTimeout(()=>c.remove(),2600)}
     modal('<h3>'+(L.mode==='secret'?'Segredo arrumado!':'Tudo no lugar!')+'</h3>'+
-    '<div class="gatoimg m'+stars+'"><img alt="" src="'+gatoFoto()+'">'+(stars===3?'<i>♥</i><i>♥</i><i>♥</i>':stars===2?'<i>♪</i><i>♪</i>':'<i>♪</i>')+'</div><p><b>'+(porFio?'Por um fio! A prateleira quase encheu e você virou o jogo.':pick([['Deu trabalho, mas ficou tudo no lugar.','O gatinho ajudou do jeito dele. Ficou arrumado!','O gatinho ficou de olho e aprovou.'],['O gatinho gostou!','Ficou um capricho.','O gatinho já escolheu onde deitar.','Cheirinho de casa arrumada.'],['O gatinho está ronronando de orgulho!','Impecável. O gatinho nem acredita.','Nenhum fio fora do lugar!','O gatinho quer morar aqui.','Arrumação de revista!']][stars-1],Math.random))+'</b></p>'+
+    '<div class="gatoimg m'+stars+'"><img alt="" src="'+gatoFoto()+'">'+(stars===3?'<i>♥</i><i>♥</i><i>♥</i>':stars===2?'<i>♪</i><i>♪</i>':'<i>♪</i>')+'</div><p><b>'+(porFio?pick(['Por um fio! A prateleira quase encheu e você virou o jogo.','Por um fio! Sobrou uma vaga só.','Por um fio! Foi no aperto, mas foi.'],Math.random):pick([['Deu trabalho, mas ficou tudo no lugar.','O gatinho ajudou do jeito dele. Ficou arrumado!','O gatinho ficou de olho e aprovou.'],['O gatinho gostou!','Ficou um capricho.','O gatinho já escolheu onde deitar.','Cheirinho de casa arrumada.'],['O gatinho está ronronando de orgulho!','Impecável. O gatinho nem acredita.','Nenhum fio fora do lugar!','O gatinho quer morar aqui.','Arrumação de revista!']][stars-1],Math.random))+'</b></p>'+
     '<div class="placar"><span>Erros<b>'+(G.err||0)+'</b></span><span>Nota<b class="nt">'+NT.g+'</b></span></div>'+
     (L.bonus?'<p><b>Fase bônus: '+bcx+' caixas fechadas dentro do tempo.</b></p>':'')+(recK!=null?'<div class="recado"><b>'+recTit(recK==='fim'?L.room:recK)+'</b>'+RECADOS[recK==='fim'?L.room:recK]+'</div>':'')+chegou+'<p>Você ganhou '+coins+' moedas'+(L.mode==='secret'?', um ímã e duas lupas':'')+'.</p>'+(recK!=null?'<p><small>Presente do cômodo fechado: +1 de cada ajuda.</small></p>':'')+(L.mode==='journey'?(pend?'<p><small><b>'+pend+'</b></small></p>':'<p><small>'+ROOMS[L.room].name+': '+feitas(L.room)+' de '+PER_ROOM+' fases · saldo '+(rico()?'∞':S.coins)+' moedas</small></p>'):''),
     [recK==='fim'&&['Ver a casa inteira',()=>{goHome();finalCasa()},1],next&&[L.mode==='zen'?'Outro cômodo':'Próxima fase',()=>startLevel(next),recK!=='fim'],['Ver a casa',goHome,!next&&recK!=='fim']]);
@@ -2211,10 +2214,10 @@ function lose(why){
     if(can)btns.push([free?'O gatinho devolve 3 objetos':'Devolver 3 por '+REVIVE_PRICE+' moedas',()=>{
       if(!free)S.coins-=REVIVE_PRICE;G.revived=true;save();closeModal();G.over=false;giveBack(3);timer=setInterval(tick,250)},1]);
   }
-  if(why==='full'&&G.revived&&PERD[G.L.id]>=2&&G.L.slots<6)btns.push(['Tentar com uma vaga a mais',()=>startLevel(Object.assign({},G.L,{slots:6}))]);
+  if(why==='full'&&G.revived&&PERD[G.L.id]>=2&&G.L.slots<6)btns.push(['Recomeçar com uma vaga a mais',()=>startLevel(Object.assign({},G.L,{slots:6}))]);
   btns.push(['Tentar de novo',()=>{contaPerda();startLevel(G.L)},!btns.length],['Ver a casa',goHome]);
   setTimeout(()=>G===g&&modal('<h3>'+(why==='time'?'Acabou o tempo':'A prateleira encheu')+'</h3><img alt="" src="'+gatoFoto()+'" style="width:130px;height:130px;display:block;margin:-6px auto 0"><p>'+
-    (why==='time'?'O cômodo secreto fechou antes de ficar pronto.':(!G.revived?'Não coube mais nada. O gatinho devolve 3 objetos ao cômodo, de graça, uma vez por fase.':S.coins>=REVIVE_PRICE?'Não coube mais nada. Dá para devolver mais 3 objetos por '+REVIVE_PRICE+' moedas.':'Não coube mais nada. O gatinho já ajudou nesta fase; agora é tentar de novo.'))+(why==='full'&&falta>0&&falta<=6?' '+(falta===1?'Só faltava 1 objeto no cômodo.':'Só faltavam '+falta+' objetos no cômodo.'):'')+'</p>',btns),500);
+    (why==='time'?'O cômodo secreto fechou antes de ficar pronto.':(!G.revived?'Não coube mais nada. O gatinho devolve 3 objetos ao cômodo, de graça, uma vez por fase.':S.coins>=REVIVE_PRICE?'Não coube mais nada. Dá para devolver mais 3 objetos por '+REVIVE_PRICE+' moedas.':'Não coube mais nada. O gatinho já ajudou nesta fase; agora é tentar de novo.'))+(why==='full'&&falta>0&&falta<=6?' '+(falta===1?'Faltava 1 objeto no cômodo.':'Faltavam '+falta+' objetos no cômodo.'):'')+'</p>',btns),500);
 }
 function goHome(){meioApaga();clearInterval(timer);endScene();G=null;closeModal();renderHome()}
 
@@ -2386,19 +2389,16 @@ function medShow(){
 const CADK='tnl-caderno';
 function cadLer(){try{const c=JSON.parse(localStorage.getItem(CADK)||'{}');c.f=c.f||{};return c}catch(e){return {f:{}}}}
 function cadGravar(c){try{localStorage.setItem(CADK,JSON.stringify(c))}catch(e){}}
-function cadAnota(L,i){if(!L||L.mode!=='journey')return;const c=cadLer();if(!c.visto)return;const r=c.f[L.id]=c.f[L.id]||[0,0,0];r[i]++;cadGravar(c)}
-const CADTXT='Este jogo anota, só neste celular, quantas vezes você tentou cada fase e se a prateleira encheu. Não anota hora nem quanto tempo você levou, e nada disso sai daqui. Serve para o Vitor acertar a dificuldade, e ele só vê se você mostrar.';
+function cadAnota(L,i){if(!L||L.mode!=='journey')return;const c=cadLer();if(!c.ligado)return;const r=c.f[L.id]=c.f[L.id]||[0,0,0];r[i]++;cadGravar(c)}
+const CADTXT='Se você ligar, o jogo anota, só neste celular, quantas vezes você tentou cada fase e quantas vezes a prateleira encheu. Não anota hora nem quanto tempo você levou, e nada sai daqui. Serve para acertar a dificuldade das fases, e só vê quem você mostrar.';
 function cadVer(){
   const c=cadLer(),ids=Object.keys(c.f).sort((a,b)=>{const x=a.split('-'),y=b.split('-');return x[0]-y[0]||x[1]-y[1]});
   const linhas=ids.map(id=>{const p=id.split('-'),r=c.f[id];return '<tr><td>'+journeyLevel(+p[0],+p[1]).name+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
-  modal('<h3>Caderno das fases</h3><p><small>'+CADTXT+'</small></p>'+(ids.length?'<div style="max-height:38vh;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:center"><tr><th style="text-align:left">Fase</th><th>Tentou</th><th>Encheu</th><th>Venceu</th></tr>'+linhas+'</table></div>':'<p>Ainda não há nada anotado.</p>'),[
-    ['Fechar',closeModal,1],ids.length&&['Apagar o caderno',()=>{cadGravar({f:{},visto:1});closeModal();toast('Caderno apagado.')}]]);
+  modal('<h3>Caderno das fases</h3><p><small>'+CADTXT+'</small></p>'+(ids.length?'<div style="max-height:38vh;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:center"><tr><th style="text-align:left">Fase</th><th>Tentou</th><th>Prateleira cheia</th><th>Venceu</th></tr>'+linhas+'</table></div>':'<p>'+(c.ligado?'Ainda não há nada anotado.':'O caderno está desligado.')+'</p>'),[
+    ['Fechar',closeModal,1],!c.ligado&&['Ligar o caderno',()=>{c.ligado=1;cadGravar(c);closeModal();toast('Caderno ligado.')}],c.ligado&&['Desligar e apagar o caderno',()=>{cadGravar({f:{}});closeModal();toast('Caderno desligado e apagado.')}]]);
   $('sheet').querySelectorAll('td:first-child').forEach(e=>e.style.textAlign='left');
 }
 $('cadBtn').onclick=cadVer;
-/* Aviso, uma vez só, de que o caderno existe. */
-setTimeout(()=>{const c=cadLer();if(c.visto||!$('home').classList.contains('on')||$('modal').classList.contains('on'))return;c.visto=1;cadGravar(c);
-  modal('<h3>Um aviso</h3><p>'+CADTXT+'</p><p><small>Dá para ver e apagar quando quiser em "Caderno das fases", no fim da tela inicial.</small></p>',[['Entendi',closeModal,1],['Ver o caderno',cadVer]])},1500);
 /* Conferência automática antes de publicar: com ?autoteste=1 a página começa uma fase, pega um objeto e escreve o resultado no título. */
 if(new URLSearchParams(location.search).has('autoteste')){
   const fim=t=>{document.title='AUTOTESTE '+t;if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))fetch('/__autoteste?r='+encodeURIComponent(t)).catch(()=>{})};
@@ -2414,9 +2414,9 @@ if(new URLSearchParams(location.search).has('autoteste')){
    Não grava progresso. O resultado fica na tela, no título e em window.CONF. Usada por ferramentas/conferir72.py. */
 if(new URLSearchParams(location.search).has('conf')&&E.R)(async()=>{
   const W=ms=>new Promise(r=>setTimeout(r,ms)),P=new URLSearchParams(location.search),de=+(P.get('de')||0),ate=+(P.get('ate')||ROOMS.length*PER_ROOM-1);
-  save=()=>{};saveLocal=()=>{};cadAnota=()=>{};meioGrava=()=>{};meioApaga=()=>{};
+  const meioG=meioGrava;save=()=>{};saveLocal=()=>{};cadAnota=()=>{};meioGrava=()=>{};meioApaga=()=>{};
   const spread=a=>{const pool=a.slice(),out=[];while(pool.length){const last=out.slice(-G.L.active).map(b=>b.cat);let i=pool.findIndex(b=>!last.includes(b.cat));if(i<0)i=0;out.push(pool.splice(i,1)[0])}return out};
-  const C={linhas:[],ruins:[],finas:[],fim:false};window.CONF=C;
+  const C={linhas:[],ruins:[],finas:[],cont:0,contFalha:[],fim:false};window.CONF=C;
   const tela=document.createElement('pre');tela.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:40vh;overflow:auto;z-index:9998;margin:0;background:rgba(0,0,0,.8);color:#fff;font:11px/1.3 ui-monospace,monospace;padding:6px';document.body.appendChild(tela);
   for(let g=de;g<=ate;g++){
     const room=Math.floor(g/PER_ROOM),j=g%PER_ROOM,base=journeyLevel(room,j),res=[];
@@ -2426,11 +2426,16 @@ if(new URLSearchParams(location.search).has('conf')&&E.R)(async()=>{
         if(!G||G===ant||!G.ready){res.push(-1);continue}
         let ok=0;for(let t=0;t<20;t++)if(solvableNow(spread(shuffled(G.kq,Math.random))))ok++;res.push(ok)}
     }catch(e){res.push('erro '+e.message)}
+    /* Fase guardada no meio: joga um terço, guarda, remonta e vê se "Continuar" fecha a conta. */
+    if(!base.bonus)try{let ant=G;startLevelNow(Object.assign({},base,{retry:2}));for(let i=0;i<400&&!(G&&G!==ant&&G.ready);i++)await W(100);
+      if(G&&G!==ant&&G.ready){const alvo=Math.floor(G.items.length/3);for(let k=0;k<alvo&&!G.over;k++){const w=wanted()||G.items.find(q=>q.state==='bau'&&!q.needKey)||G.items.find(q=>q.state==='chave')||G.items.find(q=>q.state==='scene'&&CATOF[q.kind]!=null);if(!w)break;if(w.state==='bau')openBau(w);else if(w.state==='chave'){useKey(w);await W(450)}else{takeItem(w,true);if(G.temp.length>=G.slots-1)giveBack(2)}}
+        await W(900);if(!G.over){meioG();const m=meioLer();if(m&&m.L.id===base.id){ant=G;startLevelNow(Object.assign({},m.L,{resume:m}));for(let i=0;i<400&&!(G&&G!==ant&&G.ready);i++)await W(100);C.cont++;if(!G.L.resume)C.contFalha.push(base.name)}else C.contFalha.push(base.name+' (não guardou)')}}
+    }catch(e){C.contFalha.push(base.name+' (erro '+e.message+')')}
     const l=base.name+' ('+base.n+' obj, '+base.active+' cx): '+res.join(' / ');C.linhas.push(l);
     if(!res.some(x=>x>0))C.ruins.push(base.name);else if(!(res[0]>=4))C.finas.push(base.name+' ['+res.join('/')+']');
     tela.textContent=C.linhas.slice(-14).join('\n');document.title='CONF '+(g-de+1)+'/'+(ate-de+1);
   }
-  C.fim=true;const r=(C.ruins.length||window.tnlErros?'FALHOU':'OK')+' '+(ate-de+1)+' fases · sem solução: '+(C.ruins.join(', ')||'nenhuma')+' · apertadas na 1ª montagem: '+(C.finas.join(', ')||'nenhuma')+' · erros: '+(window.tnlErros||0)+(window.tnlErros?' '+window.tnlErroTxt:'');
+  C.fim=true;const r=(C.ruins.length||window.tnlErros?'FALHOU':'OK')+' '+(ate-de+1)+' fases · sem solução: '+(C.ruins.join(', ')||'nenhuma')+' · apertadas na 1ª montagem: '+(C.finas.join(', ')||'nenhuma')+' · continuar testado em '+C.cont+', falhou em: '+(C.contFalha.join(', ')||'nenhuma')+' · erros: '+(window.tnlErros||0)+(window.tnlErros?' '+window.tnlErroTxt:'');
   C.resumo=r;document.title='CONF '+r;tela.textContent=r+'\n'+C.linhas.join('\n');
   if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))fetch('/__autoteste?r='+encodeURIComponent(r.slice(0,1500))).catch(()=>{});
 })();
