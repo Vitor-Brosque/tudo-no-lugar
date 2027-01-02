@@ -263,7 +263,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701021130';
+const VERSAO='202701021140';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -716,7 +716,7 @@ const HUEK={garrafa:1,fone:1,videogame:1,capacete:1,nave:1,batom:1,esmalte:1,per
 function hueTex(tex,h){
   const im=tex.image,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
   const d=x.getImageData(0,0,c.width,c.height),p=d.data,col=new T.Color(),o={};
-  for(let i=0;i<p.length;i+=4){col.setRGB(p[i]/255,p[i+1]/255,p[i+2]/255);col.getHSL(o);if(o.s<.12)continue;col.setHSL((o.h+h)%1,o.s*.72,o.l);p[i]=col.r*255;p[i+1]=col.g*255;p[i+2]=col.b*255}
+  for(let i=0;i<p.length;i+=4){col.setRGB(p[i]/255,p[i+1]/255,p[i+2]/255);col.getHSL(o);if(o.s<.12)continue;col.setHSL((o.h+h)%1,o.s*.95,o.l);p[i]=col.r*255;p[i+1]=col.g*255;p[i+2]=col.b*255}
   x.putImageData(d,0,0);const t=tex.clone();t.image=c;t.needsUpdate=true;return t;
 }
 function hueMat(mat,h){
@@ -728,7 +728,18 @@ function hueMat(mat,h){
   catch(e){m=base}
   HUEM.set(key,m);return m;
 }
-function tint(m,kind,r){if(!HUEK[kind])return;const h=HUES[Math.floor(r()*HUES.length)];if(h)m.traverse(o=>{if(o.isMesh&&o.userData.gl)o.material=hueMat(o.material,h)})}
+/* Modelos pálidos (eletrônicos e eletrodomésticos): cada um sai com uma cor forte sorteada, para não ficar tudo creme. */
+const KEN={notebook:1,teclado:1,monitor:1,mouse:1,caixasom:1,radio:1,televisao:1,luminaria:1,lixeira:1,cafeteira:1,torradeira:1,liquidificador:1,microondas:1,banquinho:1,caixa:1},KCOR=['#e2475c','#3f7fbf','#ffb020','#2fa36b','#8a5cd6','#ff7fae','#20b8c4','#ff7a2f'];
+function corMat(mat,hex){
+  const base=mat.userData.base||mat,key=base.uuid+'|c'+hex;if(HUEM.has(key))return HUEM.get(key);
+  let m=base;
+  try{if(!base.map){const o={},alvo={};base.color.getHSL(o);lin(hex).getHSL(alvo);
+      if(o.l>.35&&o.s>=.1){m=new T.MeshToonMaterial({color:base.color.clone(),gradientMap:grad()});m.color.setHSL(alvo.h,Math.max(alvo.s,.55),Math.min(.62,Math.max(.4,alvo.l)));
+        const dim=new T.MeshToonMaterial({color:m.color.clone(),gradientMap:grad()});dim.color.multiply(lin('#cfc4bb'));m.userData.dim=dim;dim.userData.base=m}}}
+  catch(e){m=base}
+  HUEM.set(key,m);return m;
+}
+function tint(m,kind,r){if(KEN[kind]){const c=KCOR[Math.floor(r()*KCOR.length)];m.traverse(o=>{if(o.isMesh&&o.userData.gl)o.material=corMat(o.material,c)});return}if(!HUEK[kind])return;const h=HUES[Math.floor(r()*HUES.length)];if(h)m.traverse(o=>{if(o.isMesh&&o.userData.gl)o.material=hueMat(o.material,h)})}
 function prep(root,pack){
   root.traverse(m=>{
     if(!m.isMesh)return;
