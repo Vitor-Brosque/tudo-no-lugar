@@ -263,7 +263,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701021152';
+const VERSAO='202701021226';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -342,13 +342,13 @@ const CATS={},CATOF={};Object.keys(PLURAL).forEach(k=>{CATS[k]={name:PLURAL[k],k
 /* Cada tipo de objeto e os arquivos de modelo que ele pode usar (moldes diferentes de verdade).
    r/ = KayKit Restaurant Bits, f/ = KayKit Furniture Bits, k/ = Kenney Furniture Kit. Todos CC0. */
 const KF={
- prato:['c/prato1','c/prato2','c/prato3','c/prato4','c/prato5','r/bowl','r/bowl_small','r/plate','r/plate_small'],tigela:['r/bowl','r/bowl_small','r/bowl_dirty','r/food_stew'],frigideira:['r/pan_A','r/pan_B','r/pan_006'],
- panela:['r/pot_A','r/pot_B','r/pot_A_stew','r/pot_B_stew','r/pot_large','r/stew_pot'],hamburguer:['r/food_burger','r/food_vegetableburger'],cenoura:['r/food_ingredient_carrot','r/food_ingredient_carrot_pieces'],
- queijo:['r/food_ingredient_cheese','c/queijo2','r/food_ingredient_cheese_slice'],tomate:['r/food_ingredient_tomato','r/food_ingredient_tomato_slices'],alface:['r/food_ingredient_lettuce','r/food_ingredient_lettuce_slice'],
- cebola:['r/food_ingredient_onion','r/food_ingredient_onion_rings'],batata:['r/food_ingredient_potato','r/food_ingredient_potato_mashed'],carne:['r/food_ingredient_steak','r/food_ingredient_ham','r/food_ingredient_ham_cooked'],
- pao:['r/food_ingredient_bun','r/food_ingredient_bun_top'],pote:['r/jar_A_large','r/jar_B_medium','r/jar_C_small','r/jar_D_medium','c/pote1','c/pote2','c/pote3','c/pote4','c/pote5','c/pote6','c/pote7','c/pote8'],molho:['r/ketchup','r/mustard','c/molho1','c/molho2','c/molho3','c/molho4','c/molho5','c/molho6'],tabua:['r/cuttingboard','c/tabua2','c/tabua3'],
+ prato:['c/prato1','c/prato2','c/prato3','c/prato4','c/prato5','r/bowl','r/bowl_small'],tigela:['r/bowl','r/bowl_small','r/bowl_dirty','r/food_stew'],frigideira:['r/pan_A','r/pan_B','r/pan_006'],
+ panela:['r/pot_A','r/pot_B','r/pot_A_stew','r/pot_B_stew','r/pot_large'],hamburguer:['r/food_burger','r/food_vegetableburger'],cenoura:['r/food_ingredient_carrot'],
+ queijo:['r/food_ingredient_cheese','c/queijo2'],tomate:['r/food_ingredient_tomato'],alface:['r/food_ingredient_lettuce'],
+ cebola:['r/food_ingredient_onion'],batata:['r/food_ingredient_potato'],carne:['r/food_ingredient_steak','r/food_ingredient_ham','r/food_ingredient_ham_cooked'],
+ pao:['r/food_ingredient_bun'],pote:['c/pote1','c/pote2','c/pote3','c/pote4','c/pote5','c/pote6','c/pote7','c/pote8'],molho:['r/ketchup','r/mustard','c/molho1','c/molho2','c/molho3','c/molho4','c/molho5','c/molho6'],tabua:['r/cuttingboard','c/tabua2','c/tabua3'],
  tampa:['r/lid_A','r/lid_B','r/lid_large'],papel:['r/papertowel'],caixote:['r/crate_carrots','r/crate_tomatoes','r/crate_cheese','r/crate_buns','r/crate_lettuce','r/crate_onions','r/crate_ham','r/crate_potatoes','r/crate_steak','r/crate'],
- almofada:['f/pillow_A','f/pillow_B','k/pillow','k/pillowBlue','k/pillowLong','k/pillowBlueLong'],livros:['f/book_set','f/book_single','k/books','m/comicbooks_stacked'],livro:['f/book_single'],cacto:['f/cactus_medium_A','f/cactus_small_B','f/cactus_medium_B','f/cactus_small_A'],
+ almofada:['f/pillow_A','f/pillow_B'],livros:['f/book_set','f/book_single','m/comicbooks_stacked'],livro:['f/book_single'],cacto:['f/cactus_medium_A','f/cactus_small_B','f/cactus_medium_B','f/cactus_small_A'],
  retrato:['c/quadro1','c/quadro2','c/quadro3','c/quadro4','c/quadro5','c/quadro6'],quadro:['f/pictureframe_small_A','f/pictureframe_small_B','f/pictureframe_small_C','f/pictureframe_medium','n/frame_A','n/frame_B','n/frame_C','f/pictureframe_standing_A','f/pictureframe_standing_B'],abajur:['c/abajur1','c/abajur2','c/abajur3'],
  banquinho:['f/chair_stool','f/chair_stool_wood'],urso:['k/bear'],caixa:['k/cardboardBoxClosed','k/cardboardBoxOpen'],planta:['k/plantSmall1','k/plantSmall2','k/plantSmall3','k/pottedPlant'],radio:['k/radio'],bau:['m/comicbox_closed'],
  violao:['m/guitar_A','m/guitar_B'],camera:['m/instantcamera','m/instantcamera_green','c/camera_dslr','c/camera_filma'],guardachuva:['m/umbrella_blue','m/umbrella_green','m/umbrella_pink','m/umbrella_yellow','c/guarda_fechado','c/guarda_estampado'],garrafa:['m/waterbottle_A','m/waterbottle_B','c/garrafa1','c/garrafa2','c/garrafa3','c/garrafa4','c/garrafa5','c/garrafa6'],
@@ -359,7 +359,7 @@ const KF={
  fone:['n/cat_headphones_A','n/cat_headphones_B','n/cat_headphones_C','n/cat_headphones_D','c/fone_bud','c/fone_arco'],estojo:['n/guitarcase'],videogame:['n/handheld_console'],espelho:['n/ornate_mirror'],capacete:['n/bicycle_helmet','m/mining_helmet'],picles:['n/pickle_jar'],nave:['s/lander_A','s/lander_B','s/spacetruck'],
  batom:['q/bottle_lipstick','q/bottle_lipstick_002','c/batom1','c/batom2','c/batom3','c/batom4'],esmalte:['q/bottle_nail_polish'],perfume:['q/bottle_perfume','c/perfume1','c/perfume2','c/perfume3'],pincel:['q/brush_large_blush','q/brush_large_fan','q/brush_large_blender'],paleta:['q/make_up_pallete_open','q/make_up_pallete_open_005','q/make_up_pallete_open_006','q/make_up_pallete_open_007','c/paleta1','c/paleta2','c/paleta3'],po:['q/make_up_powder_open'],necessaire:['q/container_bag'],creme:['q/lotion_bottle_large','q/lotion_tube'],
  notebook:['k/laptop'],teclado:['k/computerKeyboard'],monitor:['k/computerScreen'],caixasom:['k/speaker','k/speakerSmall'],televisao:['k/televisionVintage','k/televisionModern'],
- luminaria:['k/lampRoundTable','k/lampSquareTable','f/lamp_table'],lixeira:['k/trashcan'],travesseiro:['c/travesseiro1','c/trav_rolo','c/trav_coracao'],cafeteira:['k/kitchenCoffeeMachine'],torradeira:['k/toaster'],liquidificador:['k/kitchenBlender'],
+ luminaria:['f/lamp_table'],lixeira:['k/trashcan'],travesseiro:['c/travesseiro1','c/trav_rolo','c/trav_coracao'],cafeteira:['k/kitchenCoffeeMachine'],torradeira:['k/toaster'],liquidificador:['k/kitchenBlender'],
  tapete:['f/rug_rectangle_A','f/rug_rectangle_stripes_B'],bolsa:['n/ghost_tote'],guirlanda:['n/autumn_wreath'],fogaolenha:['m/woodstove'],cardapio:['r/menu'],idolo:['m/idol_A','m/idol_B'],faca:['r/knife'],escorredor:['r/dishrack','r/dishrack_plates'],refeicao:['r/food_dinner'],microondas:['k/kitchenMicrowave'],mouse:['k/computerMouse']
 };
 /* Medida real de cada objeto, em metros (a maior dimensão). A cadeira do cenário tem 0,9 m e mede 0,98 no jogo,
@@ -369,13 +369,13 @@ const KF={
    No Camarim tudo é miúdo (batom, esmalte), então o cômodo inteiro é visto 1,6 vez maior: a proporção entre os objetos dele se mantém. */
 const RSC=typeof view2d==='function'?[1,1,1,1.6,1.1,1.1]:[1.22,1.22,1.22,1.5,1.32,1.32];
 const REAL={prato:.26,tigela:.2,frigideira:.42,panela:.32,hamburguer:.13,cenoura:.18,queijo:.16,tomate:.09,alface:.18,cebola:.09,batata:.1,carne:.22,pao:.12,pote:.15,molho:.2,tabua:.38,tampa:.24,papel:.28,caixote:.42,
- almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.3,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,presV:.22,presA:.22,presAm:.22,presVd:.22,chave:.3,espanador:.34,broto:.22,jujuba:.2,bombom:.12,confeito:.2,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,pano:.5,tapete:1.1,bolsa:.36,guirlanda:.4,fogaolenha:.7,cardapio:.3,idolo:.3,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
+ almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.3,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,presV:.22,presA:.22,presAm:.22,presVd:.22,chave:.3,espanador:.34,broto:.22,jujuba:.2,bombom:.12,confeito:.2,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,pano:.5,tapete:.75,bolsa:.36,guirlanda:.4,fogaolenha:.7,cardapio:.3,idolo:.3,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.85,Math.max(.34,.26+1.15*REAL[k])));
 const RK=[
- ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles','laranja','sucolaranja','garfo','colher','jujuba','bombom','confeito','cafeteira','torradeira','liquidificador','microondas','pano','cardapio'],
- ['almofada','travesseiro','abajur','despertador','chinelo','pelucia','cubo','patins','lirio','gibi','urso','livro','quadro','luminaria','caixa','pano','tapete'],
- ['livros','cacto','flor','retrato','vela','controle','xicara','camera','malaviagem','globo','passaporte','guardachuva','planta','banquinho','lixeira','tapete','almofada']];
-RK.push(['batom','esmalte','perfume','pincel','paleta','po','necessaire','creme','vestido','lirio','espelho','pano','bolsa','guirlanda'],['violao','estojo','fone','vinil','pulseira','microfone','melancia','sabre','videogame','nave','caixasom','radio','televisao','notebook','teclado','monitor','mouse','capacete','idolo'],['laranja','cxlaranja','cesto','sucolaranja','laranjeira','trator','botina','chapeupalha','regador','balde','placa','pano','fogaolenha','guirlanda']);
+ ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles','laranja','sucolaranja','garfo','colher','jujuba','bombom','confeito','pano'],
+ ['almofada','travesseiro','abajur','despertador','chinelo','pelucia','cubo','patins','lirio','gibi','livro','quadro','luminaria','pano','tapete'],
+ ['livros','cacto','flor','retrato','vela','controle','xicara','camera','malaviagem','globo','passaporte','guardachuva','banquinho','tapete','almofada']];
+RK.push(['batom','esmalte','perfume','pincel','paleta','po','necessaire','creme','vestido','lirio','espelho','pano','bolsa','guirlanda'],['violao','estojo','fone','vinil','pulseira','microfone','melancia','sabre','videogame','nave','capacete','idolo'],['laranja','cxlaranja','cesto','sucolaranja','laranjeira','trator','botina','chapeupalha','regador','balde','placa','pano','fogaolenha','guirlanda']);
 ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 /* Móveis de cada cômodo: [arquivo, x, z, giro, opções]. Carregados antes de a fase começar. */
 const FURN=[
@@ -1498,12 +1498,12 @@ function blockers(it){
   if(!it.body)return [];
   if(nearCat(it))return [GATOB];
   const a=boxOf(it);
-  if(typeof view2d==='function'){const ra=tela2d(a);return G.items.filter(o=>{if(o===it||o.state!=='scene'||!o.body)return false;const b=boxOf(o);if(covers(a,b))return true;const rb=tela2d(b);if(rb.d<ra.d+.12)return false;
-      const ox=Math.min(ra.x1,rb.x1)-Math.max(ra.x0,rb.x0),oy=Math.min(ra.y1,rb.y1)-Math.max(ra.y0,rb.y0);return ox>0&&oy>0&&ox*oy>.42*(ra.x1-ra.x0)*(ra.y1-ra.y0)})}
+  if(typeof view2d==='function'){const ra=tela2d(a),ini=G.L.mode==='journey'&&G.L.room===0&&G.L.j<2;return G.items.filter(o=>{if(o===it||o.state!=='scene'||!o.body)return false;const b=boxOf(o);if(covers(a,b))return true;if(ini||covers(b,a))return false;const rb=tela2d(b);if(rb.d<ra.d+.12)return false;
+      const ox=Math.min(ra.x1,rb.x1)-Math.max(ra.x0,rb.x0),oy=Math.min(ra.y1,rb.y1)-Math.max(ra.y0,rb.y0);return ox>0&&oy>0&&ox*oy>.62*(ra.x1-ra.x0)*(ra.y1-ra.y0)})}
   return G.items.filter(o=>o!==it&&o.state==='scene'&&o.body&&covers(a,boxOf(o)));
 }
 /* Na 2D (câmera parada) vale a regra de quem joga olhando: objeto na frente que tampa boa parte do de trás prende o de trás. */
-function tela2d(b){const cy=Math.cos(.78),sy=Math.sin(.78),cp=Math.cos(.8),sp=Math.sin(.8),x=(b.x0+b.x1)/2,y=(b.y0+b.y1)/2,z=(b.z0+b.z1)/2,hx=(b.x1-b.x0)*.4,hy=(b.y1-b.y0)*.4,hz=(b.z1-b.z0)*.4,
+function tela2d(b){const cy=Math.cos(.78),sy=Math.sin(.78),cp=Math.cos(.8),sp=Math.sin(.8),x=(b.x0+b.x1)/2,y=(b.y0+b.y1)/2,z=(b.z0+b.z1)/2,hx=(b.x1-b.x0)*.33,hy=(b.y1-b.y0)*.33,hz=(b.z1-b.z0)*.33,
   u=x*cy-z*sy,f=x*sy+z*cy,v=-f*sp+y*cp,du=hx*cy+hz*sy,dv=(hx*sy+hz*cy)*sp+hy*cp;return{x0:u-du,x1:u+du,y0:v-dv,y1:v+dv,d:f*cp+y*sp}}
 let HANDLE_ON;
 /* Maçaneta fica amarela enquanto houver objeto guardado no armário. */
@@ -1772,6 +1772,7 @@ function startLevel(L){
 }
 /* Montes (pedido do Vitor em 01/01/2027): na 3D, fase com 50 objetos ou mais usa só uma parte dos lugares do cômodo, para os objetos se amontoarem. */
 function montes(cells,n,L){/* só uma parte das casas recebe objeto, para eles caírem uns por cima dos outros (objeto de baixo fica preso) */
+  if(typeof view2d==='function')return cells.map((c,i)=>[c,Math.hypot(c.x,c.z)+(i%7)/7*1.4]).sort((p,q)=>p[1]-q[1]).slice(0,Math.max(10,Math.ceil(n/1.7))).map(p=>p[0]);
   return n<40?cells:cells.slice(0,Math.max(12,Math.ceil(n/3)));
   /* escolhe de 4 a 7 pontos afastados e fica só com os lugares em volta deles */
   const qt=Math.min(7,Math.max(4,Math.round(n/18))),cen=[];for(const c of cells){if(cen.length>=qt)break;if(cen.every(o=>Math.hypot(o.x-c.x,o.z-c.z)>1.7))cen.push(c)}
@@ -1875,7 +1876,8 @@ function solvableNow(q0){
     const live=its.filter(x=>x.on),free=live.filter(x=>!x.bl.some(o=>o.on)),want=k=>boxes.findIndex(b=>b&&b.k===k&&b.c<b.need);
     const m=free.find(x=>want(x.k)>=0);
     if(m){const i=want(m.k);m.on=false;boxes[i].c++;fill(i);continue}
-    const dig=free.filter(x=>live.some(n=>want(n.k)>=0&&n.bl.includes(x)));
+    const nec=new Set(),pil=live.filter(n=>want(n.k)>=0);while(pil.length){const n=pil.pop();n.bl.forEach(o=>{if(o.on&&!nec.has(o)){nec.add(o);pil.push(o)}})}
+    const dig=free.filter(x=>nec.has(x));
     if(!dig.length)return false;
     dig.sort((a,b)=>((q.findIndex(z=>z.k===a.k)+1)||99)-((q.findIndex(z=>z.k===b.k)+1)||99));
     dig[0].on=false;shelf.push(dig[0].k);if(shelf.length>=slots)return false;
@@ -1988,7 +1990,7 @@ function takeItem(it,forced){
   if(it.cont&&!G.R.cont.open&&!forced)return;
   if(it.cover&&it.dust&&!forced&&temEspanador()){snd(160,.12,'square',.04);tween(320,(e,p)=>{it.m.rotation.z=Math.sin(p*Math.PI*4)*.22*(1-p)},()=>{it.m.rotation.z=0},true);toast('Está empoeirado. Ache o espanador pelo cômodo e toque nele.');return}
   if(it.cover&&!forced&&!blocked(it)){uncover(it);return}
-  if(!forced&&blocked(it)){snd(160,.12,'square',.04);tween(320,(e,p)=>{it.m.rotation.z=Math.sin(p*Math.PI*4)*.22*(1-p)},()=>{it.m.rotation.z=0},true);{const bk=blockers(it)[0];if(bk===GATOB||!bk.m){toast('O gatinho está em cima. Toque nele para ele mudar de lugar.');return}tween(460,(e,p)=>{bk.m.rotation.z=Math.sin(p*Math.PI*4)*.3*(1-p)},()=>{bk.m.rotation.z=0},true)}toast('Está preso embaixo de: '+(NAMES[blockers(it)[0].kind]||'outro objeto'));return}
+  if(!forced&&blocked(it)){snd(160,.12,'square',.04);tween(320,(e,p)=>{it.m.rotation.z=Math.sin(p*Math.PI*4)*.22*(1-p)},()=>{it.m.rotation.z=0},true);{const bk=blockers(it)[0];if(bk===GATOB||!bk.m){toast('O gatinho está em cima. Toque nele para ele mudar de lugar.');return}tween(460,(e,p)=>{bk.m.rotation.z=Math.sin(p*Math.PI*4)*.3*(1-p)},()=>{bk.m.rotation.z=0},true)}toast((typeof view2d==='function'?'Tire primeiro: ':'Está preso embaixo de: ')+(NAMES[blockers(it)[0].kind]||'outro objeto'));return}
   G.last=Date.now();$('tip').classList.add('off');
   const parDele=it.par;if(parDele)desamarra(it);
   const from=screenOf(it);E.scene.remove(it.g);it.state='out';E.dirty=true;E.sd=true;

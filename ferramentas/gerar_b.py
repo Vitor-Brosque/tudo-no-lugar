@@ -53,7 +53,7 @@ rep("'+(camFree()?'Arraste para girar e inclinar, dois dedos para aproximar.':'A
 import time as _t
 a,_n=re.subn(r"const VERSAO='\d+'","const VERSAO='"+_t.strftime('%Y%m%d%H%M')+"'",a);assert _n==1
 # cena em tela cheia, com as caixas e os botões por cima
-rep(".screen.on{display:flex}",".screen.on{display:flex}\n#stage{position:absolute!important;inset:0;border-radius:0!important;z-index:0}#stage::before{display:none}\n#play>.top,#boxrow,#shelf,.boosts{position:relative;z-index:1}.boosts{margin-top:auto}#camBtn{display:none}\n#tip{bottom:calc(92px + env(safe-area-inset-bottom))!important}\n.top .name,.top .meter{text-shadow:0 1px 0 #fff8,0 0 6px #fff}")
+rep(".screen.on{display:flex}",".screen.on{display:flex}\n#stage{position:absolute!important;inset:0;border-radius:0!important;z-index:0}#stage::before{display:none}\n#play>.top,#boxrow,#shelf,.boosts{position:relative;z-index:1}.boosts{margin-top:auto}#camBtn{display:none}\n#tip{top:auto!important;bottom:calc(92px + env(safe-area-inset-bottom))!important}\n.top .name,.top .meter{text-shadow:0 1px 0 #fff8,0 0 6px #fff}")
 js=a[a.rindex("<script>")+8:a.rindex("</script>")];open('c.js','w',encoding='utf-8').write(js)
 r=subprocess.run(['node','--check','c.js'],capture_output=True,text=True);print(r.returncode,r.stderr[:300])
 if r.returncode:sys.exit(1)
