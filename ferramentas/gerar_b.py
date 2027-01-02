@@ -23,17 +23,20 @@ rep("position+onormal*0.012;","position+onormal*0.016;")
 i=a.index("function camFree(){");j=a.index("$('camBtn').onclick",i);j=a.index("\n",j)
 a=a[:i]+"""function camFree(){return false}
 /* Vista fixa da 2D: de perto, cômodo cortado pelas bordas, centro um pouco abaixo do meio (as caixas ficam por cima, no alto). */
-function view2d(){const as=Math.min(innerWidth,520)/innerHeight,zoom=1.9,S=Math.max(5.35/as,4.4),W=S*as/zoom,Hh=S/zoom,yaw=.78,pitch=.8,g=Hh*.2/Math.sin(pitch);return{yaw,pitch,zoom,W,Hh,tx:-Math.sin(yaw)*g,tz:-Math.cos(yaw)*g}}
+function view2d(){const as=Math.min(innerWidth,520)/innerHeight,zoom=2.5,S=Math.max(5.35/as,4.4),W=S*as/zoom,Hh=S/zoom,yaw=.78,pitch=.8,g=Hh*.2/Math.sin(pitch);return{yaw,pitch,zoom,W,Hh,tx:-Math.sin(yaw)*g,tz:-Math.cos(yaw)*g}}
 function camPreset(){const v=view2d();E.yaw=v.yaw;E.pitch=v.pitch;E.zoom=v.zoom;E.tx=v.tx;E.tz=v.tz}"""+a[j:]
 rep("if(moved>8){E.yaw-=dx*.009;","if(false){E.yaw-=dx*.009;")
+# na 2D o dedo passeia pelo cômodo (câmera perto, cômodo maior que a tela)
+rep("function passeia(){if(typeof view2d==='function')return false;","function passeia(){if(typeof view2d==='function')return true;")
+a,_q=re.subn(r"-3\.6,3\.6\)","-4.6,4.6)",a);assert _q==2,_q
 rep("ptrs.size===0&&moved<=8&&","ptrs.size===0&&moved<=24&&")
 rep("tween(1400,p=>{E.yaw=.78+1.5*(1-p);camUpdate()});","camPreset();camUpdate();")
 # objetos só na parte da cena que aparece na tela, e em pilha densa
-rep("open=all,kp={};","V2=view2d(),open=all.filter(c=>{const dx=c.x-V2.tx,dz=c.z-V2.tz,sx=dx*Math.cos(V2.yaw)-dz*Math.sin(V2.yaw),sy=-(dx*Math.sin(V2.yaw)+dz*Math.cos(V2.yaw))*Math.sin(V2.pitch)+(c.h-.4)*Math.cos(V2.pitch);return Math.abs(sx)<V2.W*.82&&sy>-V2.Hh*.66&&sy<V2.Hh*.32}),kp={};")
+# com o passeio, os objetos ocupam o cômodo inteiro (antes ficavam só na parte que aparecia na tela)
 rep("      if(r()<(L.hide||0)){const hz=r()<.5,","      if(false){const hz=r()<.5,")
 rep("if(!ok&&a&&r()<.22)for(","if(false)for(")
 rep("Math.hypot(p[0]-x,p[1]-z)<1.5)","Math.hypot(p[0]-x,p[1]-z)<1.0)")
-rep("ok=room2(x,z,L.pile||2)}","ok=room2(x,z,(L.pile||2)+2)}")
+rep("ok=room2(x,z,L.pile||2)}","ok=room2(x,z,(L.pile||2)+1)}")
 rep("const nv=spawnPhys(k,clamp(x,-3,3),","const nv=spawnPhys(k,clamp(x,-3.2,3.2),")
 rep("clamp(z,-3,3),r,world);","clamp(z,-3.2,3.2),r,world);")
 rep("TS[k]=Math.min(.85,Math.max(.34,.26+1.15*REAL[k]))","TS[k]=Math.min(.95,Math.max(.44,.34+1.25*REAL[k]))")

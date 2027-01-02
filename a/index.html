@@ -263,7 +263,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701021123';
+const VERSAO='202701021130';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -335,7 +335,7 @@ Object.assign(PLURAL,{laranja:'Laranjas',cxlaranja:'Caixas de laranja',sucolaran
 Object.assign(NAMES,{laranja:'laranja',cxlaranja:'caixa de laranja',sucolaranja:'suco de laranja',laranjeira:'laranjeira',trator:'trator',botina:'bota',chapeupalha:'chapéu de palha',vestido:'vestido',vinil:'disco',pulseira:'pulseira da amizade',microfone:'microfone',melancia:'melancia',sabre:'sabre de luz',malaviagem:'mala',globo:'globo',passaporte:'passaporte',lirio:'lírio'});
 Object.assign(PLURAL,{cesto:'Cestos de laranja',regador:'Regadores',balde:'Baldes',placa:'Placas',garfo:'Garfos',colher:'Colheres',despertador:'Despertadores',chinelo:'Chinelos',vela:'Velas',controle:'Controles remotos',xicara:'Xícaras',travesseiro:'Travesseiros',nave:'Naves',faca:'Facas'});
 Object.assign(NAMES,{cesto:'cesto de laranja',regador:'regador',balde:'balde',placa:'placa',garfo:'garfo',colher:'colher',despertador:'despertador',chinelo:'chinelo',vela:'vela',controle:'controle remoto',xicara:'xícara',travesseiro:'travesseiro'});
-Object.assign(PLURAL,{jujuba:'Balas de goma',bombom:'Bombons',confeito:'Confeitos'});Object.assign(NAMES,{jujuba:'bala de goma',bombom:'bombom',confeito:'confeito'});
+Object.assign(PLURAL,{pano:'Panos'});Object.assign(NAMES,{pano:'pano'});Object.assign(PLURAL,{jujuba:'Balas de goma',bombom:'Bombons',confeito:'Confeitos'});Object.assign(NAMES,{jujuba:'bala de goma',bombom:'bombom',confeito:'confeito'});
 Object.assign(PLURAL,{presV:'Presentes vermelhos',presA:'Presentes azuis',presAm:'Presentes amarelos',presVd:'Presentes verdes'});Object.assign(NAMES,{presV:'presente vermelho',presA:'presente azul',presAm:'presente amarelo',presVd:'presente verde'});
 const CATS={},CATOF={};Object.keys(PLURAL).forEach(k=>{CATS[k]={name:PLURAL[k],kinds:[k]};CATOF[k]=k});
 /* O que existe em cada cômodo: objetos que fazem sentido naquele lugar, com pouca repetição entre cômodos. */
@@ -355,7 +355,7 @@ const KF={
  pelucia:['m/chicken_plushie_A','c/pel_gato','c/pel_coelho'],cubo:['m/puzzlecube_complete'],patins:['m/rollerskate_A','m/rollerskate_B'],flor:['m/flax_flower_A','m/flax_flower_B'],gibi:['c/gibi1','c/gibi2','c/gibi3','c/gibi4','c/gibi5','c/gibi6'],taco:['m/taco'],presV:['c/presV'],presA:['c/presA'],presAm:['c/presAm'],presVd:['c/presVd'],chave:['c/chave'],espanador:['c/espanador'],broto:['c/broto'],jujuba:['c/jujuba'],bombom:['c/bombom'],confeito:['c/confeito'],
  cesto:['c/cesto'],regador:['c/regador'],balde:['c/balde'],placa:['c/placa'],garfo:['c/garfo'],colher:['c/colher'],despertador:['c/despertador1','c/desp_digital','c/desp_retro'],chinelo:['c/chinelo1','c/chin_pantufa','c/chin_slide'],vela:['c/vela1','c/vela_pote','c/vela_castical','c/vela_rechaud'],controle:['c/controle'],xicara:['c/xicara1','c/xicara_caneca','c/xicara_copo'],
  laranja:['c/laranja','c/laranja2','c/laranja3'],cxlaranja:['c/cxlaranja'],sucolaranja:['c/sucolaranja'],laranjeira:['c/laranjeira'],trator:['c/trator1','c/trator2','c/trator3'],botina:['c/botina','c/botina2','c/botina3'],chapeupalha:['c/chapeupalha'],vestido:['c/vestido1','c/vestido2','c/vestido3','c/vestido4'],
- vinil:['c/vinil1','c/vinil2','c/vinil3','c/vinil4','c/vinil5','c/vinil6','c/vinil7','c/vinil8','c/vinil9','c/vinil10','c/vinil11'],pulseira:['c/pulseira','c/pulseira2','c/pulseira3','c/pulseira4'],microfone:['c/microfone','c/microfone2','c/microfone3'],melancia:['c/melancia','c/melancia2','c/melancia3'],sabre:['c/sabre1','c/sabre2','c/sabre3','c/sabre4'],malaviagem:['c/mala1','c/mala_vintage','c/mala_mochila','c/mala_bolsa'],globo:['c/globo'],passaporte:['c/passaporte'],lirio:['c/lirio'],
+ vinil:['c/vinil1','c/vinil2','c/vinil3','c/vinil4','c/vinil5','c/vinil6','c/vinil7','c/vinil8','c/vinil9','c/vinil10','c/vinil11'],pulseira:['c/pulseira','c/pulseira2','c/pulseira3','c/pulseira4'],microfone:['c/microfone','c/microfone2','c/microfone3'],melancia:['c/melancia','c/melancia2','c/melancia3'],sabre:['c/sabre1','c/sabre2','c/sabre3','c/sabre4'],malaviagem:['c/mala1','c/mala_vintage','c/mala_mochila','c/mala_bolsa'],globo:['c/globo'],pano:['c/pano1','c/pano2','c/pano3','c/pano4'],passaporte:['c/passaporte'],lirio:['c/lirio'],
  fone:['n/cat_headphones_A','c/fone_bud','c/fone_arco'],estojo:['n/guitarcase'],videogame:['n/handheld_console'],espelho:['n/ornate_mirror'],capacete:['n/bicycle_helmet'],picles:['n/pickle_jar'],nave:['s/lander_A','s/lander_B','s/spacetruck'],
  batom:['c/batom1','c/batom2','c/batom3','c/batom4'],esmalte:['q/bottle_nail_polish'],perfume:['c/perfume1','c/perfume2','c/perfume3'],pincel:['q/brush_large_blush','q/brush_large_fan','q/brush_large_blender'],paleta:['c/paleta1','c/paleta2','c/paleta3'],po:['q/make_up_powder_open'],necessaire:['q/container_bag'],creme:['q/lotion_bottle_large','q/lotion_tube'],
  notebook:['k/laptop'],teclado:['k/computerKeyboard'],monitor:['k/computerScreen'],caixasom:['k/speaker','k/speakerSmall'],televisao:['k/televisionVintage','k/televisionModern'],
@@ -369,13 +369,13 @@ const KF={
    No Camarim tudo é miúdo (batom, esmalte), então o cômodo inteiro é visto 1,6 vez maior: a proporção entre os objetos dele se mantém. */
 const RSC=typeof view2d==='function'?[1,1,1,1.6,1.1,1.1]:[1.22,1.22,1.22,1.5,1.32,1.32];
 const REAL={prato:.26,tigela:.2,frigideira:.42,panela:.32,hamburguer:.13,cenoura:.18,queijo:.16,tomate:.09,alface:.18,cebola:.09,batata:.1,carne:.22,pao:.12,pote:.15,molho:.2,tabua:.38,tampa:.24,papel:.28,caixote:.42,
- almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.3,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,presV:.22,presA:.22,presAm:.22,presVd:.22,chave:.3,espanador:.34,broto:.22,jujuba:.2,bombom:.12,confeito:.2,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
+ almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.3,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,presV:.22,presA:.22,presAm:.22,presVd:.22,chave:.3,espanador:.34,broto:.22,jujuba:.2,bombom:.12,confeito:.2,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,pano:.5,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.85,Math.max(.34,.26+1.15*REAL[k])));
 const RK=[
- ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles','laranja','sucolaranja','garfo','colher','jujuba','bombom','confeito','cafeteira','torradeira','liquidificador','microondas'],
- ['almofada','travesseiro','abajur','despertador','chinelo','pelucia','cubo','patins','lirio','gibi','urso','livro','quadro','luminaria','caixa'],
+ ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles','laranja','sucolaranja','garfo','colher','jujuba','bombom','confeito','cafeteira','torradeira','liquidificador','microondas','pano'],
+ ['almofada','travesseiro','abajur','despertador','chinelo','pelucia','cubo','patins','lirio','gibi','urso','livro','quadro','luminaria','caixa','pano'],
  ['livros','cacto','flor','retrato','vela','controle','xicara','camera','malaviagem','globo','passaporte','guardachuva','planta','banquinho','lixeira']];
-RK.push(['batom','esmalte','perfume','pincel','paleta','po','necessaire','creme','vestido','lirio','espelho'],['violao','estojo','fone','vinil','pulseira','microfone','melancia','sabre','videogame','nave','caixasom','radio','televisao','notebook','teclado','monitor','mouse','capacete'],['laranja','cxlaranja','cesto','sucolaranja','laranjeira','trator','botina','chapeupalha','regador','balde','placa']);
+RK.push(['batom','esmalte','perfume','pincel','paleta','po','necessaire','creme','vestido','lirio','espelho','pano'],['violao','estojo','fone','vinil','pulseira','microfone','melancia','sabre','videogame','nave','caixasom','radio','televisao','notebook','teclado','monitor','mouse','capacete'],['laranja','cxlaranja','cesto','sucolaranja','laranjeira','trator','botina','chapeupalha','regador','balde','placa','pano']);
 ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 /* Móveis de cada cômodo: [arquivo, x, z, giro, opções]. Carregados antes de a fase começar. */
 const FURN=[
@@ -785,6 +785,7 @@ const QUADROS={
 };
 function quadro(fr,draw,w,h){const t=cTex(draw);return cGR(cBX(w,h,.09,fr,0,h/2,0,-.12,0,0),cMap(cBX(w-.16,h-.16,.02,'#fff',0,h/2,.05,-.12,0,0),t),cBX(.07,h*.72,.07,fr,0,h*.34,-.16,.42,0,0))}
 function pulseira(cols,y){const g=[];for(let i=0;i<14;i++){const a=i/14*6.2832;g.push(i%5===2?cBX(.13,.13,.13,'#ffffff',Math.cos(a)*.36,y,Math.sin(a)*.36,0,-a,0):cSP(.085,cols[i%cols.length],Math.cos(a)*.36,y,Math.sin(a)*.36))}return g}
+function pano(c,l){return cGR(cBX(1,.06,.66,c,0,.03,0),[-.36,.36].map(x=>cBX(.07,.064,.66,l,x,.031,0)),cBX(.05,.064,.5,l,0,.031,0),[-.22,0,.22].map(z=>[-.52,.52].map(x=>cBX(.05,.04,.1,c,x,.02,z))))}
 function sabre(col){return cGR(cCY(.07,.07,.34,'#9aa0aa',0,.17,0),cCY(.085,.085,.05,'#3a3f4a',0,.06,0),cCY(.085,.085,.05,'#3a3f4a',0,.3,0),cBX(.05,.06,.05,'#e2475c',.07,.2,0),cCY(.05,.05,.95,col,0,.82,0),cSP(.05,col,0,1.295,0))}
 function mala(col,dk){return cGR(cBX(.66,.86,.3,col,0,.5,0),cBX(.68,.06,.32,dk,0,.32,0),cBX(.68,.06,.32,dk,0,.68,0),cCY(.02,.02,.26,'#8a8f9a',-.16,1.06,0),cCY(.02,.02,.26,'#8a8f9a',.16,1.06,0),cBX(.38,.05,.05,'#3a3f4a',0,1.2,0),
   cSP(.06,'#2b2b2b',-.24,.05,.1),cSP(.06,'#2b2b2b',.24,.05,.1),cSP(.06,'#2b2b2b',-.24,.05,-.1),cSP(.06,'#2b2b2b',.24,.05,-.1),cBX(.16,.12,.02,'#f4d03f',-.14,.5,.16,0,0,.2),cCY(.08,.08,.02,'#e2475c',.16,.82,.16,R2,0,0),cBX(.14,.1,.02,'#58c2a4',.14,.48,.16,0,0,-.25))}
@@ -822,6 +823,7 @@ const CODE={
  sabre1:()=>sabre('#6fd0ff'),sabre2:()=>sabre('#7dff8a'),sabre3:()=>sabre('#ff5a5a'),sabre4:()=>sabre('#c77dff'),
  mala1:()=>mala('#3f7fbf','#2f5f8f'),mala2:()=>mala('#ff8fc0','#d96a9c'),mala3:()=>mala('#ffd23f','#d9a441'),
  globo:()=>cGR(cCY(.22,.26,.06,'#7a4a24',0,.03,0),cCY(.03,.03,.22,'#7a4a24',0,.17,0),cSP(.4,'#3f9fe0',0,.66,0),[[.3,.8,.2],[-.25,.74,.26],[.1,.5,.36],[-.3,.6,-.24],[.2,.9,-.26],[.34,.56,-.14],[-.1,1.0,.1]].map(p=>cSP(.15,'#4fb04a',p[0]*.93,(p[1]-.66)*.93+.66,p[2]*.93,0,0,0,1,.8,1)),cTO(.44,.022,'#d9a441',0,.66,0,0,0,.4)),
+ pano1:()=>pano('#f6ead2','#c98a5a'),pano2:()=>pano('#b85c6e','#f3d9dd'),pano3:()=>pano('#6f9fd8','#ffffff'),pano4:()=>pano('#f4c542','#fff7df'),
  passaporte:()=>cGR(cBX(.5,.7,.1,'#22386b',0,.35,0),cBX(.46,.66,.11,'#f3ead6',.01,.35,0),cBX(.5,.7,.04,'#22386b',0,.35,.035),cCY(.11,.11,.03,'#e8c66a',0,.42,.05,R2,0,0),cBX(.26,.035,.03,'#e8c66a',0,.2,.05),cBX(.2,.03,.03,'#e8c66a',0,.14,.05)),
  lirio:()=>{const g=cGR(cLA([[0,0],[.17,0],[.21,.2],[.12,.42],[.17,.5],[0,.5]],'#bfe6ff'),cCY(.025,.025,.62,'#3f9a3a',0,.8,0),cSP(.16,'#3f9a3a',.14,.72,0,0,0,-.9,1,.22,.5),cSP(.16,'#3f9a3a',-.14,.84,0,0,0,.9,1,.22,.5));
    for(let i=0;i<6;i++){const p=new T.Group();p.position.set(0,1.1,0);p.rotation.y=i*1.0472;p.add(cSP(.24,i%2?'#ff8fc0':'#ff6fae',0,.14,.2,.95,0,0,.42,1,.2));g.add(p)}
@@ -1768,6 +1770,7 @@ function startLevelNow(L){
   list=shuffled(list,r);
   const nb=C?(L.baus||0):0,inner=list.splice(0,nb*3);
   const RG=['laranja','laranjeira','cxlaranja','cesto'],sem=[];if(C&&L.regar)for(let q=list.length-1;q>=0&&sem.length<3;q--)if(RG.includes(list[q]))sem.push(list.splice(q,1)[0]);
+  list=list.filter(k=>k==='pano').concat(list.filter(k=>k!=='pano'));
   let items,world=null;
   if(C){
     world=makeWorld(R);
