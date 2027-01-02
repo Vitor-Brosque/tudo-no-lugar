@@ -255,7 +255,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701012131';
+const VERSAO='202701012141';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -1935,7 +1935,7 @@ function takeItem(it,forced){
   if(!G||G.over||!G.ready||it.state!=='scene')return;
   if(it.cont&&!G.R.cont.open&&!forced)return;
   if(it.cover&&!forced&&!blocked(it)){uncover(it);return}
-  if(!forced&&blocked(it)){snd(160,.12,'square',.04);tween(320,(e,p)=>{it.m.rotation.z=Math.sin(p*Math.PI*4)*.22*(1-p)},()=>{it.m.rotation.z=0},true);{const bk=blockers(it)[0];tween(460,(e,p)=>{bk.m.rotation.z=Math.sin(p*Math.PI*4)*.3*(1-p)},()=>{bk.m.rotation.z=0},true)}toast('Está preso embaixo de: '+NAMES[blockers(it)[0].kind]);return}
+  if(!forced&&blocked(it)){snd(160,.12,'square',.04);tween(320,(e,p)=>{it.m.rotation.z=Math.sin(p*Math.PI*4)*.22*(1-p)},()=>{it.m.rotation.z=0},true);{const bk=blockers(it)[0];if(bk===GATOB||!bk.m){toast('O gatinho está em cima. Toque nele para ele mudar de lugar.');return}tween(460,(e,p)=>{bk.m.rotation.z=Math.sin(p*Math.PI*4)*.3*(1-p)},()=>{bk.m.rotation.z=0},true)}toast('Está preso embaixo de: '+(NAMES[blockers(it)[0].kind]||'outro objeto'));return}
   G.last=Date.now();$('tip').classList.add('off');
   const parDele=it.par;if(parDele)desamarra(it);
   const from=screenOf(it);E.scene.remove(it.g);it.state='out';E.dirty=true;E.sd=true;
@@ -2001,7 +2001,8 @@ function pointAt(turn){
     const want=closed?.5:Math.atan2(it.g.position.x,it.g.position.z);let d=want-E.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));const y0=E.yaw;
     tween(450,p=>{E.yaw=y0+d*p;camUpdate()});
   }
-  const top=blockers(it)[0],tg=top||it,door=closed&&!top;
+  const top0=blockers(it)[0],noGato=top0===GATOB,top=top0&&top0.m?top0:null,tg=top||it,door=closed&&!top;
+  if(turn&&noGato)toast('Está embaixo do gatinho. Toque nele para ele mudar de lugar.');
   if(turn){if(top)toast(closed?'Está no armário. Tire o que está na frente da porta.':'Está embaixo de outro objeto. Tire o de cima.');else if(closed)toast('Está dentro do armário. Toque na porta.')}
   const obj=door?G.R.cont.g:tg.m,s0=door?1:tg.sc;
   tween(1300,(e,p)=>{obj.scale.setScalar(s0*(1+.25*Math.abs(Math.sin(p*Math.PI*3))))},()=>obj.scale.setScalar(s0),true);
