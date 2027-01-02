@@ -267,7 +267,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701012328';
+const VERSAO='202701021058';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -359,7 +359,7 @@ const KF={
  pelucia:['m/chicken_plushie_A','c/pel_gato','c/pel_coelho'],cubo:['m/puzzlecube_complete'],patins:['m/rollerskate_A','m/rollerskate_B'],flor:['m/flax_flower_A','m/flax_flower_B'],gibi:['c/gibi1','c/gibi2','c/gibi3','c/gibi4','c/gibi5','c/gibi6'],taco:['m/taco'],presV:['c/presV'],presA:['c/presA'],presAm:['c/presAm'],presVd:['c/presVd'],chave:['c/chave'],espanador:['c/espanador'],broto:['c/broto'],jujuba:['c/jujuba'],bombom:['c/bombom'],confeito:['c/confeito'],
  cesto:['c/cesto'],regador:['c/regador'],balde:['c/balde'],placa:['c/placa'],garfo:['c/garfo'],colher:['c/colher'],despertador:['c/despertador1','c/desp_digital','c/desp_retro'],chinelo:['c/chinelo1','c/chin_pantufa','c/chin_slide'],vela:['c/vela1','c/vela_pote','c/vela_castical','c/vela_rechaud'],controle:['c/controle'],xicara:['c/xicara1','c/xicara_caneca','c/xicara_copo'],
  laranja:['c/laranja','c/laranja2','c/laranja3'],cxlaranja:['c/cxlaranja'],sucolaranja:['c/sucolaranja'],laranjeira:['c/laranjeira'],trator:['c/trator1','c/trator2','c/trator3'],botina:['c/botina','c/botina2','c/botina3'],chapeupalha:['c/chapeupalha'],vestido:['c/vestido1','c/vestido2','c/vestido3','c/vestido4'],
- vinil:['c/vinil1','c/vinil2','c/vinil3','c/vinil4','c/vinil5','c/vinil6','c/vinil7','c/vinil8','c/vinil9','c/vinil10','c/vinil11'],pulseira:['c/pulseira'],microfone:['c/microfone'],melancia:['c/melancia'],sabre:['c/sabre1','c/sabre2','c/sabre3','c/sabre4'],malaviagem:['c/mala1','c/mala_vintage','c/mala_mochila','c/mala_bolsa'],globo:['c/globo'],passaporte:['c/passaporte'],lirio:['c/lirio'],
+ vinil:['c/vinil1','c/vinil2','c/vinil3','c/vinil4','c/vinil5','c/vinil6','c/vinil7','c/vinil8','c/vinil9','c/vinil10','c/vinil11'],pulseira:['c/pulseira','c/pulseira2','c/pulseira3','c/pulseira4'],microfone:['c/microfone','c/microfone2','c/microfone3'],melancia:['c/melancia','c/melancia2','c/melancia3'],sabre:['c/sabre1','c/sabre2','c/sabre3','c/sabre4'],malaviagem:['c/mala1','c/mala_vintage','c/mala_mochila','c/mala_bolsa'],globo:['c/globo'],passaporte:['c/passaporte'],lirio:['c/lirio'],
  fone:['n/cat_headphones_A','c/fone_bud','c/fone_arco'],estojo:['n/guitarcase'],videogame:['n/handheld_console'],espelho:['n/ornate_mirror'],capacete:['n/bicycle_helmet'],picles:['n/pickle_jar'],nave:['s/lander_A','s/lander_B','s/spacetruck'],
  batom:['c/batom1','c/batom2','c/batom3','c/batom4'],esmalte:['q/bottle_nail_polish'],perfume:['c/perfume1','c/perfume2','c/perfume3'],pincel:['q/brush_large_blush','q/brush_large_fan','q/brush_large_blender'],paleta:['c/paleta1','c/paleta2','c/paleta3'],po:['q/make_up_powder_open'],necessaire:['q/container_bag'],creme:['q/lotion_bottle_large','q/lotion_tube'],
  notebook:['k/laptop'],teclado:['k/computerKeyboard'],monitor:['k/computerScreen'],caixasom:['k/speaker','k/speakerSmall'],televisao:['k/televisionVintage','k/televisionModern'],
@@ -379,7 +379,7 @@ const RK=[
  ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles','laranja','sucolaranja','garfo','colher','jujuba','bombom','confeito'],
  ['almofada','travesseiro','abajur','despertador','chinelo','pelucia','cubo','patins','lirio','gibi'],
  ['livros','cacto','flor','retrato','vela','controle','xicara','camera','malaviagem','globo','passaporte','guardachuva']];
-RK.push(['batom','esmalte','perfume','pincel','paleta','po','necessaire','creme','vestido','lirio'],['violao','estojo','fone','vinil','pulseira','microfone','melancia','sabre','videogame','nave'],['laranja','cxlaranja','cesto','sucolaranja','laranjeira','trator','botina','chapeupalha','regador','balde','placa']);
+RK.push(['batom','esmalte','perfume','pincel','paleta','po','necessaire','creme','vestido','lirio'],['violao','estojo','fone','vinil','pulseira','microfone','melancia','sabre','videogame','nave','caixasom','radio','televisao'],['laranja','cxlaranja','cesto','sucolaranja','laranjeira','trator','botina','chapeupalha','regador','balde','placa']);
 ROOMS.forEach((r,i)=>r.kinds=RK[i]);
 /* Móveis de cada cômodo: [arquivo, x, z, giro, opções]. Carregados antes de a fase começar. */
 const FURN=[
@@ -808,6 +808,17 @@ const CODE={
  quadro1:()=>quadro('#b9824f',QUADROS.gato,.8,.8),quadro2:()=>quadro('#ffffff',QUADROS.laranjal,1,.76),quadro3:()=>quadro('#d9a441',QUADROS.casal,.74,.94),quadro4:()=>quadro('#3f7fbf',QUADROS.viagem,.76,.96),quadro5:()=>quadro('#f7a8c4',QUADROS.lirio,.8,.8),quadro6:()=>quadro('#3a2a22',QUADROS.praia,1,.74),
  pulseira:()=>cGR(pulseira(['#ff8fc0','#b48cf0','#7dd3fc'],.09),pulseira(['#ffd23f','#ff8a1f','#58c2a4'],.27),pulseira(['#e2475c','#ffffff','#3f7fbf'],.45)),
  microfone:()=>cGR(cCY(.24,.26,.06,'#3a3f4a',0,.03,0),cCY(.03,.03,.3,'#8a8f9a',0,.2,0),cCY(.07,.1,.5,'#b48cf0',0,.56,0,0,0,.25),cSP(.19,'#f4d03f',-.1,.92,0),cTO(.19,.03,'#8a8f9a',-.1,.92,0,R2,0,.25)),
+ pulseira2:()=>cGR(pulseira(['#b48cf0','#ff8fc0','#ffffff'],.09),pulseira(['#2b2b2b','#ffffff','#e2475c'],.27)),
+ pulseira3:()=>cGR(pulseira(['#58c2a4','#7dd3fc','#ffd23f'],.09),pulseira(['#ff8a1f','#e2475c','#ffd23f'],.27),pulseira(['#3f7fbf','#7dd3fc','#ffffff'],.45),pulseira(['#ff8fc0','#ffffff','#b48cf0'],.63)),
+ pulseira4:()=>cGR(pulseira(['#3f9a3a','#ffd23f','#3f7fbf'],.09),pulseira(['#ff8fc0','#ff8fc0','#ffffff'],.27),pulseira(['#1c2447','#dfe6ff','#b48cf0'],.45)),
+ microfone2:()=>cGR(cCY(.24,.26,.06,'#3a3f4a',0,.03,0),cCY(.03,.03,.3,'#8a8f9a',0,.2,0),cCY(.07,.1,.5,'#ff8fc0',0,.56,0,0,0,.25),cSP(.19,'#d8d8d8',-.1,.92,0),cTO(.19,.03,'#8a8f9a',-.1,.92,0,R2,0,.25)),
+ microfone3:()=>cGR(cCY(.24,.26,.06,'#8a8f9a',0,.03,0),cCY(.03,.03,.3,'#3a3f4a',0,.2,0),cCY(.07,.1,.5,'#2b2b2b',0,.56,0,0,0,.25),cSP(.19,'#e2475c',-.1,.92,0),cTO(.19,.03,'#ffd23f',-.1,.92,0,R2,0,.25)),
+ melancia2:()=>{const lis=cTex(x=>{for(let i=0;i<16;i++){x.fillStyle=i%2?'#2f8f3f':'#1f6a2c';x.fillRect(i*16,0,16,256)}}),c=cMap(CM(new T.SphereGeometry(.5,18,10,0,6.2832,Math.PI/2,Math.PI/2),'#fff',0,.5,0,0,0,0,1.25,1,1),lis),sem=[];
+   for(let i=0;i<9;i++){const a=i*2.4,q=.12+.03*i;sem.push(cSP(.03,'#2b1a12',Math.cos(a)*q*1.25,.53,Math.sin(a)*q,0,0,0,1,.4,1.5))}
+   return cGR(c,cCY(.5,.5,.02,'#eef3d8',0,.5,0,0,0,0,1.25,1,1),cCY(.44,.44,.03,'#e8485a',0,.505,0,0,0,0,1.25,1,1),sem)},
+ melancia3:()=>{const H=(r,e,c)=>CM(new T.CylinderGeometry(r,r,e,20,1,false,Math.PI/2,Math.PI),c,0,0,0,Math.PI/2,0,0),sem=[];
+   [[-.2,.14],[0,.24],[.2,.14],[-.1,.1],[.1,.1]].forEach(p=>[-1,1].forEach(s=>sem.push(cSP(.028,'#2b1a12',p[0],p[1],s*.092,0,0,0,1,1.5,.4))));
+   return cGR(H(.5,.16,'#2f8f3f'),H(.46,.166,'#eef3d8'),H(.42,.172,'#e8485a'),sem)},
  melancia:()=>{const m=cMap(cSP(.5,'#fff',0,.5,0,0,0,0,1.25,1,1),cTex(x=>{for(let i=0;i<16;i++){x.fillStyle=i%2?'#2f8f3f':'#1f6a2c';x.fillRect(i*16,0,16,256)}}));return cGR(m,cCY(.03,.03,.1,'#5a3a1a',0,1.0,0))},
  sabre1:()=>sabre('#6fd0ff'),sabre2:()=>sabre('#7dff8a'),sabre3:()=>sabre('#ff5a5a'),sabre4:()=>sabre('#c77dff'),
  mala1:()=>mala('#3f7fbf','#2f5f8f'),mala2:()=>mala('#ff8fc0','#d96a9c'),mala3:()=>mala('#ffd23f','#d9a441'),
@@ -1752,7 +1763,9 @@ function startLevelNow(L){
   closeModal();endScene();
   const r=rng(L.seed),R=newRoom(L.room);E.room=R;E.scene.add(R.g);
   const cats=shuffled(ROOMCATS[L.room],r).slice(0,L.cats||12).concat(L.cor?shuffled(CORK,r).slice(0,2):[]),kq=[];let list=[];
-  for(let tot=0,i=0;tot<L.n;i++){const need=pick(L.sizes||[3,3,4],r),cat=cats[i%cats.length];kq.push({cat,need});tot+=need;for(let k=0;k<need;k++)list.push(pick(CATS[cat].kinds.filter(k=>ROOMS[L.room].kinds.includes(k)||CORK.includes(k)),r))}
+  /* Quem tem mais desenhos diferentes ganha mais caixas; tipo de um desenho só aparece pouco. */
+  const nLook=c=>CATS[c].kinds.filter(k=>ROOMS[L.room].kinds.includes(k)||CORK.includes(k)).reduce((s,k)=>s+((typeof KF!=='undefined'&&KF[k])||[0]).length*((typeof VARS!=='undefined'&&VARS[k])||[0]).length,0),pw=cats.map(c=>{const q=nLook(c);return q>=8?4:q>=4?2.5:q>=2?1.5:1}),pc=cats.map(()=>0),proxCat=()=>{let b=0;for(let q=1;q<cats.length;q++)if((pc[q]+1)/pw[q]<(pc[b]+1)/pw[b]-1e-9)b=q;pc[b]++;return cats[b]};
+  for(let tot=0,i=0;tot<L.n;i++){const need=pick(L.sizes||[3,3,4],r),cat=proxCat();kq.push({cat,need});tot+=need;for(let k=0;k<need;k++)list.push(pick(CATS[cat].kinds.filter(k=>ROOMS[L.room].kinds.includes(k)||CORK.includes(k)),r))}
   list=shuffled(list,r);
   const nb=C?(L.baus||0):0,inner=list.splice(0,nb*3);
   const RG=['laranja','laranjeira','cxlaranja','cesto'],sem=[];if(C&&L.regar)for(let q=list.length-1;q>=0&&sem.length<3;q--)if(RG.includes(list[q]))sem.push(list.splice(q,1)[0]);
