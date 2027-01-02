@@ -259,7 +259,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701012114';
+const VERSAO='202701012132';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -1525,6 +1525,8 @@ function journeyLevel(room,j){
   else if(!LV.tip)LV.tip=g===30?'O gato deitou em cima de alguns objetos. Toque nele para ele mudar de lugar.':g===36?'Móvel trancado: ache a chave dourada pelo cômodo e toque nela.':g===42?'Chegaram presentes. Cada caixa pede uma cor: olhe a cor do presente antes de tocar.':g===48?'Objeto empoeirado fica cinza. Um toque limpa, outro guarda.':g===54?'Objetos amarrados por uma fita vão juntos: pegar um leva o outro.':g===61?'Toque no regador com o sinal amarelo: os brotos viram laranjas e laranjeiras.':'';
   /* Fases leves (alívio e respiro) do Quarto em diante: 5 tipos em vez de 7, para não parecer tudo igual. */
   if(g>=12&&(g%6===3||g%6===5))LV.cats=Math.min(LV.cats,5);
+  /* Fases compridas (75 objetos ou mais): calmas, sem objeto escondido atrás de móvel e com pilha baixa. */
+  if(LV.n>=75){LV.hide=0;LV.pile=Math.min(LV.pile,2)}
   if(IDEIA[LV.id])Object.assign(LV,IDEIA[LV.id]);
   return LV;
 }
@@ -1837,7 +1839,7 @@ function endScene(){
 function elapsed(){return (Date.now()-G.t0-G.paused)/1000}
 function par(L){return [L.n*2.8+15,L.n*4.5+30]}
 /* Nota da fase: começa em 100 e perde por objeto mandado para a prateleira (4), ajuda usada (5), devolução ao lotar (15) e demora grande (até 8). */
-function nota(){const pts=Math.max(0,Math.round(100-(G.err||0)*18/Math.max(2,(G.L.n||48)/12))),g=pts>=92?'A+':pts>=82?'A':pts>=68?'B':pts>=52?'C':'D';return {pts,g,patas:pts>=82?3:pts>=68?2:1}}
+function nota(){const pts=Math.max(0,Math.round(100-(G.err||0)*18/Math.max(2,(G.L.n||48)/12))),g=pts>=92?'A+':pts>=82?'A':pts>=68?'B':'C';return {pts,g,patas:pts>=82?3:pts>=68?2:1}}
 function starsNow(){return nota().patas}
 function tick(){
   if(!G||G.over||G.pauseAt||!G.ready)return;
