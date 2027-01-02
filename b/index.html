@@ -267,7 +267,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701021145';
+const VERSAO='202701021152';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -374,7 +374,7 @@ const KF={
 const RSC=typeof view2d==='function'?[1,1,1,1.6,1.1,1.1]:[1.22,1.22,1.22,1.5,1.32,1.32];
 const REAL={prato:.26,tigela:.2,frigideira:.42,panela:.32,hamburguer:.13,cenoura:.18,queijo:.16,tomate:.09,alface:.18,cebola:.09,batata:.1,carne:.22,pao:.12,pote:.15,molho:.2,tabua:.38,tampa:.24,papel:.28,caixote:.42,
  almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.3,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,presV:.22,presA:.22,presAm:.22,presVd:.22,chave:.3,espanador:.34,broto:.22,jujuba:.2,bombom:.12,confeito:.2,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,pano:.5,tapete:1.1,bolsa:.36,guirlanda:.4,fogaolenha:.7,cardapio:.3,idolo:.3,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
-const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(1.3,Math.max(.3,.22+1.35*REAL[k])));
+const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(1.3,Math.max(.38,.3+1.35*REAL[k])));
 const RK=[
  ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles','laranja','sucolaranja','garfo','colher','jujuba','bombom','confeito','cafeteira','torradeira','liquidificador','microondas','pano','cardapio'],
  ['almofada','travesseiro','abajur','despertador','chinelo','pelucia','cubo','patins','lirio','gibi','urso','livro','quadro','luminaria','caixa','pano','tapete'],
@@ -1486,11 +1486,11 @@ function freeFromCab(it){
 }
 /* b está apoiado em cima de a? Basta encostar por cima: qualquer cobertura acima de 12% trava o de baixo. */
 function covers(a,b){
-  if(b.y0<a.y0+.35*(a.y1-a.y0)||b.y0>a.y1+.15)return false;
+  if(b.y0<a.y0+Math.max(.04,.12*(a.y1-a.y0))||b.y0>a.y1+.15)return false;
   const ox=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),oz=Math.min(a.z1,b.z1)-Math.max(a.z0,b.z0);
   if(ox<=0||oz<=0)return false;
   const cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2,mx=(a.x1-a.x0)*.08,mz=(a.z1-a.z0)*.08,A=(a.x1-a.x0)*(a.z1-a.z0),B=(b.x1-b.x0)*(b.z1-b.z0);
-  return cx>a.x0+mx&&cx<a.x1-mx&&cz>a.z0+mz&&cz<a.z1-mz&&(ox*oz>.25*A||ox*oz>.6*B);
+  return cx>a.x0+mx&&cx<a.x1-mx&&cz>a.z0+mz&&cz<a.z1-mz&&(ox*oz>.18*A||ox*oz>.45*B);
 }
 const GATOB={kind:'gato'},nearCat=it=>{const q=G&&G.R.gatoAt;return !!q&&!!it.body&&Math.hypot(it.body.position.x-q.x,it.body.position.z-q.z)<.85};
 function blockers(it){
@@ -1499,8 +1499,13 @@ function blockers(it){
   if(!it.body)return [];
   if(nearCat(it))return [GATOB];
   const a=boxOf(it);
+  if(typeof view2d==='function'){const ra=tela2d(a);return G.items.filter(o=>{if(o===it||o.state!=='scene'||!o.body)return false;const b=boxOf(o);if(covers(a,b))return true;const rb=tela2d(b);if(rb.d<ra.d+.12)return false;
+      const ox=Math.min(ra.x1,rb.x1)-Math.max(ra.x0,rb.x0),oy=Math.min(ra.y1,rb.y1)-Math.max(ra.y0,rb.y0);return ox>0&&oy>0&&ox*oy>.42*(ra.x1-ra.x0)*(ra.y1-ra.y0)})}
   return G.items.filter(o=>o!==it&&o.state==='scene'&&o.body&&covers(a,boxOf(o)));
 }
+/* Na 2D (câmera parada) vale a regra de quem joga olhando: objeto na frente que tampa boa parte do de trás prende o de trás. */
+function tela2d(b){const cy=Math.cos(.78),sy=Math.sin(.78),cp=Math.cos(.8),sp=Math.sin(.8),x=(b.x0+b.x1)/2,y=(b.y0+b.y1)/2,z=(b.z0+b.z1)/2,hx=(b.x1-b.x0)*.4,hy=(b.y1-b.y0)*.4,hz=(b.z1-b.z0)*.4,
+  u=x*cy-z*sy,f=x*sy+z*cy,v=-f*sp+y*cp,du=hx*cy+hz*sy,dv=(hx*sy+hz*cy)*sp+hy*cp;return{x0:u-du,x1:u+du,y0:v-dv,y1:v+dv,d:f*cp+y*sp}}
 let HANDLE_ON;
 /* Maçaneta fica amarela enquanto houver objeto guardado no armário. */
 function updateHandles(){
@@ -1767,7 +1772,8 @@ function startLevel(L){
   closeModal();toast('Carregando o cômodo…');loadRoom(L.room).then(()=>{startLevelNow(L);if(ROOMLOAD[L.room]&&ROOMLOAD[L.room].ruim)setTimeout(()=>toast('A internet falhou e alguns objetos viraram cubos rosa. Saia da fase e entre de novo para carregar.',7000),1500)});
 }
 /* Montes (pedido do Vitor em 01/01/2027): na 3D, fase com 50 objetos ou mais usa só uma parte dos lugares do cômodo, para os objetos se amontoarem. */
-function montes(cells,n,L){return cells;
+function montes(cells,n,L){/* só uma parte das casas recebe objeto, para eles caírem uns por cima dos outros (objeto de baixo fica preso) */
+  return n<40?cells:cells.slice(0,Math.max(12,Math.ceil(n/3)));
   /* escolhe de 4 a 7 pontos afastados e fica só com os lugares em volta deles */
   const qt=Math.min(7,Math.max(4,Math.round(n/18))),cen=[];for(const c of cells){if(cen.length>=qt)break;if(cen.every(o=>Math.hypot(o.x-c.x,o.z-c.z)>1.7))cen.push(c)}
   const perto=cells.filter(c=>cen.some(o=>Math.hypot(o.x-c.x,o.z-c.z)<.8));return perto.length>=12?perto:cells}
