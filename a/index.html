@@ -255,7 +255,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701012057';
+const VERSAO='202701012114';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -308,7 +308,7 @@ const ROOMS=[
   kinds:['flor','cacto','cogumelo','planta','bola','maca','pato','chapeu','foguete','carrinho','lapis','sorvete']}
 ];
 ROOMS.splice(0,6,ROOMS[1],ROOMS[0],ROOMS[3]);
-ROOMS.push({name:'Camarim',secret:'Gaveta secreta',wall:'#f6c4dc',floor:'#e0bd98',kinds:[]},{name:'Estúdio',secret:'Bastidores',wall:'#c8c0f0',floor:'#b98f68',kinds:[]},{name:'Laranjal',secret:'Paiol',wall:'#f3b27a',floor:'#c9a06a',kinds:[]});
+ROOMS.push({name:'Camarim',secret:'Gaveta secreta',wall:'#fbd0b0',floor:'#e0bd98',kinds:[]},{name:'Estúdio',secret:'Bastidores',wall:'#b4dde6',floor:'#b98f68',kinds:[]},{name:'Laranjal',secret:'Paiol',wall:'#f3b27a',floor:'#c9a06a',kinds:[]});
 const NAMES={tigela:'tigela',panela:'panela',tomate:'tomate',alface:'alface',cebola:'cebola',batata:'batata',carne:'carne',pao:'pão',molho:'molho',tabua:'tábua',tampa:'tampa',caixote:'caixote',livros:'pilha de livros',retrato:'porta-retrato',banquinho:'banquinho',caixa:'caixa',radio:'rádio',urso:'urso',almofada:'almofada',livro:'livro',chapeu:'chapéu',relogio:'despertador',abajur:'abajur',presente:'presente',bola:'bola',
  carrinho:'carrinho',robo:'robô',camera:'câmera',vela:'vela',caneca:'caneca',maca:'maçã',rosquinha:'rosquinha',cupcake:'cupcake',hamburguer:'hambúrguer',
  bule:'bule',garrafa:'garrafa',sorvete:'sorvete',pote:'pote',cogumelo:'cogumelo',planta:'planta',pato:'pato',sabonete:'sabonete',papel:'papel',flor:'flor',
@@ -1501,7 +1501,8 @@ function roomShot(ri){
 const SAW=[0,.7,1.4,.5,1.9,.3];
 /* Fases com ideia própria (piloto): jogadas de outro jeito. Aplicadas por cima da fase normal, antes do return. */
 const IDEIA={'1-3':{n:24,cats:4,pile:1,hide:0,baus:0,name:'Quarto 4 · rapidinha',tip:'Fase rapidinha: poucos objetos e só quatro tipos.'},
- '2-3':{sizes:[5],name:'Sala 4 · caixas grandes',tip:'Caixas grandes: cada uma leva 5 objetos.'}};
+ '2-3':{sizes:[5],name:'Sala 4 · caixas grandes',tip:'Caixas grandes: cada uma leva 5 objetos.'},
+ '3-3':{sizes:[3],name:'Camarim 4 · caixas pequenas',tip:'Caixas pequenas: todas fecham com 3 objetos.'}};
 function journeyLevel(room,j){
   const g=room*PER_ROOM+j,d=Math.min(8.2,g*.2)+SAW[g%6],hard=g%6===4&&room>0,first=g===0;
   const pile=g<2?1:d<4?2:3,hide=g<7?0:Math.min(.3,.08+(d-2)*.03),baus=g<13?0:d<7?1:2;
@@ -1521,6 +1522,8 @@ function journeyLevel(room,j){
     LV.lock=tem('lock');LV.cover=tem('cover')?(dois?.05:.08):0;LV.dust=tem('dust')?(dois?.05:.07):0;LV.gato=tem('gato');LV.chave=tem('chave');LV.cor=tem('cor');LV.par=tem('par')?2:0;LV.mec=on}
   if(j===PER_ROOM-1)Object.assign(LV,{bonus:true,n:Math.min(LV.n,48),limit:110,pile:1,hide:0,baus:0,lock:false,cover:0,gato:false,chave:false,regar:false,cor:false,dust:0,par:0,active:3,tip:'Fase bônus: cada caixa fechada antes de o tempo acabar vale prêmio. Depois é só terminar com calma.',name:ROOMS[room].name+' · bônus'});
   else if(!LV.tip)LV.tip=g===30?'O gato deitou em cima de alguns objetos. Toque nele para ele mudar de lugar.':g===36?'Móvel trancado: ache a chave dourada pelo cômodo e toque nela.':g===42?'Chegaram presentes. Cada caixa pede uma cor: olhe a cor do presente antes de tocar.':g===48?'Objeto empoeirado fica cinza. Um toque limpa, outro guarda.':g===54?'Objetos amarrados por uma fita vão juntos: pegar um leva o outro.':g===61?'Toque no regador com o sinal amarelo: os brotos viram laranjas e laranjeiras.':'';
+  /* Fases leves (alívio e respiro) do Quarto em diante: 5 tipos em vez de 7, para não parecer tudo igual. */
+  if(g>=12&&(g%6===3||g%6===5))LV.cats=Math.min(LV.cats,5);
   if(IDEIA[LV.id])Object.assign(LV,IDEIA[LV.id]);
   return LV;
 }
