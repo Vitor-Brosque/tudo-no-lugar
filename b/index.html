@@ -267,7 +267,7 @@ h2{font-family:var(--display);font-weight:600;font-size:20px;margin:6px 0 -4px}
 <script>
 /* Guarda: roda antes de tudo e continua valendo se o resto quebrar. Mostra o erro na tela, mostra a versão
    e busca a versão nova publicada (ao abrir ou voltar para o jogo, fora de uma fase). */
-const VERSAO='202701012212';
+const VERSAO='202701012323';
 (function(){
   var teste=/\/t\/(index\.html)?$/.test(location.pathname);
   window.tnlErros=0;window.tnlErroTxt='';
@@ -375,6 +375,8 @@ const RSC=[1,1,1,1.6,1.1,1.1];
 const REAL={prato:.26,tigela:.2,frigideira:.42,panela:.32,hamburguer:.13,cenoura:.18,queijo:.16,tomate:.09,alface:.18,cebola:.09,batata:.1,carne:.22,pao:.12,pote:.15,molho:.2,tabua:.38,tampa:.24,papel:.28,caixote:.42,
  almofada:.42,livros:.26,livro:.17,cacto:.24,retrato:.22,quadro:.22,abajur:.3,banquinho:.45,urso:.4,caixa:.5,planta:.22,radio:.2,notebook:.26,teclado:.24,monitor:.3,caixasom:.24,televisao:.34,luminaria:.24,lixeira:.24,travesseiro:.5,cafeteira:.24,torradeira:.2,liquidificador:.24,bau:.5,presV:.22,presA:.22,presAm:.22,presVd:.22,chave:.3,espanador:.34,broto:.22,jujuba:.2,bombom:.12,confeito:.2,cesto:.4,regador:.4,balde:.32,placa:.7,garfo:.2,colher:.2,despertador:.16,chinelo:.26,vela:.14,controle:.18,xicara:.13,laranja:.1,cxlaranja:.42,sucolaranja:.18,laranjeira:.6,trator:.55,botina:.32,chapeupalha:.36,vestido:.6,vinil:.46,pulseira:.14,microfone:.24,melancia:.3,sabre:.6,malaviagem:.5,globo:.32,passaporte:.16,lirio:.42,fone:.2,estojo:.6,videogame:.16,espelho:.38,capacete:.28,picles:.16,nave:.24,batom:.09,esmalte:.08,perfume:.12,pincel:.18,paleta:.16,po:.09,necessaire:.22,creme:.16,violao:.6,camera:.14,guardachuva:.6,garrafa:.24,pelucia:.28,cubo:.07,patins:.28,flor:.32,gibi:.26,taco:.16,faca:.22,escorredor:.4,refeicao:.26,microondas:.36,mouse:.14};
 const TS={};Object.keys(REAL).forEach(k=>TS[k]=Math.min(.95,Math.max(.44,.34+1.25*REAL[k])));
+/* Na 3D os objetos ficam 18% menores (todos juntos, as proporções entre eles não mudam), para caber mais bagunça no cômodo. */
+if(typeof view2d!=='function')Object.keys(TS).forEach(k=>TS[k]*=.82);
 const RK=[
  ['prato','frigideira','panela','hamburguer','cenoura','queijo','tomate','alface','cebola','batata','carne','pao','pote','molho','tabua','tampa','papel','caixote','faca','escorredor','refeicao','taco','garrafa','picles','laranja','sucolaranja','garfo','colher','jujuba','bombom','confeito'],
  ['almofada','travesseiro','abajur','despertador','chinelo','pelucia','cubo','patins','lirio','gibi'],
@@ -1531,7 +1533,7 @@ function journeyLevel(room,j){
     if(g===61)on=[];
     const tem=k=>on.includes(k),dois=tem('cover')&&tem('dust');
     LV.lock=tem('lock');LV.cover=tem('cover')?(dois?.05:.08):0;LV.dust=tem('dust')?(dois?.05:.07):0;LV.gato=tem('gato');LV.chave=tem('chave');LV.cor=tem('cor');LV.par=tem('par')?3:0;LV.mec=on}
-  if(j===PER_ROOM-1)Object.assign(LV,{bonus:true,n:Math.min(LV.n,48),limit:110,pile:1,hide:0,baus:0,lock:false,cover:0,gato:false,chave:false,regar:false,cor:false,dust:0,par:0,active:3,tip:'Fase bônus: cada caixa fechada antes de o tempo acabar vale prêmio. Depois é só terminar com calma.',name:ROOMS[room].name+' · bônus'});
+  if(j===PER_ROOM-1)Object.assign(LV,{bonus:true,n:Math.min(LV.n,90),limit:Math.round(Math.min(LV.n,90)*2.3),pile:1,hide:0,baus:0,lock:false,cover:0,gato:false,chave:false,regar:false,cor:false,dust:0,par:0,active:3,tip:'Fase bônus: cada caixa fechada antes de o tempo acabar vale prêmio. Depois é só terminar com calma.',name:ROOMS[room].name+' · bônus'});
   else if(!LV.tip)LV.tip=g===30?'O gato deitou em cima de alguns objetos. Toque nele para ele sair. Depois de um tempo ele deita em outro monte.':g===36?'Móvel trancado: ache a chave dourada pelo cômodo e toque nela.':g===42?'Chegaram presentes. Cada caixa pede uma cor: olhe a cor do presente antes de tocar.':g===48?'Objeto empoeirado fica cinza e não sai do lugar. Ache o espanador pelo cômodo: um toque nele limpa todos.':g===54?'Objetos amarrados por uma fita vão juntos: pegar um leva o outro.':g===61?'Toque no regador com o sinal amarelo: os brotos viram laranjas e laranjeiras.':'';
   /* Fases leves (alívio e respiro) do Quarto em diante: 5 tipos em vez de 7, para não parecer tudo igual. */
   if(g>=12&&(g%6===3||g%6===5))LV.cats=Math.min(LV.cats,5);
@@ -1798,7 +1800,7 @@ function startLevelNow(L){
   const tip=$('tip');
   tip.textContent=L.tip||'';
   tip.classList.toggle('off',!tip.textContent);
-  E.tx=E.tz=0;E.tweens=[];E.lt=0;camPreset();if(typeof view2d!=='function'){E.pitch=.66;camUpdate()}medZera();MED.queda=null;
+  E.tx=E.tz=0;E.tweens=[];E.lt=0;camPreset();if(typeof view2d!=='function'){E.pitch=.66;E.zoom=1.78;camUpdate()}medZera();MED.queda=null;
   resizeGL();
   camPreset();camUpdate();
   clearInterval(timer);timer=setInterval(tick,250);
